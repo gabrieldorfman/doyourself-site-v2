@@ -32,3 +32,6 @@
 @media (max-width: 619px) { .hs__v[data-iso-svg] { padding: 8px; border-radius: 26px; } .hs__n { gap: 10px; padding: 18px 20px 18px 10px; border-radius: 26px; } .hs__n img { width: 92px; height: 92px; } .hs__n p { font-size: var(--f-txt); } .iso__t { font-size: 17px; } .hs > .iso__b button { padding: 8px 16px; font-size: 16px; } .iso--rede .iso__p { margin-inline: -8px; } }
 @media (prefers-reduced-motion: reduce) { .pla { animation: none !important; transition: none; } .iso__svg .cam { transition: none; } }
 
+
+/* rolagem leve: a cena para enquanto a página rola (classe vem do js/cenas.js) */
+.is-rolando [data-iso-svg] svg * { animation-play-state: paused !important; }

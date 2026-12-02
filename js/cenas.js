@@ -47,3 +47,9 @@
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); carrega(el); } }, { rootMargin: '300px' }); io.observe(el);
   });
 })();
+/* rolagem leve: enquanto a pessoa rola, as cenas em SVG param de animar e voltam logo depois */
+(() => {
+  if (!document.querySelector('[data-iso-svg]')) return;
+  const h = document.documentElement; let t = 0;
+  addEventListener('scroll', () => { if (!t) h.classList.add('is-rolando'); clearTimeout(t); t = setTimeout(() => { h.classList.remove('is-rolando'); t = 0; }, 180); }, { passive: true });
+})();

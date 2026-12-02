@@ -668,7 +668,9 @@
     document.documentElement.classList.add('gs');
     gsap.registerPlugin(ScrollTrigger);
     // os objetos 3D flutuam devagar
-    $$('.obj').forEach((o, i) => gsap.to(o, { y: i % 2 ? 14 : -14, rotation: i % 2 ? 2 : -2, duration: 3.2 + (i % 3) * .5, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+    // (só enquanto estão na tela, para a rolagem ficar leve)
+    const flut = new Map(), vis = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { const tw = flut.get(e.target); if (tw) e.isIntersecting ? tw.play() : tw.pause(); }), { rootMargin: '120px' }) : null;
+    $$('.obj').forEach((o, i) => { const tw = gsap.to(o, { y: i % 2 ? 14 : -14, rotation: i % 2 ? 2 : -2, duration: 3.2 + (i % 3) * .5, ease: 'sine.inOut', yoyo: true, repeat: -1 }); flut.set(o, tw); if (vis) vis.observe(o); });
     // entrada do topo
     if ($('.topo__cena')) {
     gsap.from('.topo__cena .obj', { y: 60, scale: .85, autoAlpha: 0, duration: 1, stagger: .14, ease: 'back.out(1.6)', delay: .15 });
@@ -842,4 +844,10 @@ document.querySelectorAll('[data-slides]').forEach((m) => {
 (() => {
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let t;
   while ((t = w.nextNode())) if (/Wi-Fi/.test(t.data) && !/SCRIPT|STYLE|TEXTAREA|OPTION/.test(t.parentElement.tagName)) t.data = t.data.replace(/Wi-Fi/g, 'Wi-⁠Fi');
+})();
+/* rolagem leve: as animações em loop (CSS e cenas em SVG) param quando a seção sai da tela */
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-fora', !e.isIntersecting)), { rootMargin: '200px 0px' });
+  document.querySelectorAll('main > section, main > div > section, footer').forEach((s) => io.observe(s));
 })();

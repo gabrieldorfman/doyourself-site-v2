@@ -24,7 +24,7 @@
       const v = +r.value, s = E.simular(v), n = apt ? +apt.value || 0 : 0;
       poe(el, { de: s.conta, para: s.comDesconto, mes: s.economiaMes, ano: s.economiaMes * 12, cb: s.cashback });
       if (apt) $('[data-en="apt"]', el).textContent = n ? brl(Math.floor((s.economiaMes * 12) / n)) : '—';
-      el.style.setProperty('--h', 100 - s.pct + '%');
+      el.style.setProperty('--h', 100 - s.pct + '%'); $$('[data-en-pct]', el).forEach((x) => (x.textContent = '−' + s.pct + '%'));
       r.style.setProperty('--p', ((v - r.min) / (r.max - r.min)) * 100 + '%');
       r.setAttribute('aria-valuetext', brl(s.conta));
       ir.href = '/contratar?origem=energia&conta=' + v;

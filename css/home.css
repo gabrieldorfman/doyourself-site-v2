@@ -47,7 +47,9 @@ main > section.dy > .cx { height: auto; display: block; }
 @media (max-width: 619px) { .botoes .bt { flex: 1 1 100%; } }
 
 /* ---------- objetos 3D soltos (fundo transparente, podem sair da borda) ---------- */
-.obj { position: absolute; pointer-events: none; will-change: transform; filter: drop-shadow(0 30px 40px rgb(15 34 56 / .18)); }
+/* a sombra fica na imagem, e não no .obj que flutua: assim ela não é redesenhada a cada quadro */
+.obj { position: absolute; pointer-events: none; will-change: transform; }
+.obj > img { filter: drop-shadow(0 30px 40px rgb(15 34 56 / .18)); }
 .obj img { display: block; width: 100%; height: auto; }
 
 /* ---------- TOPO: composição 3D + campo de CEP ---------- */
@@ -1795,3 +1797,6 @@ body .bt-mini { min-height: 42px; } .st-mais { min-height: 40px; }
 .conta__total b { white-space: nowrap; } .conta__total span { text-wrap: balance; }
 .conta__total { align-items: center; } .mil__info span, .conta__l span { text-wrap: balance; }
 .nw { white-space: nowrap; }
+
+/* rolagem leve: seção fora da tela não anima (a classe vem do js/home.js) */
+.is-fora *, .is-fora *::before, .is-fora *::after { animation-play-state: paused !important; }
