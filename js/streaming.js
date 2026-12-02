@@ -9,7 +9,7 @@
   });
   const APPS = {
     paramount: { n: 'Paramount+', art: 'o', re: /paramount/i, planos: ['600', '1000'], pg: 'paramount', h: 'Filmes, séries e futebol', p: 'Mais de 10 mil títulos, com os desenhos da Nickelodeon.', f: ['2 telas ao mesmo tempo', 'Baixe e veja sem internet'], t: ['Yellowstone', 'Top Gun: Maverick', 'South Park', 'Libertadores'] },
-    globoplay: { n: 'Globoplay', art: 'o', re: /globo/i, planos: ['600'], pg: 'globoplay', h: 'A Globo na hora que você quiser', p: 'Novelas, séries, realities e 8 canais ao vivo. Com anúncios.', f: ['3 telas ao mesmo tempo', 'TV Globo ao vivo'], t: ['TV Globo ao vivo', 'BBB', 'Vale Tudo', 'Arcanjo Renegado'] },
+    globoplay: { n: 'Globoplay', art: 'o', re: /globo/i, planos: ['600'], pg: 'globoplay', h: 'A Globo na hora que você quiser', p: 'Novelas, séries, realities, esporte e mais de 20 canais ao vivo. Com anúncios.', f: ['2 telas ao mesmo tempo', 'TV Globo ao vivo'], t: ['TV Globo ao vivo', 'BBB', 'Vale Tudo', 'Arcanjo Renegado'] },
     youtube: { n: 'YouTube Premium', art: 'o', re: /youtube/i, planos: ['800'], pg: 'youtube', h: 'YouTube sem anúncio', p: 'O som continua com a tela do celular bloqueada.', f: ['YouTube Music Premium junto', 'Baixe e veja sem internet'], t: ['Sem anúncios', 'YouTube Music', 'Segundo plano', 'Downloads'] },
     hbo: { n: 'HBO Max', art: 'a', re: /hbo/i, planos: ['1000'], pg: 'hbo-max', h: 'As séries que todo mundo comenta', p: 'HBO, Warner, DC e esporte ao vivo. Com anúncios.', f: ['2 telas e até 5 perfis', 'Até 30 downloads'], t: ['A Casa do Dragão', 'The Last of Us', 'Game of Thrones', 'Superman'] },
   };

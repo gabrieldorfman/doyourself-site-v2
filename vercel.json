@@ -1,5 +1,12 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/aplicativos/noping",
+      "destination": "/aplicativos",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(css|js|img)/(.*)",

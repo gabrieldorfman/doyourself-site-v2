@@ -22,9 +22,9 @@
       of.querySelector('[data-of-de]').textContent = 'De ' + brl(o.de || p.de);
       of.querySelector('[data-of-cb]').textContent = DY.brl(DY.cashbackCentavos(Math.round(o.preco * 100), 50));
       const wifi = ((p.detalhes || []).find((d) => d[1] === 'Modem') || [])[2]; if (wifi) of.querySelector('[data-of-wifi]').textContent = wifi;
-      const apps = p.opcoes.map((x) => (/noping/i.test(x.resumo || '') ? { img: 'noping.svg', nome: 'NoPing', preto: true } : x.logo ? { img: LOGO[x.logo] || x.logo + '.png', nome: x.nome } : null)).filter(Boolean);
+      const apps = p.opcoes.map((x) => (x.logo ? { img: LOGO[x.logo] || x.logo + '.png', nome: x.nome } : null)).filter(Boolean);
       const ul = of.querySelector('[data-of-apps]'); const rot = of.querySelector('[data-of-rot]');
-      if (apps.length) { ul.innerHTML = apps.map((a) => `<li><span${a.preto ? ' class="is-preto"' : ''}><img src="/img/apps/${a.img}" alt=""></span>${a.nome}</li>`).join(''); rot.textContent = apps.length > 1 ? 'Escolha um' : 'Já vem incluso'; }
+      if (apps.length) { ul.innerHTML = apps.map((a) => `<li><span${a.preto ? ' class="is-preto"' : ''}><img src="/img/apps/${a.img}" alt=""></span>${a.nome}</li>`).join(''); rot.textContent = !o.logo ? 'Se quiser, com' : apps.length > 1 ? 'Escolha um' : 'Já vem incluso'; }
       of.querySelector('.of__bt').setAttribute('href', '/contratar?origem=internet&para=casa&plano=' + p.id);
     };
     preenche(); document.addEventListener('dy:planos', preenche);

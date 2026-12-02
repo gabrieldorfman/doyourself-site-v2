@@ -9,15 +9,15 @@
   const lista = () => DY.catalogo.casa[DY.blocoInternet(uf())] || [];
   const LOGO = { 'Paramount+': ['paramount', 'paramount-44.svg'], GloboPlay: ['globoplay', 'globoplay.png'], 'HBO Max': ['hbo', 'hbo-max.png'], 'YouTube Premium': ['youtube', 'youtube-premium-logo.svg'] };
   let op = id === '600' ? 1 : 0, bol = false; // no 600, o Paramount+ custa o mesmo que só internet
-  const nome = (o) => (o.nome === 'Somente Internet' ? (id === '1000' ? 'NoPing' : 'Só internet') : o.nome === 'GloboPlay' ? 'Globoplay' : o.nome);
-  const lg = (o) => { const l = o.nome === 'Somente Internet' ? (id === '1000' ? ['noping', 'noping.svg'] : null) : LOGO[o.nome]; return l ? `<span class="pn-lg pn-lg--${l[0]}"><img src="/img/apps/${l[1]}" alt=""></span>` : '<span class="pn-lg pn-lg--net"><img src="/img/icones/download.svg" alt=""></span>'; };
+  const nome = (o) => (o.nome === 'Somente Internet' ? 'Só internet' : o.nome === 'GloboPlay' ? 'Globoplay' : o.nome);
+  const lg = (o) => { const l = o.nome === 'Somente Internet' ? null : LOGO[o.nome]; return l ? `<span class="pn-lg pn-lg--${l[0]}"><img src="/img/apps/${l[1]}" alt=""></span>` : '<span class="pn-lg pn-lg--net"><img src="/img/icones/download.svg" alt=""></span>'; };
   const marca = (b) => $$('[role=radio]', b.parentElement).forEach((x) => { x.setAttribute('aria-checked', x === b); x.tabIndex = x === b ? 0 : -1; });
 
   const desenha = () => {
     const p = lista().find((x) => x.id === id); if (!p) return;
     if (!p.opcoes[op]) op = 0;
     const g = $('[data-pn-op]', box);
-    if (p.opcoes.length > 1) g.innerHTML = p.opcoes.map((o, i) => `<button type="button" role="radio" aria-checked="${i === op}" tabindex="${i === op ? 0 : -1}" data-i="${i}">${lg(o)}<b>${nome(o)}${nome(o) === 'NoPing' ? '<small>Grátis por 6 meses</small>' : ''}</b><small>${DY.brl(c(o.preco))}</small></button>`).join('');
+    if (p.opcoes.length > 1) g.innerHTML = p.opcoes.map((o, i) => `<button type="button" role="radio" aria-checked="${i === op}" tabindex="${i === op ? 0 : -1}" data-i="${i}">${lg(o)}<b>${nome(o)}</b><small>${DY.brl(c(o.preco))}</small></button>`).join('');
     else { g.removeAttribute('role'); g.removeAttribute('aria-label'); g.innerHTML = id === '500' ? '' : id === '2000' ? [['Paramount+'], ['GloboPlay'], ['HBO Max']].map(([n]) => lg({ nome: n })).join('') : `<div>${lg(p.opcoes[0])}${nome(p.opcoes[0])} incluso</div>`; if (id === '2000') g.innerHTML = `<div class="pn__qt">${g.innerHTML}<span>e Looke</span></div>`; }
     pinta(p);
   };

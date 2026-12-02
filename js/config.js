@@ -73,7 +73,6 @@ DY.rotas = {
   'app-hbo':         { r: 'HBO Max', href: '/aplicativos/hbo-max', pronta: true },
   'app-paramount':   { r: 'Paramount+', href: '/aplicativos/paramount', pronta: true },
   'app-youtube':     { r: 'YouTube Premium', href: '/aplicativos/youtube', pronta: true },
-  'app-noping':      { r: 'NoPing', href: '/aplicativos/noping', pronta: true },
   ajuda:             { r: 'Central de ajuda', href: '/ajuda', pronta: true },
   suporte:           { r: 'Suporte 24 horas', href: '/ajuda/suporte', pronta: true },
   biometria:         { r: 'Como fazer a biometria', href: '/ajuda/biometria', pronta: true },
@@ -94,7 +93,7 @@ DY.menu = [
   ['Energia', ['energia', 'energia-sim', 'energia-cond', 'energia-com', 'energia-emp'], 'energia'],
   ['Internet', ['internet', 'internet-casa', 'internet-emp', 'internet-wttx', 'internet-wifi'], 'internet'],
   ['Celular', ['celular', 'celular-mei', 'celular-port'], 'celular'],
-  ['Aplicativos', ['apps', 'app-entrar', 'app-globoplay', 'app-paramount', 'app-hbo', 'app-youtube', 'app-noping'], 'apps'],
+  ['Aplicativos', ['apps', 'app-entrar', 'app-globoplay', 'app-paramount', 'app-hbo', 'app-youtube'], 'apps'],
   ['Ajuda', ['ajuda', 'suporte', 'biometria', 'ajuda-internet', 'ajuda-celular', 'ajuda-energia'], 'ajuda'],
   ['Sobre', ['sobre', 'cashback'], 'sobre'],
 ];
@@ -133,10 +132,10 @@ const net800 = { id: '800', variante: 'soft', selo: 'COM YOUTUBE PREMIUM', num: 
   opcoes: [{ nome: 'YouTube Premium', logo: 'youtube-premium', preco: 129.99, de: 169.99, incluso: 'sem custo extra', resumo: '800 Mega + YouTube Premium' }], opcaoPadrao: 0, de: 169.99, tarja: { streaming: ['youtube-premium'] } };
 const net1000 = { id: '1000', variante: 'premium', selo: 'OFERTA DO MÊS', num: '1000', unidade: 'MEGA',
   detalhes: detNet('1.000 Mega', '500 Mega', W67, true), apps: ['aya-books', 'aya-bancah', 'paramount-44'], tituloAcao: 'Personalize o seu plano',
-  opcoes: [{ ...SO(99.99, 189.99, '1.000 Mega + NoPing'), nome: 'Somente Internet' }, PARA(149.99, 199.99, '1.000 Mega + Paramount+', 'paramount-44'), HBO(159.99, 219.99, '1.000 Mega + HBO Max')], opcaoPadrao: 0, de: 189.99, tarja: { streaming: ['paramount', 'hbo-max'] } };
+  opcoes: [SO(99.99, 189.99, '1.000 Mega'), PARA(149.99, 199.99, '1.000 Mega + Paramount+', 'paramount-44'), HBO(159.99, 219.99, '1.000 Mega + HBO Max')], opcaoPadrao: 0, de: 189.99, tarja: { streaming: ['paramount', 'hbo-max'] } };
 const net600 = { id: '600', variante: 'tint', selo: 'ESSENCIAL', num: '600', unidade: 'MEGA',
   detalhes: detNet('600 Mega', '300 Mega', W56), apps: ['aya-books', 'aya-bancah', 'paramount'], tituloAcao: 'Personalize o seu plano',
-  opcoes: [SO(109.99, 149.99, '600 Mega'), PARA(109.99, 149.99, '600 Mega + Paramount+'), GLOBO(119.99, 159.99, '600 Mega + GloboPlay')], opcaoPadrao: 0, de: 149.99, tarja: { streaming: ['paramount', 'globoplay'] } };
+  opcoes: [SO(109.99, 149.99, '600 Mega'), PARA(109.99, 159.99, '600 Mega + Paramount+'), GLOBO(119.99, 159.99, '600 Mega + GloboPlay')], opcaoPadrao: 0, de: 149.99, tarja: { streaming: ['paramount', 'globoplay'] } };
 const net2000 = { id: '2000', variante: 'premium', selo: 'WI-FI 7', num: '2000', unidade: 'MEGA',
   detalhes: detNet('2.000 Mega', '1.000 Mega', 7, true), apps: ['aya-books', 'aya-bancah', 'hbo-max', 'paramount', 'globoplay'], tituloAcao: 'Já vem incluso no seu plano',
   opcoes: [{ nome: 'HBO Max, Paramount+, GloboPlay e Looke', logo: 'hbo-max', preco: 369.99, de: 419.99, incluso: 'quatro streamings', resumo: '2.000 Mega + 4 streamings' }], opcaoPadrao: 0, de: 419.99, tarja: { streaming: ['hbo-max', 'paramount', 'globoplay'] } };
@@ -157,16 +156,16 @@ DY.catalogo = {
   },
   // Internet para a sua empresa (CNPJ) — sem streaming e sem bônus no celular
   empresa: {
-    tbr: [netSimples('e500', 89.99, 129.99, '250 Mega', W56, 'BÁSICO', 'branco'), netSimples('e600', 109.99, 149.99, '300 Mega', W56, 'ESSENCIAL', 'tint'), netSimples('e1000', 99.99, 189.99, '500 Mega', W67, 'OFERTA DO MÊS', 'premium')],
-    norte: [netSimples('e500', 79.99, 129.99, '250 Mega', W56, 'BÁSICO', 'branco'), netSimples('e600', 109.99, 149.99, '300 Mega', W56, 'ESSENCIAL', 'tint'), netSimples('e1000', 99.99, 189.99, '500 Mega', W67, 'OFERTA DO MÊS', 'premium')],
-    ce: [netSimples('e300', 49.99, 99.99, '150 Mega', W56, 'SÓ NO CEARÁ', 'branco'), netSimples('e500', 79.99, 129.99, '250 Mega', W56, 'BÁSICO', 'branco'), netSimples('e600', 109.99, 149.99, '300 Mega', W56, 'ESSENCIAL', 'tint'), netSimples('e1000', 99.99, 189.99, '500 Mega', W67, 'OFERTA DO MÊS', 'premium')],
-    sp: [netSimples('e400', 79.99, 119.99, '200 Mega', W56, 'BÁSICO', 'branco'), netSimples('e500', 99.99, 129.99, '250 Mega', W56, 'BÁSICO', 'branco'), netSimples('e600', 109.99, 149.99, '300 Mega', W56, 'ESSENCIAL', 'tint'), netSimples('e1000', 99.99, 189.99, '500 Mega', W67, 'OFERTA DO MÊS', 'premium')],
+    tbr: [netSimples('e500', 89.99, 129.99, '250 Mega', W56, 'BÁSICO', 'branco'), netSimples('e600', 109.99, 149.99, '300 Mega', W56, 'ESSENCIAL', 'tint'), netSimples('e1000', 99.99, 149.99, '500 Mega', W67, 'OFERTA DO MÊS', 'premium')],
+    norte: [netSimples('e500', 79.99, 129.99, '250 Mega', W56, 'BÁSICO', 'branco'), netSimples('e600', 109.99, 149.99, '300 Mega', W56, 'ESSENCIAL', 'tint'), netSimples('e1000', 99.99, 149.99, '500 Mega', W67, 'OFERTA DO MÊS', 'premium')],
+    ce: [netSimples('e300', 49.99, 99.99, '150 Mega', W56, 'SÓ NO CEARÁ', 'branco'), netSimples('e500', 79.99, 129.99, '250 Mega', W56, 'BÁSICO', 'branco'), netSimples('e600', 109.99, 149.99, '300 Mega', W56, 'ESSENCIAL', 'tint'), netSimples('e1000', 99.99, 149.99, '500 Mega', W67, 'OFERTA DO MÊS', 'premium')],
+    sp: [netSimples('e400', 79.99, 119.99, '200 Mega', W56, 'BÁSICO', 'branco'), netSimples('e500', 99.99, 129.99, '250 Mega', W56, 'BÁSICO', 'branco'), netSimples('e600', 109.99, 149.99, '300 Mega', W56, 'ESSENCIAL', 'tint'), netSimples('e1000', 99.99, 149.99, '500 Mega', W67, 'OFERTA DO MÊS', 'premium')],
   },
 };
 // Plano que abre em destaque em cada lista (a oferta foco)
 /* Página de cada plano de internet para casa (id do catálogo → endereço) */
 DY.paginaPlano = { 500: '/internet/casa/500-mega', 600: '/internet/casa/600-mega', 800: '/internet/casa/800-mega', 1000: '/internet/casa/1000-mega', 2000: '/internet/casa/2000-mega' };
-DY.validadeOferta = '01/12/2026'; // ofertas de novembro/2026
+DY.validadeOferta = '05/01/2027'; // internet fibra: ofertas de dezembro/2026 (celular e WTTx valem até 04/01/2027)
 DY.boletoPix = 10; // boleto ou PIX: R$ 10,00 a mais por mês
 DY.padraoInternet = (lista) => Math.max(0, lista.findIndex((p) => p.selo === 'OFERTA DO MÊS'));
 
@@ -210,9 +209,9 @@ DY.celularCpf = [
 ];
 DY.celularCpf.forEach((p) => (p.cashback = 100));
 
-// CNPJ — planos empresariais, preço por linha (Book de NOVEMBRO/2026, válido até 01/12/2026).
+// CNPJ — planos empresariais, preço por linha (Book de DEZEMBRO/2026, válido até 04/01/2027; preços iguais aos de novembro).
 // [id, GB do plano, GB de bônus, preço PR/SC, preço demais UFs, selo, variante, apps, preço "de"]
-// 80 GB: oferta relâmpago de novembro, todas as UFs (de R$ 79,99 por R$ 53,99). 40 e 150 GB: preço especial de novembro.
+// 80 GB: oferta relâmpago, todas as UFs (de R$ 79,99 por R$ 53,99). 40 e 150 GB: preço especial. (Iguais em novembro e dezembro/2026.)
 const EMP = [
   ['6', 1, 5, 39.99, 29.99, 'ENTRADA', 'branco', ZERO_BASICO],
   ['12', 2, 10, 44.99, 39.99, 'BÁSICO', 'branco', ZERO_BASICO],

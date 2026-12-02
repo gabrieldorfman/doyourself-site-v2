@@ -228,7 +228,7 @@
   // k = { plano, preco (centavos/mês), valor (centavos), linhas, tipo: net | emp | cel }
   const cbHtml = (k) => `<button type="button" class="cb" aria-haspopup="dialog" data-dica="Clique e entenda o cashback" data-cb-plano="${k.plano}" data-cb-preco="${k.preco}" data-cb-valor="${k.valor}" data-cb-linhas="${k.linhas || 0}" data-cb-tipo="${k.tipo}">
       <img src="/img/3d/cashback-p.webp" alt="" width="30" height="30"><span class="cb__t">Cashback de <b>${DY.brl(k.valor)}</b></span><span class="cb__q" aria-hidden="true">O que é?</span></button>`;
-  const appNome = (p, o) => (o.nome === 'Somente Internet' ? (p.id === '1000' ? 'NoPing' : '') : p.opcoes.length === 1 && /,/.test(o.nome) ? '4 streamings' : ((LOGO[o.nome] || [0, o.nome])[1]));
+  const appNome = (p, o) => (o.nome === 'Somente Internet' ? '' : p.opcoes.length === 1 && /,/.test(o.nome) ? '4 streamings' : ((LOGO[o.nome] || [0, o.nome])[1]));
   const cbNet = (p, o, tipo = 'net') => { const app = tipo === 'net' ? appNome(p, o) : ''; return cbHtml({ plano: `${String(p.num).replace(/^(\d)(\d{3})$/, '$1.$2')} Mega${app ? ' com ' + app : ''}`, preco: c(o.preco), valor: cb(o.preco, 50), tipo }); };
   const totCel = (p) => c(p.preco) * (linhas[p.id] || 1);
   const cbCel = (p) => cbHtml({ plano: `${p.gb} GB`, preco: totCel(p), valor: DY.cashbackCentavos(totCel(p), 100), linhas: linhas[p.id] || 1, tipo: 'cel' });
@@ -344,7 +344,7 @@
   /* internet: cards de casa (sem o 1000 e o 2000), o 1000 Mega em destaque e a lista para empresas */
   const V1 = ''; // páginas de cada plano agora estão na própria v2
   const DET = DY.paginaPlano || {};
-  const LOGO = { 'GloboPlay': ['/img/apps/globoplay.png', 'Globoplay'], 'Paramount+': ['/img/apps/paramount-44.svg', 'Paramount+'], 'HBO Max': ['/img/apps/hbo-max.png', 'HBO Max'], 'YouTube Premium': ['/img/apps/youtube-premium-logo.svg', 'YouTube Premium'], 'Somente Internet': ['/img/apps/noping.svg', 'Internet + NoPing'] };
+  const LOGO = { 'GloboPlay': ['/img/apps/globoplay.png', 'Globoplay'], 'Paramount+': ['/img/apps/paramount-44.svg', 'Paramount+'], 'HBO Max': ['/img/apps/hbo-max.png', 'HBO Max'], 'YouTube Premium': ['/img/apps/youtube-premium-logo.svg', 'YouTube Premium'], 'Somente Internet': ['/img/3d-g/wifi.webp', 'Só internet'] };
   const escolha = {}; // plano -> índice da opção
   const net = $('[data-net]');
   const tNet = trilho(net);
@@ -383,17 +383,17 @@
   }
   const btDet = '<button type="button" class="bt-mini pc__det" data-det aria-expanded="false">Ver detalhes do plano</button>';
   function appsNet(p) {
-    const nomes = p.opcoes.map((o) => (o.nome === 'Somente Internet' ? (p.id === '1000' ? 'NoPing por 6 meses' : '') : (LOGO[o.nome] || [0, o.nome])[1])).filter(Boolean);
+    const nomes = p.opcoes.map((o) => (o.nome === 'Somente Internet' ? '' : (LOGO[o.nome] || [0, o.nome])[1])).filter(Boolean);
     if (!nomes.length) return 'Só internet, sem streaming';
     return nomes.length === 1 ? nomes[0] + ' incluso' : nomes.join(', ').replace(/, ([^,]*)$/, ' ou $1') + ', à sua escolha';
   }
   // aplicativos do plano em logos: um incluso, ou as opções para escolher
   const ICONE = { 'YouTube Premium': '/img/apps/youtube.png' };
   function appsLogos(p) {
-    const it = p.opcoes.map((o) => (o.nome === 'Somente Internet' ? (p.id === '1000' ? ['/img/apps/noping.svg', 'NoPing'] : null) : [ICONE[o.nome] || (LOGO[o.nome] || [])[0], (LOGO[o.nome] || [0, o.nome])[1]])).filter((x) => x && x[0]);
+    const it = p.opcoes.map((o) => (o.nome === 'Somente Internet' ? null : [ICONE[o.nome] || (LOGO[o.nome] || [])[0], (LOGO[o.nome] || [0, o.nome])[1]])).filter((x) => x && x[0]);
     if (!it.length) return '';
-    const t = it.length === 1 ? 'Aplicativo incluso' : 'Opções de aplicativo: você escolhe um';
-    return `<div class="apl"><p class="apl__t">${t}</p><ul>${it.map(([src, n]) => `<li><span class="apl__ic${src.includes('noping') ? ' apl__ic--preto' : ''}"><img src="${src}" alt=""></span>${n}</li>`).join('')}</ul></div>`;
+    const so = p.opcoes.find((o) => o.nome === 'Somente Internet'), opc = so && p.opcoes.every((x) => x === so || x.preco > so.preco); const t = opc ? 'Se quiser, com streaming' : it.length === 1 ? 'Aplicativo incluso' : 'Opções de aplicativo: você escolhe um';
+    return `<div class="apl"><p class="apl__t">${t}</p><ul>${it.map(([src, n]) => `<li><span class="apl__ic"><img src="${src}" alt=""></span>${n}</li>`).join('')}</ul></div>`;
   }
   const detNet = (p) => painelDet(`${milhar(p.num)} Mega`, [['Download', val(p, 'Download')], ['Upload', val(p, 'Upload')], ['Modem', val(p, 'Modem')], ['Instalação', 'Grátis, em até 48 horas']], DET[p.id] ? V1 + DET[p.id] : '', appsLogos(p));
   function cardNet(p) {
@@ -411,7 +411,7 @@
   }
   // oferta do mês: o plano com esse selo aparece em destaque antes dos outros cards
   const DESTAQUE = {
-    '1000': { obj: '/img/3d-g/controle.webp', nome: 'Internet + NoPing grátis por 6 meses',
+    '1000': { obj: '/img/3d-g/controle.webp', nome: 'Só internet, com modem Wi-Fi 6',
       txt: 'A velocidade para a casa toda: jogos, chamadas de vídeo, séries em 4K e vários aparelhos ligados ao mesmo tempo.',
       info: [['1.000 Mega de download', 'Séries em 4K e jogos sem travar'], ['500 Mega de upload', 'Envie vídeos e faça lives sem fila'], ['Modem Wi-Fi 6', 'Mais alcance pela casa, sem custo'], ['Instalação em até 48 h', 'Grátis, com teste de velocidade']] },
   };
