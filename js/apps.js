@@ -43,6 +43,24 @@
     document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) vai(); });
   });
 
+  /* 2b. destaque que troca sozinho (data-ax-roda): a barrinha do título ativo é o relógio;
+     quando ela termina (animationend), passa para o próximo. Parar o mouse em cima ou sair da tela pausa a barrinha. */
+  $$('[data-ax-roda]').forEach((p) => {
+    const bts = $$('[data-ax-i]', p), fotos = $$('.ax-ver__bg', p), nome = $('[data-ax-nome]', p), tipo = $('[data-ax-tipo]', p);
+    const vai = (i) => {
+      bts.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+      fotos.forEach((f, k) => f.classList.toggle('is-on', k === i));
+      nome.textContent = bts[i].textContent; tipo.textContent = bts[i].dataset.tipo;
+      nome.classList.toggle('is-longo', nome.textContent.length > 20);
+      nome.parentNode.classList.remove('is-novo'); void nome.offsetWidth; nome.parentNode.classList.add('is-novo');
+    };
+    bts.forEach((b, i) => {
+      b.addEventListener('click', () => vai(i));
+      $('i', b).addEventListener('animationend', () => vai((i + 1) % bts.length));
+    });
+    nome.classList.toggle('is-longo', nome.textContent.length > 20);
+  });
+
   /* 3. com e sem */
   $$('[data-ax-liga]').forEach((d) => {
     const t = $('.ax-demo__t', d);

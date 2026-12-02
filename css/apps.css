@@ -107,25 +107,43 @@
 .ax-qz__3d { width: min(260px, 70%); height: auto; filter: drop-shadow(0 24px 30px rgba(0,0,0,.35)); }
 @media (max-width: 619px) { .ax-qz__3d { width: 150px; } }
 
-/* 03/12: "Sua próxima maratona" com imagem (cenas próprias, feitas no Magnific) e os títulos em faixas */
-.ax-ver--img { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 540px; overflow: hidden; background: var(--c1); }
+/* 03/12: "Sua próxima maratona" com imagem (cenas próprias, feitas no Magnific).
+   Destaque que troca sozinho: o título ativo fica aceso, com o nome grande e uma barrinha que corre;
+   os outros ficam apagados. Clique troca na hora. A troca é feita no js/apps.js (2b). */
+.ax-ver--img { --t: 6s; position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 560px; overflow: hidden; background: var(--c1); }
 .ax-ver--img > .ax-ver__m { position: relative; z-index: 2; }
 .ax-ver__p { display: flex; flex: 1; flex-direction: column; justify-content: center; }
 .ax-ver__p[hidden] { display: none; }
-.ax-ver__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; animation: ax-foto .6s both; }
-.ax-ver__p::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--c1) 0%, rgb(12 14 20 / .78) 32%, rgb(12 14 20 / .15) 62%, transparent 80%), linear-gradient(180deg, rgb(12 14 20 / .55), transparent 30%); }
-@keyframes ax-foto { from { opacity: 0; transform: scale(1.04); } }
-.ax-ver--img .ax-ver__l { position: relative; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 0; max-width: 470px; margin-top: 30px; counter-reset: f; }
-.ax-ver--img .ax-ver__l li { display: flex; align-items: center; gap: 14px; padding: 12px 22px 12px 12px; border-radius: 18px; border: 1px solid rgb(255 255 255 / .16); background: rgb(12 14 20 / .62); font: 600 clamp(19px, 2vw, 25px)/1.2 var(--font-display); letter-spacing: -.02em; counter-increment: f; box-shadow: 0 10px 30px rgb(0 0 0 / .25); }
-.ax-ver--img .ax-ver__l li::before { content: counter(f); display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 11px; background: #fff; color: var(--c1); font-size: 16px; font-weight: 700; }
-@media (max-width: 1123px) { .ax-ver--img { min-height: 500px; } .ax-ver--img .ax-ver__l { max-width: 400px; } }
+.ax-ver__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; opacity: 0; transform: scale(1.06); transition: opacity .9s ease, transform 6.5s ease-out; }
+.ax-ver__bg.is-on { opacity: 1; transform: none; }
+.ax-ver__p::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--c1) 0%, rgb(12 14 20 / .8) 30%, rgb(12 14 20 / .2) 60%, transparent 80%), linear-gradient(180deg, rgb(12 14 20 / .55), transparent 30%); }
+.ax-ver__dest { margin: 34px 0 0; max-width: 520px; }
+.ax-ver__dest small { display: inline-block; padding: 5px 11px; border-radius: 999px; background: rgb(255 255 255 / .14); border: 1px solid rgb(255 255 255 / .22); font: 700 13px/1.2 var(--font-display); letter-spacing: .08em; text-transform: uppercase; }
+.ax-ver__dest strong { display: block; margin-top: 12px; font: 800 clamp(34px, 4.4vw, 58px)/.98 var(--font-display); letter-spacing: -.01em; text-transform: uppercase; text-wrap: balance; background: linear-gradient(180deg, #fff 30%, #c9cfdc); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+.ax-ver__dest strong.is-longo { font-size: clamp(28px, 3.4vw, 44px); }
+.ax-ver__dest.is-novo > * { animation: ax-sobe .5s both; } .ax-ver__dest.is-novo strong { animation-delay: .06s; }
+.ax-ver--img .ax-ver__l { position: relative; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 0; max-width: 470px; margin-top: 26px; counter-reset: f; }
+.ax-ver--img .ax-ver__l li { display: block; font: inherit; counter-increment: f; }
+.ax-ver__l button { position: relative; display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 9px 22px 9px 9px; overflow: hidden; border-radius: 16px; border: 1px solid transparent; background: none; color: #fff; font: 600 clamp(18px, 1.8vw, 22px)/1.2 var(--font-display); letter-spacing: -.02em; text-align: left; cursor: pointer; opacity: .55; transition: opacity .3s, background-color .3s, border-color .3s; }
+.ax-ver__l button::before { content: counter(f); display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 10px; border: 1.5px solid rgb(255 255 255 / .7); font-size: 15px; font-weight: 700; }
+.ax-ver__l button:hover { opacity: .85; }
+.ax-ver__l [aria-pressed="true"] { opacity: 1; border-color: rgb(255 255 255 / .22); background: rgb(12 14 20 / .66); box-shadow: 0 10px 30px rgb(0 0 0 / .3); }
+.ax-ver__l [aria-pressed="true"]::before { border-color: #fff; background: #fff; color: var(--c1); }
+.ax-ver__l button i { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: #fff; transform: scaleX(0); transform-origin: left; }
+.ax-ver__l [aria-pressed="true"] i { animation: ax-barra var(--t) linear both; }
+@keyframes ax-barra { to { transform: scaleX(1); } }
+@media (hover: hover) { .ax-ver--img:hover .ax-ver__l i { animation-play-state: paused; } }
+@media (max-width: 1123px) { .ax-ver--img { min-height: 520px; } .ax-ver--img .ax-ver__l { max-width: 400px; } .ax-ver__dest { max-width: 420px; } }
 @media (max-width: 619px) {
-  .ax-ver--img { min-height: 600px; }
+  .ax-ver--img { min-height: 660px; }
   .ax-ver__p { justify-content: flex-end; }
-  .ax-ver__bg { object-position: 72% center; }
-  .ax-ver__p::before { background: linear-gradient(180deg, rgb(12 14 20 / .8) 0%, rgb(12 14 20 / .2) 30%, rgb(12 14 20 / .35) 48%, rgb(12 14 20 / .92) 72%, var(--c1) 100%); }
-  .ax-ver--img .ax-ver__l { max-width: none; width: 100%; gap: 8px; }
-  .ax-ver--img .ax-ver__l li { width: 100%; padding: 10px 14px 10px 10px; font-size: 18px; border-radius: 14px; }
-  .ax-ver--img .ax-ver__l li::before { width: 30px; height: 30px; font-size: 14px; }
+  .ax-ver__bg { object-position: var(--x, 72%) center; }
+  .ax-ver__p::before { background: linear-gradient(180deg, rgb(12 14 20 / .8) 0%, rgb(12 14 20 / .15) 26%, rgb(12 14 20 / .3) 40%, rgb(12 14 20 / .92) 64%, var(--c1) 100%); }
+  .ax-ver__dest { margin-top: 0; }
+  .ax-ver__dest strong { font-size: 32px; } .ax-ver__dest strong.is-longo { font-size: 26px; }
+  .ax-ver--img .ax-ver__l { max-width: none; width: 100%; gap: 6px; margin-top: 18px; }
+  .ax-ver--img .ax-ver__l li { width: 100%; }
+  .ax-ver__l button { width: 100%; min-height: 48px; padding: 7px 12px 7px 7px; font-size: 17px; border-radius: 13px; }
+  .ax-ver__l button::before { width: 30px; height: 30px; font-size: 14px; }
 }
-@media (prefers-reduced-motion: reduce) { .ax-ver__bg { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ax-ver__bg { transition: none; transform: none; } .ax-ver__l [aria-pressed="true"] i { animation: none; } .ax-ver__dest.is-novo > * { animation: none; } }
