@@ -804,7 +804,7 @@ document.querySelectorAll('[data-slides]').forEach((m) => {
     <button type="button" class="cbm__x" aria-label="Fechar" data-cbm-fechar>×</button>
     <img class="cbm__obj" src="/img/3d-g/cashback.webp" alt="">
     <p class="cbm__eyebrow">Cashback, o que é isso?</p>
-    <h3 id="cbm-t">Parte do que você paga volta para você no PIX</h3>
+    <h3 id="cbm-t">Parte do que você paga volta para você via PIX</h3>
     <div class="cbm__txt" data-cbm-txt></div>
     <ol class="cbm__passos" data-cbm-passos></ol>
     <p class="cbm__nota" data-cbm-nota></p>
@@ -822,7 +822,7 @@ document.querySelectorAll('[data-slides]').forEach((m) => {
         <p>${cel ? 'Com o chip ativado' : wtx ? 'Com o chip do modem ativado e o contrato concluído' : 'Depois da instalação, com o contrato concluído'}, você recebe <b class="cbm__v nw">${valor}</b> em forma de <b>Cashback</b>, direto na sua conta, via PIX.</p>`;
       $j('[data-cbm-passos]').innerHTML = `<li><b>Você contrata</b><span>Pelo site, em poucos minutos</span></li>
         ${cel ? `<li><b>${n > 1 ? 'Suas linhas são ativadas' : 'Sua linha é ativada'}</b><span>Com número novo ou com o seu, pela portabilidade</span></li>` : wtx ? '<li><b>Você recebe o modem</b><span>Liga na tomada e o chip é ativado</span></li>' : '<li><b>Sua internet é instalada</b><span>Em até 48 horas, sem custo</span></li>'}
-        <li><b>Você recebe ${valor} no PIX</b><span>Em até 7 dias depois ${cel ? 'do chip ativado' : wtx ? 'do chip do modem ativado' : 'da instalação'}</span></li>`;
+        <li><b>Você recebe ${valor} via PIX</b><span>Em até 7 dias depois ${cel ? 'do chip ativado' : wtx ? 'do chip do modem ativado' : 'da instalação'}</span></li>`;
       $j('[data-cbm-nota]').innerHTML = cel
         ? 'O <b>Cashback</b> é pago uma única vez: o valor de uma mensalidade inteira, por linha contratada.'
         : 'O <b>Cashback</b> é pago uma única vez: metade de uma mensalidade do plano escolhido.';

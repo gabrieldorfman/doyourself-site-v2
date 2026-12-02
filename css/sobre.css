@@ -56,3 +56,7 @@
   .pg-so .fim .bt { justify-content: center; width: 100%; } .so-cena { max-width: 340px; margin-inline: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .so-fx__s::before { animation: none; transform: none; width: 100%; height: 100%; } .so-lg__z, .so-lg__z i { transition: none; } }
+
+/* revisão 02/12 */
+.so-sv__b { text-wrap: balance; line-height: 1.3; }
+@media (max-width: 619px) { .so-sv__b { font-size: 14.5px; padding: 7px 13px; } }
