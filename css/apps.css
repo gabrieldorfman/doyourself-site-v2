@@ -110,7 +110,7 @@
 /* 03/12: "Sua próxima maratona" com imagem (cenas próprias, feitas no Magnific).
    Destaque que troca sozinho: o título ativo fica aceso, com o nome grande e uma barrinha que corre;
    os outros ficam apagados. Clique troca na hora. A troca é feita no js/apps.js (2b). */
-.ax-ver--img { --t: 6s; position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 560px; overflow: hidden; background: var(--c1); }
+.ax-ver--img { --t: 6s; position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 640px; overflow: hidden; background: var(--c1); }
 .ax-ver--img > .ax-ver__m { position: relative; z-index: 2; }
 .ax-ver__p { display: flex; flex: 1; flex-direction: column; justify-content: center; }
 .ax-ver__p[hidden] { display: none; }
@@ -133,7 +133,7 @@
 .ax-ver__l [aria-pressed="true"] i { animation: ax-barra var(--t) linear both; }
 @keyframes ax-barra { to { transform: scaleX(1); } }
 @media (hover: hover) { .ax-ver--img:hover .ax-ver__l i { animation-play-state: paused; } }
-@media (max-width: 1123px) { .ax-ver--img { min-height: 520px; } .ax-ver--img .ax-ver__l { max-width: 400px; } .ax-ver__dest { max-width: 420px; } }
+@media (max-width: 1123px) { .ax-ver--img { min-height: 600px; } .ax-ver--img .ax-ver__l { max-width: 400px; } .ax-ver__dest { max-width: 420px; } }
 @media (max-width: 619px) {
   .ax-ver--img { min-height: 660px; }
   .ax-ver__p { justify-content: flex-end; }
