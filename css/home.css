@@ -322,6 +322,7 @@ main > section.combo { background: linear-gradient(180deg, var(--creme) 0%, #e7f
 
 /* animação de entrada (GSAP): itens começam escondidos só quando o script está ativo */
 .gs [data-sobe] { opacity: 0; transform: translateY(28px); }
+.gs [data-sobe].is-in { opacity: 1; transform: none; transition: opacity .8s cubic-bezier(.22, 1, .36, 1), transform .8s cubic-bezier(.22, 1, .36, 1); }
 @media (prefers-reduced-motion: reduce) { .gs [data-sobe] { opacity: 1; transform: none; } }
 main > section.dy > .cx.vantagens { display: grid; }
 .mei { display: block; }
@@ -1800,3 +1801,11 @@ body .bt-mini { min-height: 42px; } .st-mais { min-height: 40px; }
 
 /* rolagem leve: seção fora da tela não anima (a classe vem do js/home.js) */
 .is-fora *, .is-fora *::before, .is-fora *::after { animation-play-state: paused !important; }
+
+/* 02/12: flutuação dos objetos 3D sem GSAP. Usa translate/rotate (e não transform), para não brigar com
+   as animações de entrada e de rolagem do GSAP, que usam transform. Roda no compositor: a rolagem fica lisa. */
+.obj--flu { animation: obj-flu var(--fd, 3.5s) ease-in-out infinite alternate; }
+.obj--flu2 { animation-name: obj-flu2; }
+@keyframes obj-flu { from { translate: 0 14px; rotate: 2deg; } to { translate: 0 -14px; rotate: -2deg; } }
+@keyframes obj-flu2 { from { translate: 0 -14px; rotate: -2deg; } to { translate: 0 14px; rotate: 2deg; } }
+@media (prefers-reduced-motion: reduce) { .obj--flu { animation: none; } }

@@ -16,7 +16,14 @@
   const nav = $('.nav'), tg = $('.nav__toggle');
   const bars = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   const cross = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-  const rotulo = () => { if (!tg) return; const ab = nav.classList.contains('is-open'); const html = (ab ? cross : bars) + '<span>' + (ab ? 'Fechar' : 'Menu') + '</span>'; if (tg.innerHTML !== html) tg.innerHTML = html; tg.setAttribute('aria-label', ab ? 'Fechar o menu' : 'Abrir o menu'); };
+  /* 02/12: compara só o texto. Comparar o innerHTML nunca batia (o navegador reescreve o SVG),
+     e o botão era refeito sem parar, o que deixava a rolagem pesada em todas as páginas. */
+  const rotulo = () => {
+    if (!tg) return; const ab = nav.classList.contains('is-open'), txt = ab ? 'Fechar' : 'Menu', al = ab ? 'Fechar o menu' : 'Abrir o menu';
+    const sp = tg.querySelector(':scope > span');
+    if (!sp || sp.textContent !== txt || tg.children.length !== 2) tg.innerHTML = (ab ? cross : bars) + '<span>' + txt + '</span>';
+    if (tg.getAttribute('aria-label') !== al) tg.setAttribute('aria-label', al);
+  };
   if (nav) { new MutationObserver(rotulo).observe(nav, { attributes: true, attributeFilter: ['class'] }); new MutationObserver(() => setTimeout(rotulo)).observe(tg, { childList: true }); rotulo(); }
 
   /* ---------- Rodapé: colunas abrem no celular ---------- */
@@ -222,7 +229,7 @@
   });
 
   /* ---------- Cards de plano ---------- */
-  const APPS = { 'youtube-premium': '/img/apps/youtube-premium-logo.svg', paramount: '/img/apps/paramount-44.svg', 'hbo-max': '/img/apps/hbo-max.png', globoplay: '/img/apps/globoplay.png', whatsapp: '/img/apps/whatsapp.svg' };
+  const APPS = { 'youtube-premium': '/img/apps/youtube-premium-logo.svg', paramount: '/img/apps/paramount-44.svg', 'hbo-max': '/img/apps/hbo-max.webp', globoplay: '/img/apps/globoplay.webp', whatsapp: '/img/apps/whatsapp.svg' };
   const precoHtml = (v, id) => { const { i, d } = partes(v); return `<p class="pc__preco"><small>R$</small><b data-num data-v="${v}" data-id="${id}">${i}</b><i>,${d}</i><em>/mês</em></p>`; };
   // cashback em destaque nos cards: o mesmo cifrão 3D do site, em miniatura
   // k = { plano, preco (centavos/mês), valor (centavos), linhas, tipo: net | emp | cel }
@@ -344,7 +351,7 @@
   /* internet: cards de casa (sem o 1000 e o 2000), o 1000 Mega em destaque e a lista para empresas */
   const V1 = ''; // páginas de cada plano agora estão na própria v2
   const DET = DY.paginaPlano || {};
-  const LOGO = { 'GloboPlay': ['/img/apps/globoplay.png', 'Globoplay'], 'Paramount+': ['/img/apps/paramount-44.svg', 'Paramount+'], 'HBO Max': ['/img/apps/hbo-max.png', 'HBO Max'], 'YouTube Premium': ['/img/apps/youtube-premium-logo.svg', 'YouTube Premium'], 'Somente Internet': ['/img/3d-g/wifi.webp', 'Só internet'] };
+  const LOGO = { 'GloboPlay': ['/img/apps/globoplay.webp', 'Globoplay'], 'Paramount+': ['/img/apps/paramount-44.svg', 'Paramount+'], 'HBO Max': ['/img/apps/hbo-max.webp', 'HBO Max'], 'YouTube Premium': ['/img/apps/youtube-premium-logo.svg', 'YouTube Premium'], 'Somente Internet': ['/img/3d-g/wifi.webp', 'Só internet'] };
   const escolha = {}; // plano -> índice da opção
   const net = $('[data-net]');
   const tNet = trilho(net);
@@ -667,10 +674,9 @@
   if (temGsap) {
     document.documentElement.classList.add('gs');
     gsap.registerPlugin(ScrollTrigger);
-    // os objetos 3D flutuam devagar
-    // (só enquanto estão na tela, para a rolagem ficar leve)
-    const flut = new Map(), vis = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { const tw = flut.get(e.target); if (tw) e.isIntersecting ? tw.play() : tw.pause(); }), { rootMargin: '120px' }) : null;
-    $$('.obj').forEach((o, i) => { const tw = gsap.to(o, { y: i % 2 ? 14 : -14, rotation: i % 2 ? 2 : -2, duration: 3.2 + (i % 3) * .5, ease: 'sine.inOut', yoyo: true, repeat: -1 }); flut.set(o, tw); if (vis) vis.observe(o); });
+    // os objetos 3D flutuam devagar: animação do próprio navegador (translate/rotate, em css/home.css),
+    // que roda fora do processamento principal e para sozinha fora da tela (.is-fora). Desde 02/12.
+    $$('.obj').forEach((o, i) => { o.classList.add('obj--flu'); o.style.setProperty('--fd', 3.2 + (i % 3) * .5 + 's'); if (i % 2) o.classList.add('obj--flu2'); });
     // entrada do topo
     if ($('.topo__cena')) {
     gsap.from('.topo__cena .obj', { y: 60, scale: .85, autoAlpha: 0, duration: 1, stagger: .14, ease: 'back.out(1.6)', delay: .15 });
@@ -678,9 +684,16 @@
     }
     if ($('.topo__cep')) gsap.from('.topo__cep', { y: 30, autoAlpha: 0, duration: .8, ease: 'power3.out', delay: .35 });
     // ao chegar em cada bloco
-    $$('[data-sobe]').forEach((el) => gsap.to(el, { y: 0, autoAlpha: 1, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 86%', once: true } }));
+    // (02/12: sem GSAP. A classe liga uma transição do próprio navegador, que roda fora do processamento principal;
+    //  o que já passou da tela também aparece, mesmo num pulo pelo menu. Depois de aparecer, o atributo sai.)
+    const sobe = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return; const el = e.target; sobe.unobserve(el); el.classList.add('is-in');
+      setTimeout(() => { el.removeAttribute('data-sobe'); el.classList.remove('is-in'); }, 950);
+    }), { rootMargin: '100000px 0px -14% 0px' });
+    $$('[data-sobe]').forEach((el) => sobe.observe(el));
     // o objeto da abertura de cada serviço sobe um pouco com a rolagem
-    $$('.abre').forEach((a) => { const o = $$('.abre__obj .obj', a); if (o.length) gsap.fromTo(o, { yPercent: 12 }, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: a, start: 'top bottom', end: 'bottom top', scrub: 1 } }); });
+    // (só no computador: no celular e no tablet o efeito ligado à rolagem pesa mais do que enfeita)
+    if (matchMedia('(min-width: 1124px) and (hover: hover)').matches) $$('.abre').forEach((a) => { const o = $$('.abre__obj .obj', a); if (o.length) gsap.fromTo(o, { yPercent: 12 }, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: a, start: 'top bottom', end: 'bottom top', scrub: 1 } }); });
     // cards entram em sequência
     $$('.cards').forEach((cs) => ScrollTrigger.create({ trigger: cs, start: 'top 85%', once: true, onEnter: () => gsap.from($$('.pc', cs), { y: 40, autoAlpha: 0, duration: .7, stagger: .08, ease: 'power3.out', clearProps: 'all' }) }));
     addEventListener('load', () => ScrollTrigger.refresh());

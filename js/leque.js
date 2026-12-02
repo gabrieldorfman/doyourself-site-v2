@@ -4,13 +4,13 @@
    Dados: DY.catalogo (js/config.js). Ao trocar o estado, os cartões saem e voltam e os preços contam até o valor novo. */
 (function () {
   const APPS = {
-    'aya-books': ['/img/apps/aya-books.png', 'Aya Books'],
-    'aya-bancah': ['/img/apps/aya-bancah.png', 'Aya Bancah'],
+    'aya-books': ['/img/apps/aya-books.webp', 'Aya Books'],
+    'aya-bancah': ['/img/apps/aya-bancah.webp', 'Aya Bancah'],
     'paramount': ['/img/apps/paramount-44.svg', 'Paramount+'],
     'paramount-44': ['/img/apps/paramount-44.svg', 'Paramount+'],
     'youtube-premium': ['/img/apps/youtube-premium-logo.svg', 'YouTube Premium'],
-    'hbo-max': ['/img/apps/hbo-max.png', 'HBO Max'],
-    'globoplay': ['/img/apps/globoplay.png', 'Globoplay'],
+    'hbo-max': ['/img/apps/hbo-max.webp', 'HBO Max'],
+    'globoplay': ['/img/apps/globoplay.webp', 'Globoplay'],
   };
   const ICO = {
     down: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M10 5v9M6.5 10.5 10 14l3.5-3.5"/></svg>',

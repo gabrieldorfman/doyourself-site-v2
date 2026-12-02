@@ -17,7 +17,7 @@
     internet: { k: 'net', t: 'Internet fibra', curto: 'Internet', art: 'a internet', ok: 'Internet adicionada!', de: 'da internet', img: '/img/3d-g/modem6.webp', cb: '50% de uma mensalidade', marco: 'depois da instalação' },
     celular: { k: 'cel', t: 'Plano de celular', curto: 'Celular', art: 'o celular', ok: 'Celular adicionado!', de: 'do celular', img: '/img/3d-g/celular.webp', cb: '100% de uma mensalidade por linha', marco: 'depois do chip ativado' },
   };
-  const LOGO = { 'GloboPlay': ['/img/apps/globoplay.png', 'Globoplay'], 'Paramount+': ['/img/apps/paramount-44.svg', 'Paramount+'], 'HBO Max': ['/img/apps/hbo-max.png', 'HBO Max'], 'YouTube Premium': ['/img/apps/youtube-premium-logo.svg', 'YouTube Premium'] };
+  const LOGO = { 'GloboPlay': ['/img/apps/globoplay.webp', 'Globoplay'], 'Paramount+': ['/img/apps/paramount-44.svg', 'Paramount+'], 'HBO Max': ['/img/apps/hbo-max.webp', 'HBO Max'], 'YouTube Premium': ['/img/apps/youtube-premium-logo.svg', 'YouTube Premium'] };
   const nb = (t) => String(t).replace(/(\d) (Mega|GB)/g, '$1\u00a0$2').replace(/R\$ /g, 'R$\u00a0'), junta = (l) => l.join(', ').replace(/, ([^,]*)$/, ' e $1');
   const nomeOp = (o) => (o.nome === 'Somente Internet' ? 'Só internet' : (LOGO[o.nome] || [0, o.nome])[1]);
 
