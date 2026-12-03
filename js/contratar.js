@@ -75,21 +75,28 @@
   const precisaCnpj = () => tem('celular') || (tem('internet') && st.net.para === 'empresa') || (tem('energia') && st.luz.tit === 'cnpj');
 
   /* ---------- resumo ---------- */
+  // nome curto de cada item, para as listas (passagem e barra)
+  const curto = (i) => (i.produto === 'energia' ? 'Conta de luz com desconto' : i.produto === 'internet' ? i.titulo.replace('Internet fibra de ', 'Internet ') : i.titulo.replace(' de celular', ''));
+  const cbMini = (v) => `<span class="cbk cbk--p"><img src="/img/3d/cashback-p.webp" alt="">+ <b>${brl(v)}</b> de Cashback<span class="cbk__u">, uma vez</span></span>`;
+  // 03/12: o preço por mês vem primeiro; o Cashback aparece depois, como bônus
+  function htmlTotal(l) {
+    const luz = l.some((i) => i.produto === 'energia'), net = l.some((i) => i.produto === 'internet');
+    const nt = [luz ? 'A conta de luz é uma estimativa e depende da sua fatura.' : '', net ? (boleto() ? 'Internet no boleto ou PIX.' : `Internet no débito em conta${st.pag.banco ? ` (${st.pag.banco})` : ''}.`) : ''].filter(Boolean).join(' ');
+    return `<div class="rs__tm"><p><span>Total por mês${luz ? ' <small>(estimativa)</small>' : ''}</span><b data-tm>${brl(soma(l, mes))}</b></p>${nt ? `<small>${nt}</small>` : ''}</div>`;
+  }
   function htmlResumo({ editar = true } = {}) {
     const l = itens(); if (!l.length) return '<p class="rs__vazio">Escolha um serviço para começar.</p>';
-    const tel = l.filter((i) => i.produto !== 'energia'), net = tel.some((i) => i.produto === 'internet');
     return `<ul class="rs">${l.map((i) => `<li data-s="${S[i.produto].k}"><img src="${S[i.produto].img}" alt="" width="64" height="64"><div class="rs__tx"><b>${nb(i.titulo)}</b><small>${nb(i.sub)}</small></div>
-      <p class="rs__v">${i.antes ? `<s>${brl(i.antes)}</s>` : ''}<span><b>${brl(mes(i))}</b><small>/mês</small></span></p>${chipCb(i.cashback)}
+      <p class="rs__v">${i.antes ? `<s>${brl(i.antes)}</s>` : ''}<span><b>${brl(mes(i))}</b><small>/mês</small></span></p>${cbMini(i.cashback)}
       ${editar ? `<p class="rs__a"><button type="button" data-editar="${i.produto}">Alterar</button><button type="button" data-remover="${i.produto}">Remover</button></p>` : ''}</li>`).join('')}</ul>
-      <div class="rs__tot">${tel.length ? `<p class="rs__t"><span>${tel.length > 1 ? 'Internet e celular' : S[tel[0].produto].curto}<small>${net ? (boleto() ? 'Internet no boleto ou PIX' : `Internet no débito em conta${st.pag.banco ? ` (${st.pag.banco})` : ''}`) : 'Valor das linhas'}</small></span><b>${brl(soma(tel, mes))}<small>/mês</small></b></p>` : ''}
-      ${tem('energia') ? `<p class="rs__t"><span>Conta de luz<small>Estimativa, depende da fatura</small></span><b>${brl(l.find((i) => i.produto === 'energia').mensal)}<small>/mês</small></b></p>` : ''}
-      <div class="rs__cb"><img src="/img/3d-g/cashback.webp" alt=""><p><span>Cashback total</span><b data-cbt>${brl(soma(l, (i) => i.cashback))}</b></p><small>Pago uma vez, via PIX na sua conta bancária, em até 7 dias depois que cada contrato é concluído. <button type="button" data-cb>Como funciona</button></small></div></div>`;
+      <div class="rs__tot">${htmlTotal(l)}
+      <div class="rs__cb"><img src="/img/3d-g/cashback.webp" alt=""><p><span>E você ainda recebe de Cashback</span><b data-cbt>${brl(soma(l, (i) => i.cashback))}</b></p><small>Pago uma vez, via PIX na sua conta bancária, em até 7 dias depois que cada contrato é concluído. <button type="button" data-cb>Como funciona</button></small></div></div>`;
   }
   function atualiza() {
     const l = itens(), lado = $('[data-lado]'), semLado = ['endereco', 'consulta', 'servicos', 'resumo', 'gerando', 'fim'].includes(tela);
     lado.hidden = semLado || tela === 'produto' || !l.length; document.body.classList.toggle('com-lado', !lado.hidden);
     if (!lado.hidden) lado.innerHTML = `<div class="lado__c"><h2>Seu pedido</h2><button class="link" type="button" data-alterar>Alterar</button></div>${htmlResumo({ editar: false })}<p class="lado__n">Nada é cobrado agora.</p>`;
-    const r = $('[data-abrir-resumo]'); r.hidden = semLado || !l.length; const rv = $('[data-rod-v]'), nv = 'Cashback ' + brl(soma(l, (i) => i.cashback)); if (rv.textContent !== nv) { rv.textContent = nv; if (gs && !r.hidden) gs.fromTo(r, { scale: 1.08 }, { scale: 1, duration: .5, ease: 'back.out(3)', clearProps: 'all' }); }
+    const r = $('[data-abrir-resumo]'); r.hidden = semLado || !l.length; const rv = $('[data-rod-v]'), nv = brl(soma(l, mes)) + '/mês'; if (rv.textContent !== nv) { rv.textContent = nv; if (gs && !r.hidden) gs.fromTo(r, { scale: 1.08 }, { scale: 1, duration: .5, ease: 'back.out(3)', clearProps: 'all' }); }
     $('[data-jan-resumo]').innerHTML = htmlResumo();
   }
 
@@ -321,29 +328,55 @@
   /* passagem entre serviços, um momento por vez: primeiro o que entrou no pedido, depois o que vem agora.
      Um toque na tela adianta. A próxima tela só é desenhada quando a passagem termina. */
   let cortOn = null;
+  // 03/12: o que entrou no pedido, com o preço por mês, e o pedido até agora (o item novo na cor do serviço)
+  function htmlFeito(f, it) {
+    const l = itens(), luz = it.produto === 'energia', e = luz && E.simular(st.luz.conta);
+    const item = luz
+      ? `<p class="cort__n">${e.pct}% de desconto na sua conta de ${nb(brl(e.conta))}</p><p class="cort__v">Sua nova conta: cerca de <b>${nb(brl(it.mensal))}</b><small>/mês</small></p><small class="cort__nt">É uma estimativa. A proposta com o valor certo chega pelo WhatsApp.</small>`
+      : `<p class="cort__n">${nb(it.titulo)}</p><p class="cort__v"><b>${nb(brl(mes(it)))}</b><small>/mês</small></p>`;
+    const ped = l.length > 1 ? `<div class="cort__ped"><p class="cort__pt">Seu pedido até agora</p><ul>${l.map((i) => `<li data-s="${S[i.produto].k}"${i.produto === it.produto ? ' class="is-novo"' : ''}><img src="${S[i.produto].img}" alt=""><span>${nb(curto(i))}</span><b>${nb(brl(mes(i)))}<small>/mês</small></b></li>`).join('')}</ul>
+      <p class="cort__tot"><span>Total por mês${l.some((i) => i.produto === 'energia') ? ' <small>(estimativa)</small>' : ''}</span><b>${nb(brl(soma(l, mes)))}</b></p><p class="cort__cbt"><img src="/img/3d/cashback-p.webp" alt="">Cashback total de <b>${nb(brl(soma(l, (i) => i.cashback)))}</b>, uma vez, via PIX</p></div>` : '';
+    return `<div class="cort__o"><img src="${f.img}" alt="">${CHECK}</div><b class="cort__h">${f.ok}</b><div class="cort__it">${item}<p class="cort__cb"><img src="/img/3d/cashback-p.webp" alt="">Cashback deste item: <b>${nb(brl(it.cashback))}</b></p></div>${ped}<button class="bt bt--marca cort__bt" type="button">Continuar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
+  }
+  /* passagem entre serviços, um momento por vez: primeiro o que entrou no pedido (espera o toque em Continuar),
+     depois o que vem agora. A próxima tela só é desenhada quando a passagem termina. */
   function cortina(prox, feito, troca) {
     if (cortOn) return; const x = $('[data-cort]'), m = $('main'), a = prox && S[prox], f = feito && S[feito], it = feito && itens().find((i) => i.produto === feito);
     const obj = (img, ok) => `<div class="cort__o"><img src="${img}" alt="">${ok ? CHECK : ''}</div>`, l = [];
-    if (f) l.push([f.k, `${obj(f.img, true)}<b>${f.ok}</b>${chipCb(it.cashback)}${st.sel.length > 1 ? `<ul class="cort__p" aria-hidden="true">${st.sel.map((s) => `<li class="${st.ok[s] ? 'is-ok' : ''}" data-s="${S[s].k}"><img src="${S[s].img}" alt=""></li>`).join('')}</ul>` : ''}`]);
+    if (f) l.push([f.k, htmlFeito(f, it), 'ok']);
     l.push(a ? [a.k, `${obj(a.img)}<b>${f ? 'Agora, ' + a.art : st.sel.length > 1 ? 'Primeiro, ' + a.art : a.t}</b>`] : ['marca', `${obj('/img/3d-g/cashback.webp')}<b>Seu pedido está montado!</b>`]);
-    x.innerHTML = l.map(([k, h]) => `<div class="cort__q" data-s="${k}"><div>${h}</div></div>`).join(''); x.hidden = false; m.inert = true;
-    const qs = $$('.cort__q', x), DUR = f ? [1.9, 1.5] : [1.2]; let tl, tm, trocou = false;
+    x.innerHTML = l.map(([k, h, ok]) => `<div class="cort__q${ok ? ' cort__q--ok' : ''}" data-s="${k}"><div>${h}</div></div>`).join(''); x.hidden = false; m.inert = true;
+    const qs = $$('.cort__q', x), DUR = f ? [2.75, 1.5] : [1.2], bt = $('.cort__bt', x); let tl, tm, trocou = false;
     const some = () => { if (tl) tl.kill(); clearTimeout(tm); x.hidden = true; x.innerHTML = ''; m.inert = false; cortOn = x.onclick = null; };
     const passa = () => { if (!trocou) { trocou = true; m.inert = false; troca(); m.inert = true; } };
     const acaba = () => { passa(); some(); const h = $('h1', m); if (h) h.focus({ preventScroll: true }); };
+    const foca = () => { if (bt) bt.focus({ preventScroll: true }); };
     cortOn = some;
-    if (!gs) { let k = 0; const vez = () => { if (k >= qs.length) return acaba(); qs.forEach((e, j) => (e.hidden = j !== k)); tm = setTimeout(vez, DUR[k++] * 1000); }; x.onclick = () => { clearTimeout(tm); vez(); }; return vez(); }
-    gs.set(x, { clearProps: 'all' }); tl = gs.timeline({ onComplete: acaba }); let t = 0; const troco = [];
+    if (!gs) { let k = 0; const vez = () => { if (k >= qs.length) return acaba(); qs.forEach((e, j) => (e.hidden = j !== k)); const ok = qs[k].classList.contains('cort__q--ok'); k++; if (ok) foca(); else tm = setTimeout(vez, DUR[k - 1] * 1000); }; x.onclick = () => { clearTimeout(tm); vez(); }; return vez(); }
+    gs.set(x, { clearProps: 'all' }); tl = gs.timeline({ onComplete: acaba }); let t = 0, pausa = 0; const troco = [];
     qs.forEach((e, k) => {
-      const im = $('.cort__o img', e), ck = $('.ck', e), tx = $$('b, .cbk, .cort__p', $('div', e)).filter((z) => z.parentElement === e.firstChild);
+      const o = $('.cort__o', e), im = $('img', o), ck = $('.ck', e);
       tl.fromTo(e, { clipPath: 'circle(0% at 50% 100%)' }, { clipPath: 'circle(150% at 50% 100%)', duration: .45, ease: 'power2.in' }, t);
       tl.from(im, { scale: .4, rotate: -14, y: 40, autoAlpha: 0, duration: .55, ease: 'back.out(1.8)' }, t + .25);
       if (ck) { tl.from(ck, { scale: 0, duration: .45, ease: 'back.out(2.4)' }, t + .65); tl.to($('path', ck), { strokeDashoffset: 0, duration: .4, ease: 'power2.out' }, t + .8); }
-      tl.from(tx, { y: 24, autoAlpha: 0, duration: .35, stagger: .1 }, t + (ck ? .6 : .4));
+      if (e.classList.contains('cort__q--ok')) {
+        // começa grande no meio da tela; depois o objeto sobe, diminui e o resto aparece embaixo
+        const h = $('.cort__h', e), resto = $$('.cort__it, .cort__ped, .cort__bt', e), sc = 1.9, gap = 18;
+        const R = o.getBoundingClientRect(), H = h.getBoundingClientRect(), alto = R.height * sc + gap + H.height, topo = innerHeight / 2 - alto / 2;
+        tl.fromTo(o, { y: topo + (R.height * sc) / 2 - (R.top + R.height / 2), scale: sc }, { y: 0, scale: 1, duration: .65, ease: 'power3.inOut' }, t + 1.45);
+        tl.fromTo(h, { y: topo + R.height * sc + gap - H.top }, { y: 0, duration: .65, ease: 'power3.inOut' }, t + 1.45);
+        tl.from(h, { autoAlpha: 0, scale: .9, duration: .35 }, t + .6);
+        tl.from(resto, { y: 30, autoAlpha: 0, duration: .4, stagger: .12, ease: 'power2.out' }, t + 1.75);
+        pausa = t + 2.45; tl.addPause(pausa, foca);
+      } else tl.from($$('b, .cbk, .cort__p', $('div', e)).filter((z) => z.parentElement === e.firstChild), { y: 24, autoAlpha: 0, duration: .35, stagger: .1 }, t + (ck ? .6 : .4));
       t += DUR[k]; troco.push(t);
     });
     tl.call(passa, null, t - .1).to(x, { yPercent: -100, duration: .5, ease: 'power3.inOut' }, t);
-    x.onclick = () => { const p = troco.find((v) => v > tl.time() + .05); if (p) tl.time(Math.min(p, t - .12), false); };
+    x.onclick = () => {
+      if (tl.paused()) return tl.play();
+      if (pausa && tl.time() < pausa) { tl.pause(pausa + .002); return foca(); }
+      const p = troco.find((v) => v > tl.time() + .05); if (p) tl.time(Math.min(p, t - .12), false);
+    };
   }
 
   /* ========== 4. PRODUTO ========== */
@@ -388,8 +421,17 @@
   const P = {
     energia: () => `${passos()}${cab('Quanto vem a sua conta de luz?', 'Digite o valor e veja o desconto na hora.', { s: 'luz', img: S.energia.img })}
       <section class="bl"><h2>A conta está em nome de quem?</h2>${opcoes('luz.tit', 'Titular da conta de luz', [['cpf', 'CPF', 'Casa ou apartamento', '/img/3d-g/casa.webp'], ['cnpj', 'CNPJ', 'Condomínio ou empresa', '/img/3d-g/predio.webp']], st.luz.tit, 'ops--2')}</section>
-      <section class="bl" data-b2${st.luz.tit ? '' : ' hidden'}><div class="sm" data-sm><div class="sm__in"><h2><label for="sm-c">Valor da sua conta por mês</label></h2><p>Use o total de uma fatura recente.</p><label class="val"><span>R$</span><input id="sm-c" data-conta inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="sm-m" value="${st.luz.conta ? DY.formatarReais(String(st.luz.conta).replace('.', ',')) : ''}"></label><p class="sm__m" id="sm-m" role="status" data-sm-m></p><div class="chips">${[500, 800, 1500, 3000, 8000].map((v) => `<button type="button" data-chip="${v}">R$ ${mil(v)}</button>`).join('')}</div></div>
-        <div class="sm__out" data-sim-out><p class="sm__p" role="status" data-o="p">Seu desconto aparece aqui</p><div class="sm__g" aria-hidden="true"><p><small>Hoje</small><i class="sm__h"></i><s data-o="de">R$ 0,00</s></p><p><small>Com desconto</small><i class="sm__n" data-o="bar"></i><b data-o="nova">R$ 0,00</b></p></div><dl><div><dt>Economia por mês</dt><dd data-o="mes">R$ 0,00</dd></div><div><dt>Economia em um ano</dt><dd data-o="ano">R$ 0,00</dd></div></dl><p class="pn__cb"><img src="/img/3d/cashback-p.webp" alt=""><span>Cashback de <b data-o="cb">R$ 0,00</b></span></p><p class="nota">Estimativa. O valor certo sai da sua fatura, e você aprova antes. A primeira fatura com desconto pode levar até 90 dias.</p></div></div></section>
+      <section class="bl bl--sim" data-b2${st.luz.tit ? '' : ' hidden'}><div class="en-regua en-regua--ct is-baixo" data-sm>
+        <div class="en-regua__in"><label class="en-regua__rot" for="sm-c">Valor da sua conta de luz por mês</label>
+          <div class="en-regua__v"><span aria-hidden="true">R$</span><input id="sm-c" type="text" data-conta inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="0,00" aria-describedby="sm-m" value="${st.luz.conta ? brl(c(st.luz.conta)).slice(3) : ''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></div>
+          <input type="range" min="500" max="10000" step="50" value="${limita(st.luz.conta || 500, 500, 10000)}" aria-label="Arraste para escolher o valor da conta" data-sm-r>
+          <div class="en-regua__m" aria-hidden="true"><span>R$ 500</span><span>R$ 10.000</span></div>
+          <p class="en-nota" id="sm-m" role="status" data-sm-m>Use o total de uma fatura recente. Digite o valor exato, com centavos, ou arraste a barra.</p></div>
+        <div class="en-contas" aria-hidden="true" data-sim-out>
+          <div class="en-conta en-conta--a"><i></i><small>Hoje</small><b data-o="de">—</b></div>
+          <div class="en-conta en-conta--b"><i></i><em class="en-conta__pct" data-o="pct">—</em><small>Com o desconto</small><b data-o="nova">—</b></div></div>
+        <dl class="en-res" aria-live="polite"><div><dt>Economia por mês</dt><dd data-o="mes">—</dd></div><div class="is-cb"><dt>Cashback via PIX, uma vez</dt><dd data-o="cb">—</dd></div></dl>
+        <p class="en-nota en-nota--c">É uma estimativa. O valor certo sai da sua fatura, e você aprova antes. A primeira fatura com desconto pode levar até 90 dias.</p></div></section>
       ${duvida('Dúvidas sobre a energia?', '/energia', 'Veja como o desconto funciona.')}`,
     internet() {
       const l = planosNet(), tem2 = st.todosNet || (st.net.id && pNet().id === '2000'), vis = l.filter((p) => p.id !== '2000' || tem2), sel = st.net.id ? pNet() : null, of = oferta(vis), ord = [of, ...vis.filter((p) => p !== of)], emp = st.net.para === 'empresa';
@@ -429,7 +471,7 @@
         if (novo) { const pn = $('.pn', w); if (gs) { gs.from(pn, { y: -24, autoAlpha: 0, scale: .97, duration: .45, ease: 'power3.out', clearProps: 'all' }); gs.from($$('.ap,.pn__ap li,.pn__inc li,.qtd', pn), { y: 18, autoAlpha: 0, duration: .4, stagger: .06, delay: .15, ease: 'power2.out', clearProps: 'all' }); } rola(pn, 'nearest'); } };
       el.onclick = (e) => {
         if (tela !== 'produto') return;
-        const o = e.target.closest('[data-ops] [data-v]'), p = e.target.closest('[data-plano]'), a = e.target.closest('[data-op]'), l = e.target.closest('[data-l]'), ch = e.target.closest('[data-chip]'), sx = e.target.closest('[data-seta]');
+        const o = e.target.closest('[data-ops] [data-v]'), p = e.target.closest('[data-plano]'), a = e.target.closest('[data-op]'), l = e.target.closest('[data-l]'), sx = e.target.closest('[data-seta]');
         if (o) {
           const nome = o.parentElement.dataset.ops, v = o.dataset.v, eraVazio = { 'luz.tit': !st.luz.tit, 'net.para': !st.net.para, 'cel.tipo': !st.cel.tipo, 'cel.porta': st.cel.porta === null }[nome];
           if (nome === 'luz.tit') st.luz.tit = v;
@@ -447,18 +489,31 @@
         else if (l) { st.cel.n = limita(st.cel.n + +l.dataset.l, 1, maxLinhas()); pintaPainel(); const f = $(`[data-l="${l.dataset.l}"]`, el); (f.disabled ? $(`[data-l="${-l.dataset.l}"]`, el) : f).focus({ preventScroll: true }); if (gs) gs.fromTo($('.qtd output', el), { scale: 1.5 }, { scale: 1, duration: .35, ease: 'back.out(3)', clearProps: 'all' }); botao(); atualiza(); }
         else if (sx) tr.scrollBy({ left: +sx.dataset.seta * tr.clientWidth * .75, behavior: calmo ? 'instant' : 'smooth' });
         else if (e.target.closest('[data-todos]')) { st.todosNet = true; refaz(); centra($('[data-plano="2000"]', el)); $('[data-plano="2000"]', el).focus({ preventScroll: true }); }
-        else if (ch) { const i = $('[data-conta]', el); i.value = DY.formatarReais(ch.dataset.chip); sim(); rola($('[data-sim-out]', el), 'nearest'); }
         else if (e.target.closest('[data-pular]')) { delete st.ok[s]; st.sel = st.sel.filter((x) => x !== s); if (!st.sel.length) { if (st.editando) { st.editando = false; mostra('resumo'); } else { st.idx = 0; mostra('servicos', { volta: true }); } return; } if (st.editando) return segue(); st.idx--; segue(); }
       };
-      const i = $('[data-conta]', el); let tm;
-      function sim() {
-        st.luz.conta = DY.lerReais(i.value); const r = E.simular(st.luz.conta), ok = r.elegivel, w = $('[data-sm]', el), O = (k) => $(`[data-o="${k}"]`, w); $$('[data-chip]', el).forEach((x) => x.setAttribute('aria-pressed', +x.dataset.chip === st.luz.conta));
-        w.classList.toggle('is-ok', ok); const t = ok ? `Seu desconto é de <b>${r.pct}%</b>` : 'Seu desconto aparece aqui'; if (O('p').innerHTML !== t) { O('p').innerHTML = t; if (gs && ok) gs.fromTo($('b', O('p')), { scale: .4 }, { scale: 1, duration: .5, ease: 'back.out(3)', clearProps: 'all' }); }
-        contaAte(O('de'), ok ? r.conta : 0); contaAte(O('nova'), ok ? r.comDesconto : 0); contaAte(O('mes'), ok ? r.economiaMes : 0); contaAte(O('ano'), ok ? r.economiaMes * 12 : 0); contaAte(O('cb'), ok ? r.cashback : 0); O('bar').style.width = (ok ? 100 - r.pct : 100) + '%';
-        clearTimeout(tm); const m = $('[data-sm-m]', w), baixa = st.luz.conta && !ok; m.textContent = ''; if (baixa) tm = setTimeout(() => (m.textContent = `O desconto vale para contas a partir de R$ ${E.minimo}.`), 700);
+      // régua da energia (a mesma do site): caixa com o valor exato e barra de R$ 500 a R$ 10.000, andando juntas
+      const i = $('[data-conta]', el), rg = $('[data-sm-r]', el); let tm;
+      const dica = 'Use o total de uma fatura recente. Digite o valor exato, com centavos, ou arraste a barra.';
+      const barra = () => { const v = limita(st.luz.conta || +rg.min, +rg.min, +rg.max); rg.value = v; rg.style.setProperty('--p', ((v - rg.min) / (rg.max - rg.min)) * 100 + '%'); };
+      const aviso = (msg) => { const w = $('[data-sm]', el), m = $('[data-sm-m]', w); m.textContent = msg || dica; w.classList.toggle('is-aviso', !!msg); if (msg) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); };
+      const confere = () => aviso(st.luz.conta && st.luz.conta < E.minimo ? `O desconto vale para contas a partir de R$ ${mil(E.minimo)}.` : '');
+      function sim(lido = true) {
+        if (lido) st.luz.conta = DY.lerReais(i.value);
+        const r = E.simular(st.luz.conta), ok = r.elegivel, w = $('[data-sm]', el), O = (k) => $(`[data-o="${k}"]`, w);
+        w.classList.toggle('is-baixo', !ok); w.style.setProperty('--h', (ok ? 100 - r.pct : 100) + '%'); O('pct').textContent = ok ? '−' + r.pct + '%' : '—';
+        [['de', r.conta], ['nova', r.comDesconto], ['mes', r.economiaMes], ['cb', r.cashback]].forEach(([k, v]) => { if (ok) contaAte(O(k), v); else { O(k).dataset.v = 0; O(k).textContent = '—'; } });
+        rg.setAttribute('aria-valuetext', brl(c(st.luz.conta || 0)));
         botao(); atualiza();
       }
-      if (i) { i.addEventListener('input', () => { const resto = i.value.length - i.selectionStart; i.value = DY.formatarReais(i.value); const x = Math.max(0, i.value.length - resto); i.setSelectionRange(x, x); sim(); }); i.addEventListener('keydown', (e) => { if (e.key === 'Enter') { i.blur(); rola($('[data-sim-out]', el)); } }); if (st.luz.conta) sim(); }
+      if (i) {
+        i.addEventListener('input', () => { const resto = i.value.length - i.selectionStart; i.value = DY.formatarReais(i.value); const x = Math.max(0, i.value.length - resto); i.setSelectionRange(x, x); sim(); barra(); aviso(''); clearTimeout(tm); tm = setTimeout(confere, 1200); });
+        rg.addEventListener('input', () => { st.luz.conta = +rg.value; i.value = brl(c(st.luz.conta)).slice(3); barra(); sim(false); aviso(''); });
+        i.addEventListener('focus', () => setTimeout(() => i.select(), 0));
+        i.addEventListener('blur', () => { clearTimeout(tm); if (st.luz.conta) i.value = brl(c(st.luz.conta)).slice(3); confere(); });
+        i.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); i.blur(); rola($('[data-sim-out]', el)); } });
+        $('.en-regua__v', el).addEventListener('click', (e) => { if (e.target !== i) i.focus(); });
+        barra(); if (st.luz.conta) { sim(false); confere(); }
+      }
     },
   };
   function segue() {
