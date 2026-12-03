@@ -1,5 +1,5 @@
 /* Do Yourself v2 — páginas de energia
-   1. Régua: arrasta o valor e a conta cai
+   1. Valores do passo a passo (a régua fica em js/home.js)
    2. Caminho da energia, itens da fatura, áreas do prédio e tipos de comércio
    3. Faixas de desconto, lidas de DY.energia
    4. Soma das unidades (empresas) e perguntas do síndico */
@@ -16,24 +16,7 @@
     });
   };
 
-  /* 1. régua */
-  $$('[data-en-regua]').forEach((el) => {
-    const r = $('input[type=range]', el), apt = $('[data-en-apt]', el), ir = $('[data-en-ir]', el), zap = $('[data-en-zap]', el);
-    zap.target = '_blank'; zap.rel = 'noopener';
-    const pinta = () => {
-      const v = +r.value, s = E.simular(v), n = apt ? +apt.value || 0 : 0;
-      poe(el, { de: s.conta, para: s.comDesconto, mes: s.economiaMes, ano: s.economiaMes * 12, cb: s.cashback });
-      if (apt) $('[data-en="apt"]', el).textContent = n ? brl(Math.floor((s.economiaMes * 12) / n)) : '—';
-      el.style.setProperty('--h', 100 - s.pct + '%'); $$('[data-en-pct]', el).forEach((x) => (x.textContent = '−' + s.pct + '%'));
-      r.style.setProperty('--p', ((v - r.min) / (r.max - r.min)) * 100 + '%');
-      r.setAttribute('aria-valuetext', brl(s.conta));
-      ir.href = '/contratar?origem=energia&conta=' + v;
-      zap.href = DY.linkWhatsApp(`Olá! Simulei no site: ${apt ? 'a conta das áreas comuns é' : 'minha conta de luz é'} de ${brl(s.conta)} e quero o desconto.`);
-    };
-    r.addEventListener('input', pinta);
-    if (apt) apt.addEventListener('input', () => { apt.value = apt.value.replace(/\D/g, ''); pinta(); });
-    pinta();
-  });
+  /* 1. régua: o código fica em js/home.js desde 03/12 (o simulador é uma peça só, também na home) */
   $$('[data-en-jo]').forEach((x) => { const s = E.simular(800); x.textContent = brl({ de: s.conta, para: s.comDesconto, mes: s.economiaMes, cb: s.cashback }[x.dataset.enJo]); });
 
   /* 2. escolhas */

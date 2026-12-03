@@ -1,23 +1,20 @@
-<div class="sub" id="simulador">
-  <div class="sim" data-sim data-sobe>
-    <div class="sim__in">
-      <h3 class="sim__q"><label for="sim-conta">Qual é o valor da sua conta de luz?</label></h3>
-      <p class="sim__ajuda" id="sim-ajuda">Digite o total da sua fatura ou a média dos últimos meses.</p>
-      <label class="sim__campo"><span aria-hidden="true">R$</span><input id="sim-conta" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="0" aria-label="Valor da sua conta de luz em reais" aria-describedby="sim-ajuda sim-msg" data-sim-conta></label>
-      <p class="sim__msg" id="sim-msg" role="status" data-sim-msg></p>
-      <p class="sim__nota">Disponível para contas a partir de <b data-sim-min>R$ 500</b>. Atendemos o Brasil todo e confirmamos a disponibilidade pelo WhatsApp.</p>
-    </div>
-    <div class="sim__out">
-      <p class="sim__pct" data-out="rot" role="status">Digite o valor da sua conta para ver o seu desconto</p>
-      <div class="sim__res">
-        <div class="sim__nova"><span data-out="de">Sua nova conta fica em:</span><p><span class="sim__para">Para:</span><span class="sim__preco"><b data-out="nova">R$ 0,00</b><small>/mês</small></span></p></div>
-        <div class="sim__linha"><span>Economia por mês</span><b data-out="mes">R$ 0,00</b></div>
-        <div class="sim__linha"><span>Economia em um ano</span><b data-out="ano">R$ 0,00</b></div>
-        <div class="sim__linha sim__linha--cb"><span>Cashback via PIX, uma vez</span><b data-out="cb">R$ 0,00</b></div>
-      </div>
-      <a class="bt bt--luz" data-sim-ir href="/contratar?origem=energia">Quero esse desconto</a>
-      <a class="bt bt--linha" data-sim-zap href="https://wa.me/5541995701636">Falar no WhatsApp</a>
-      <p class="sim__nota">Valores estimados. O valor exato sai da sua fatura.</p>
-    </div>
+<div class="en-regua" id="simulador" data-en-regua data-sobe>
+  <div class="en-regua__in">
+    <label class="en-regua__rot" for="en-v">Minha conta de luz hoje</label>
+    <div class="en-regua__v"><span aria-hidden="true">R$</span><input id="en-v" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="800,00" aria-describedby="en-msg" data-en-v><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></div>
+    <input type="range" min="500" max="10000" step="50" value="800" aria-label="Arraste para escolher o valor da conta" data-en-r>
+    <div class="en-regua__m" aria-hidden="true"><span>R$ 500</span><span>R$ 10.000</span></div>
+    <p class="en-nota" id="en-msg" role="status" data-en-msg>Toque no valor para digitar o exato, com centavos, ou arraste a barra.</p>
   </div>
+  <div class="en-contas" aria-hidden="true">
+    <div class="en-conta en-conta--a"><i></i><small>Hoje</small><b data-en="de">R$ 0,00</b></div>
+    <div class="en-conta en-conta--b"><i></i><em class="en-conta__pct" data-en-pct>−20%</em><small>Com o desconto</small><b data-en="para">R$ 0,00</b></div>
+  </div>
+  <dl class="en-res" aria-live="polite">
+    <div><dt>Economia por mês</dt><dd data-en="mes">R$ 0,00</dd></div>
+    <div class="is-g"><dt>Economia em um ano</dt><dd data-en="ano">R$ 0,00</dd></div>
+    <div class="is-cb"><dt>Cashback via PIX, uma vez</dt><dd data-en="cb">R$ 0,00</dd></div>
+  </dl>
+  <div class="botoes en-regua__b"><a class="bt bt--luz" data-en-ir href="/contratar?origem=energia">Quero esse desconto</a><a class="bt bt--linha" data-en-zap href="https://wa.me/5541995701636">Falar no WhatsApp</a></div>
+  <p class="en-nota en-nota--c">Isto é uma simulação. O desconto real é calculado com a sua fatura e enviado pelo WhatsApp para você aprovar antes de qualquer contrato.</p>
 </div>

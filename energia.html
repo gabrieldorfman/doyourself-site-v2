@@ -39,6 +39,7 @@
 <link rel="stylesheet" href="/css/home.css">
 <link rel="stylesheet" href="/css/paginas.css">
 <link rel="stylesheet" href="/css/energia.css">
+<link rel="stylesheet" href="/css/simulador.css">
 <link rel="stylesheet" href="/css/cenas.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -53,7 +54,7 @@
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Pular para o conteúdo</a>
-    <a class="nav__logo" href="/" aria-label="Do Yourself, página inicial"><img src="/img/marca/dy-lockup-menu-claro.svg" alt="Do Yourself" width="178" height="34" loading="lazy" decoding="async"></a>
+    <a class="nav__logo" href="/" aria-label="Do Yourself, página inicial"><img src="/img/marca/dy-lockup-menu-claro.svg" alt="Do Yourself" width="178" height="34"></a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item"><a class="nav__link" href="/">Início</a></div>
       <div class="nav__item">
@@ -116,28 +117,45 @@
     </div>
   </section>
 
+  <!--atalhos-->
+  <section class="dy atalhos-sec atalhos-sec--pg" aria-labelledby="atalhos-h">
+    <div class="cx">
+      <p class="atalhos__t" id="atalhos-h" data-sobe>Atalhos rápidos</p>
+      <nav class="atalhos2 atalhos2--n4" aria-labelledby="atalhos-h" data-sobe>
+        <a class="ata ata--luz" href="#economia"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/lampada.webp" srcset="/img/v/160/3d-g/lampada.webp 160w, /img/v/320/3d-g/lampada.webp 320w, /img/v/480/3d-g/lampada.webp 480w, /img/3d-g/lampada.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Simular valor</b><small>Veja a conta cair na hora</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></a>
+        <a class="ata ata--luz" href="#como-funciona"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/solar.webp" srcset="/img/v/160/3d-g/solar.webp 160w, /img/v/320/3d-g/solar.webp 320w, /img/v/480/3d-g/solar.webp 480w, /img/3d-g/solar.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Como funciona</b><small>Da usina solar até você</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></a>
+        <a class="ata ata--luz" href="#para-quem"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/predio.webp" srcset="/img/v/160/3d-g/predio.webp 160w, /img/v/320/3d-g/predio.webp 320w, /img/v/480/3d-g/predio.webp 480w, /img/3d-g/predio.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Para quem é</b><small>Casa, comércio e prédio</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></a>
+        <a class="ata ata--luz" href="#contratar"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/calendario.webp" srcset="/img/v/160/3d-g/calendario.webp 160w, /img/v/320/3d-g/calendario.webp 320w, /img/v/480/3d-g/calendario.webp 480w, /img/3d-g/calendario.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Como contratar</b><small>Sem obra e sem placa</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></a>
+      </nav>
+    </div>
+  </section>
+<!--/atalhos-->
+
   <section class="dy en-re-sec" id="economia" aria-labelledby="ec-h">
     <div class="cx">
       <div class="sub__topo sub__topo--c" data-sobe><div><span class="eyebrow eyebrow--luz">Sua economia</span><h2 class="h-sec h-sec--m" id="ec-h">Arraste e veja a conta cair</h2><p>Escolha o valor que você paga hoje. O desconto aparece na hora.</p></div></div>
-      <div class="en-regua" data-en-regua data-sobe>
-        <div class="en-regua__in">
-          <label for="en-r"><span>Minha conta hoje</span><output data-en="de" for="en-r">R$ 0,00</output></label>
-          <input id="en-r" type="range" min="500" max="10000" step="50" value="800">
-          <div class="en-regua__m" aria-hidden="true"><span>R$ 500</span><span>R$ 10.000</span></div>
-          <p class="en-nota">Sua conta é outra? <a href="/energia/simulador">Digite o valor exato</a>.</p>
-        </div>
-        <div class="en-contas" aria-hidden="true">
-          <div class="en-conta en-conta--a"><i></i><small>Hoje</small><b data-en="de">R$ 0,00</b></div>
-          <div class="en-conta en-conta--b"><i></i><em class="en-conta__pct" data-en-pct>−20%</em><small>Com o desconto</small><b data-en="para">R$ 0,00</b></div>
-        </div>
-        <dl class="en-res" aria-live="polite">
-          <div><dt>Economia por mês</dt><dd data-en="mes">R$ 0,00</dd></div>
-          <div class="is-g"><dt>Economia em um ano</dt><dd data-en="ano">R$ 0,00</dd></div>
-          <div class="is-cb"><dt>Cashback via PIX, uma vez</dt><dd data-en="cb">R$ 0,00</dd></div>
-        </dl>
-        <div class="botoes en-regua__b"><a class="bt bt--luz" data-en-ir href="/contratar?origem=energia">Quero esse desconto</a><a class="bt bt--linha" data-en-zap href="https://wa.me/5541995701636">Falar no WhatsApp</a></div>
-        <p class="en-nota en-nota--c">Isto é uma simulação. O desconto real é calculado com a sua fatura e enviado pelo WhatsApp para você aprovar antes de qualquer contrato.</p>
-      </div>
+<!--#simulador-->
+<div class="en-regua" id="simulador" data-en-regua data-sobe>
+  <div class="en-regua__in">
+    <label class="en-regua__rot" for="en-v">Minha conta de luz hoje</label>
+    <div class="en-regua__v"><span aria-hidden="true">R$</span><input id="en-v" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="800,00" aria-describedby="en-msg" data-en-v><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></div>
+    <input type="range" min="500" max="10000" step="50" value="800" aria-label="Arraste para escolher o valor da conta" data-en-r>
+    <div class="en-regua__m" aria-hidden="true"><span>R$ 500</span><span>R$ 10.000</span></div>
+    <p class="en-nota" id="en-msg" role="status" data-en-msg>Toque no valor para digitar o exato, com centavos, ou arraste a barra.</p>
+  </div>
+  <div class="en-contas" aria-hidden="true">
+    <div class="en-conta en-conta--a"><i></i><small>Hoje</small><b data-en="de">R$ 0,00</b></div>
+    <div class="en-conta en-conta--b"><i></i><em class="en-conta__pct" data-en-pct>−20%</em><small>Com o desconto</small><b data-en="para">R$ 0,00</b></div>
+  </div>
+  <dl class="en-res" aria-live="polite">
+    <div><dt>Economia por mês</dt><dd data-en="mes">R$ 0,00</dd></div>
+    <div class="is-g"><dt>Economia em um ano</dt><dd data-en="ano">R$ 0,00</dd></div>
+    <div class="is-cb"><dt>Cashback via PIX, uma vez</dt><dd data-en="cb">R$ 0,00</dd></div>
+  </dl>
+  <div class="botoes en-regua__b"><a class="bt bt--luz" data-en-ir href="/contratar?origem=energia">Quero esse desconto</a><a class="bt bt--linha" data-en-zap href="https://wa.me/5541995701636">Falar no WhatsApp</a></div>
+  <p class="en-nota en-nota--c">Isto é uma simulação. O desconto real é calculado com a sua fatura e enviado pelo WhatsApp para você aprovar antes de qualquer contrato.</p>
+</div>
+<!--/simulador-->
     </div>
   </section>
 

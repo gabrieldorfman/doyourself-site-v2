@@ -46,6 +46,8 @@
     else if (ORDEM.includes(st.origem)) st.sel = [st.origem];
     let salvo = null; try { salvo = JSON.parse(sessionStorage.getItem('dy_endereco') || 'null'); } catch (e) { /* */ }
     const cep = so(q.get('cep') || (salvo && salvo.cep)); if (cep.length === 8) { st.end.cep = cep; st.end.numero = (q.get('numero') || (salvo && salvo.numero) || '').slice(0, 6); st.modo = 'cep'; }
+    // 03/12: veio do painel de CEP do site (CEP e número): a tela de endereço confere e já passa para a consulta
+    st.autoIr = q.get('ir') === 'consulta' && !!q.get('numero') && st.end.cep.length === 8;
   })();
 
   /* ---------- planos ---------- */
@@ -223,8 +225,9 @@
         if (n === ultimo && st.achou) return; ultimo = n; st.achou = false; desenhaAchado();
         $('[data-cp=cep]').classList.add('is-busca'); const r = await DY.buscarCep(n);
         if (tela !== 'endereco' || !iCep.isConnected || so(iCep.value) !== n) return; $('[data-cp=cep]').classList.remove('is-busca');
-        if (!r || !DY.UFS[r.uf]) { ultimo = ''; pinta('cep', 'Não encontramos esse CEP. Confira os números ou toque em "Não sei meu CEP".'); return; }
+        if (!r || !DY.UFS[r.uf]) { st.autoIr = false; ultimo = ''; pinta('cep', 'Não encontramos esse CEP. Confira os números ou toque em "Não sei meu CEP".'); return; }
         pinta('cep', ''); Object.assign(st.end, { cep: n, ...r, travado: !!r.logradouro }); st.achou = true; desenhaAchado(foco); if (st.end.numero) confere();
+        if (st.autoIr) { st.autoIr = false; if (endOk()) setTimeout(acao, 350); }
       };
       iCep.addEventListener('input', () => { iCep.value = mascara.cep(iCep.value); busca(true); });
       iCep.addEventListener('blur', () => setTimeout(() => { if (iCep.isConnected && st.modo === 'cep' && iCep.value && so(iCep.value).length < 8) pinta('cep', validar.cep(iCep.value)); }, 250));

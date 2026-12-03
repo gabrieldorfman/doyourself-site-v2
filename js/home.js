@@ -62,7 +62,38 @@
     return lista.filter((e) => { const f = faixa(e.complemento); return f && f.exato == null && n >= f.de && n <= f.ate && (f.par == null || n % 2 === f.par); });
   }
   const tiraTipo = (q) => q.replace(/^(rua|r\.|avenida|av\.?|travessa|tv\.|alameda|al\.|rodovia|estrada)\s+/i, '').trim() || q;
-  const irContratar = (f, cep, num) => { location.href = DY.linkContratar({ ...(f.dataset.cep && f.dataset.cep !== 'home' ? { origem: f.dataset.cep, para: f.dataset.para } : {}), cep: cep.replace(/\D/g, '').replace(/^(\d{5})/, '$1-'), numero: num }, f.closest('footer') ? 'cep-rodape' : 'cep-topo'); };
+  // com CEP e número na mão, o /contratar já abre a consulta (ir=consulta). O painel leva junto o plano clicado.
+  const irContratar = (f, cep, num) => {
+    const x = f._link, base = x ? x.dados : f.dataset.cep && f.dataset.cep !== 'home' ? { origem: f.dataset.cep, para: f.dataset.para } : {};
+    location.href = DY.linkContratar({ ...base, cep: cep.replace(/\D/g, '').replace(/^(\d{5})/, '$1-'), numero: num, ir: 'consulta' }, x ? x.lugar : f.closest('footer') ? 'cep-rodape' : 'cep-topo');
+  };
+
+  /* ---------- Painel de CEP (03/12) ----------
+     Todo link para o /contratar abre este painel na própria página: no celular ele sobe de baixo; no tablet e no
+     computador fica do lado direito, com a página escurecida e o menu visível. Mostra o plano ou serviço escolhido,
+     pede CEP e número (ou rua, em "Não sei meu CEP") e segue para o /contratar. O formulário é uma cópia do rodapé,
+     então tem as mesmas regras. Link com data-direto vai direto, sem painel. */
+  const painel = (() => {
+    const modelo = $('footer .cep--rod'); if (!modelo) return null;
+    const f = modelo.cloneNode(true);
+    f.className = 'cep cep--painel'; f.removeAttribute('data-sobe');
+    f.innerHTML = f.innerHTML.replace(/cidades-rod/g, 'cidades-painel').replace(/sug-rod/g, 'sug-painel');
+    const bt = $('.cep__btn', f); bt.innerHTML = 'Consultar endereço' + bt.innerHTML.slice(bt.innerHTML.indexOf('<svg'));
+    const el = document.createElement('div'); el.className = 'pcep'; el.hidden = true;
+    el.innerHTML = `<div class="pcep__fundo" data-pcep-fecha></div>
+      <section class="pcep__caixa" role="dialog" aria-modal="true" aria-labelledby="pcep-t" tabindex="-1">
+        <i class="pcep__puxa" aria-hidden="true"></i>
+        <button class="pcep__x" type="button" data-pcep-fecha aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div class="pcep__item" data-pcep-item></div>
+        <h2 class="pcep__t" id="pcep-t"></h2>
+        <p class="pcep__d"></p>
+      </section>`;
+    $('.pcep__caixa', el).append(f);
+    const pe = document.createElement('p'); pe.className = 'pcep__pe'; pe.innerHTML = 'Nada é cobrado agora. Prefere falar com uma pessoa? <a data-zap="Olá! Quero saber as ofertas do meu endereço." href="https://wa.me/' + DY.config.whatsapp + '" target="_blank" rel="noopener">Chamar no WhatsApp</a>';
+    $('.pcep__caixa', el).append(pe);
+    document.body.append(el);
+    return { el, f };
+  })();
 
   $$('[data-cep]').forEach((f) => {
     const inCep = $('[name=cep]', f), inNum = $('[name=numero]', f), erro = $('.cep__erro', f);
@@ -191,41 +222,120 @@
     });
   });
 
-  /* ---------- Simulador de energia ----------
-     O cliente digita o valor da conta; a faixa de desconto sai sozinha de DY.energia. Sem valor máximo.
-     Peça única: _partes/simulador.html (home e /energia/simulador). */
-  $$('[data-sim]').forEach((sim) => {
-    const inp = $('[data-sim-conta]', sim), msg = $('[data-sim-msg]', sim), ir = $('[data-sim-ir]', sim), zap = $('[data-sim-zap]', sim);
-    const out = {}; $$('[data-out]', sim).forEach((e) => (out[e.dataset.out] = e));
-    const min = DY.energia.minimo, minTxt = 'R$ ' + partes(min).i, abaixo = `O desconto vale para contas a partir de ${minTxt}.`;
-    $('[data-sim-min]', sim).textContent = minTxt;
-    zap.target = '_blank'; zap.rel = 'noopener';
-    let t, rot = '';
-    const erro = (txt) => { msg.textContent = txt; sim.classList.toggle('is-erro', !!txt); if (txt) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid'); };
-    const avisa = () => { const v = DY.lerReais(inp.value); erro(v && v < min ? abaixo : ''); };
-    const pinta = () => {
-      const v = DY.lerReais(inp.value), s = DY.energia.simular(v), ok = s.elegivel;
-      sim.classList.toggle('is-ok', ok);
-      const novo = ok ? `Seu desconto é de <b>${s.pct}%</b>` : 'Digite o valor da sua conta para ver o seu desconto';
-      if (novo !== rot) { out.rot.innerHTML = novo; rot = novo; }
-      out.de.innerHTML = ok ? `Sua conta cai de <s>${DY.brl(s.conta)}</s>` : 'Sua nova conta fica em:';
-      out.nova.textContent = DY.brl(ok ? s.comDesconto : 0); out.mes.textContent = DY.brl(ok ? s.economiaMes : 0);
-      out.ano.textContent = DY.brl(ok ? s.economiaMes * 12 : 0); out.cb.textContent = DY.brl(ok ? s.cashback : 0);
-      ir.href = '/contratar?origem=energia' + (ok ? '&conta=' + v : '');
-      zap.href = DY.linkWhatsApp(ok ? `Olá! Simulei no site: minha conta de luz é de ${DY.brl(s.conta)} e quero o desconto de ${s.pct}%.` : 'Olá! Quero simular o desconto na minha conta de luz.');
+  if (painel) {
+    const { el, f } = painel, caixa = $('.pcep__caixa', el), item = $('[data-pcep-item]', el);
+    const T = { t: $('.pcep__t', el), d: $('.pcep__d', el) };
+    const preco = (v) => DY.brl(DY.centavos(v)), nav = $('header.nav'), raiz = document.documentElement;
+    const icone = (n) => `<img src="/img/v/160/3d-g/${n}.webp" alt="" width="64" height="64">`;
+    const cartao = (cor, img, rot, nome, sub) => `<div class="pcep__card pcep__card--${cor}">${icone(img)}<div><small>${rot}</small><b>${nome}</b>${sub ? `<span>${sub}</span>` : ''}</div></div>`;
+    // o que o cliente clicou: plano, serviço ou combo (tudo lido do config.js, nada de preço no HTML)
+    function conteudo(q) {
+      const o = q.get('origem') || 'home', para = q.get('para') || 'casa', id = q.get('plano') || '';
+      if (o === 'internet') {
+        const l = (DY.catalogo[para] || DY.catalogo.casa)[DY.blocoInternet(DY.uf)], pl = l.find((x) => x.id === id);
+        let card;
+        if (pl) {
+          const op = pl.opcoes.find((x) => x.nome === q.get('opcao')) || pl.opcoes[0], extra = /somente/i.test(op.nome) ? '' : ' com ' + op.nome;
+          card = cartao(para === 'empresa' ? 'emp' : 'net', 'wifi', 'Plano escolhido', `${Number(pl.num).toLocaleString('pt-BR')} Mega${extra}`, `${preco(op.preco)} por mês no débito em conta`);
+        } else card = cartao(para === 'empresa' ? 'emp' : 'net', 'wifi', para === 'empresa' ? 'Internet para empresa' : 'Internet fibra', 'Planos de até 2.000 Mega', `A partir de ${preco(Math.min(...l.map((x) => Math.min(...x.opcoes.map((y) => y.preco)))))} por mês`);
+        return { card, t: 'Onde vamos instalar sua internet?', d: 'Digite o CEP e o número. A gente confere se a nossa fibra chega aí.' };
+      }
+      if (o === 'energia') {
+        const c = parseFloat(q.get('conta')), s = c ? DY.energia.simular(c) : null;
+        return { card: cartao('luz', 'lampada', 'Desconto na conta de luz', s && s.elegivel ? `Conta de ${DY.brl(s.conta)}` : 'Até 30% menos na conta', s && s.elegivel ? `Com ${s.pct}% de desconto, fica em ${DY.brl(s.comDesconto)}` : 'Sem obra e sem placa no telhado'),
+          t: 'Qual é o endereço do imóvel?', d: 'Digite o CEP e o número do imóvel que recebe a conta de luz.' };
+      }
+      if (o === 'celular') {
+        const cel = q.get('cel') || id, pl = [...DY.planosCnpj, ...DY.celularPorta].find((x) => x.id === cel);
+        return { card: cartao('cel', 'celular', 'Celular para CNPJ e MEI', pl ? `Plano de ${pl.gb} GB` : 'Planos para a sua empresa', pl ? `${preco(pl.preco)} por linha, por mês` : 'Portabilidade sem custo'),
+          t: 'Qual é o endereço da empresa?', d: 'Digite o CEP e o número. A gente envia os chips para todo o Brasil.' };
+      }
+      if (o === 'combo') {
+        const n = { energia: 'Energia', internet: 'Internet', celular: 'Celular' }, sv = (q.get('servicos') || 'energia,internet').split(',').filter((x) => n[x]);
+        return { card: cartao('marca', 'cashback', 'Combo', sv.map((x) => n[x]).join(' + '), 'Os Cashbacks se somam'), t: 'Qual é o seu endereço?', d: 'Digite o CEP e o número. A gente confere o que chega aí.' };
+      }
+      return { card: '', t: 'Veja as ofertas do seu endereço', d: 'Digite o CEP e o número. A gente mostra o que chega aí.' };
+    }
+    let volta = null;
+    const fecha = () => {
+      if (el.hidden || !el.classList.contains('is-aberto')) return;
+      el.classList.remove('is-aberto'); raiz.classList.remove('pcep-aberto');
+      $$('main, footer, .actionbar').forEach((x) => (x.inert = false));
+      setTimeout(() => { if (!el.classList.contains('is-aberto')) el.hidden = true; }, 380);
+      if (volta && volta.isConnected) volta.focus({ preventScroll: true });
     };
-    inp.addEventListener('input', () => {
-      // formata sem tirar o cursor do lugar
-      const resto = inp.value.length - inp.selectionStart;
-      inp.value = DY.formatarReais(inp.value);
-      const pos = Math.max(0, inp.value.length - resto); inp.setSelectionRange(pos, pos);
-      pinta(); clearTimeout(t); erro('');
-      t = setTimeout(avisa, 1200);
+    const abre = (a) => {
+      const q = new URLSearchParams(a.getAttribute('href').split('?')[1] || ''), lugar = q.get('botao') || '';
+      const dados = Object.fromEntries([...q].filter(([k]) => !['pagina', 'botao', 'cep', 'numero', 'ir'].includes(k)));
+      f._link = { dados, lugar };
+      const c = conteudo(q); item.innerHTML = c.card; item.hidden = !c.card; T.t.textContent = c.t; T.d.textContent = c.d;
+      volta = a; el.hidden = false; void el.offsetWidth;
+      if (nav) { const tg = $('.nav__toggle', nav); if (nav.classList.contains('is-open') && tg) tg.click(); nav.classList.remove('nav--some'); } raiz.classList.remove('nav-oculto');
+      raiz.classList.add('pcep-aberto'); el.classList.add('is-aberto');
+      $$('main, footer, .actionbar').forEach((x) => (x.inert = true));
+      const cep = $('[name=cep]', f);
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) setTimeout(() => cep.focus({ preventScroll: true }), 60); else caixa.focus({ preventScroll: true });
+    };
+    el.addEventListener('click', (e) => { if (e.target.closest('[data-pcep-fecha]')) fecha(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && el.classList.contains('is-aberto') && $('.cep__sug', f).hidden) fecha(); });
+    // puxar o painel para baixo fecha (celular)
+    let y0 = null;
+    caixa.addEventListener('touchstart', (e) => { y0 = caixa.scrollTop <= 0 && e.target.closest('.pcep__puxa, .pcep__item, .pcep__t, .pcep__d') ? e.touches[0].clientY : null; }, { passive: true });
+    caixa.addEventListener('touchend', (e) => { if (y0 != null && e.changedTouches[0].clientY - y0 > 70) fecha(); y0 = null; });
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest && e.target.closest('a[href^="/contratar"]');
+      if (!a || a.hasAttribute('data-direto') || el.contains(a)) return;
+      e.preventDefault(); abre(a);
     });
-    inp.addEventListener('blur', avisa);
-    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } });
-    ir.addEventListener('click', (e) => { if (sim.classList.contains('is-ok')) return; e.preventDefault(); inp.focus(); erro(DY.lerReais(inp.value) ? abaixo : 'Digite o valor da sua conta de luz.'); });
-    pinta();
+    addEventListener('pageshow', (e) => { if (e.persisted) fecha(); });
+  }
+
+  /* ---------- Simulador de energia (régua) ----------
+     Peça única desde 03/12: _partes/simulador.html (home, /energia e /energia/simulador) e as réguas de
+     /energia/comercio e /energia/condominio (com o campo de apartamentos). O cliente digita o valor exato,
+     com centavos, ou arrasta a barra; os dois andam juntos. A faixa de desconto sai de DY.energia. */
+  $$('[data-en-regua]').forEach((el) => {
+    const r = $('[data-en-r]', el), v = $('[data-en-v]', el), msg = $('[data-en-msg]', el), apt = $('[data-en-apt]', el);
+    const ir = $('[data-en-ir]', el), zap = $('[data-en-zap]', el), E = DY.energia, min = E.minimo;
+    const dica = msg.textContent, abaixo = `O desconto vale para contas a partir de R$ ${partes(min).i}.`, vazio = 'Digite o valor da sua conta de luz.';
+    const txt = (cent) => DY.brl(cent).slice(3), poe = (k, t) => $$(`[data-en="${k}"]`, el).forEach((x) => (x.textContent = t));
+    zap.target = '_blank'; zap.rel = 'noopener';
+    let valor = DY.lerReais(v.value), t;
+    const aviso = (m) => { msg.textContent = m || dica; el.classList.toggle('is-aviso', !!m); if (m) v.setAttribute('aria-invalid', 'true'); else v.removeAttribute('aria-invalid'); };
+    const confere = () => aviso(!valor ? vazio : valor < min ? abaixo : '');
+    const barra = () => {
+      const x = Math.min(+r.max, Math.max(+r.min, valor || +r.min));
+      r.value = x; r.style.setProperty('--p', ((x - r.min) / (r.max - r.min)) * 100 + '%');
+    };
+    const pinta = () => {
+      const s = E.simular(valor), ok = s.elegivel, n = apt ? +apt.value || 0 : 0;
+      el.classList.toggle('is-baixo', !ok);
+      poe('de', DY.brl(s.conta));
+      poe('para', ok ? DY.brl(s.comDesconto) : '—'); poe('mes', ok ? DY.brl(s.economiaMes) : '—');
+      poe('ano', ok ? DY.brl(s.economiaMes * 12) : '—'); poe('cb', ok ? DY.brl(s.cashback) : '—');
+      if (apt) poe('apt', ok && n ? DY.brl(Math.floor((s.economiaMes * 12) / n)) : '—');
+      el.style.setProperty('--h', (ok ? 100 - s.pct : 100) + '%');
+      $$('[data-en-pct]', el).forEach((x) => (x.textContent = ok ? '−' + s.pct + '%' : '—'));
+      r.setAttribute('aria-valuetext', DY.brl(s.conta));
+      ir.href = '/contratar?origem=energia' + (ok ? '&conta=' + valor : '');
+      zap.href = DY.linkWhatsApp(ok ? `Olá! Simulei no site: ${apt ? 'a conta das áreas comuns é' : 'minha conta de luz é'} de ${DY.brl(s.conta)} e quero o desconto.` : 'Olá! Quero simular o desconto na minha conta de luz.');
+    };
+    r.addEventListener('input', () => { valor = +r.value; v.value = txt(DY.centavos(valor)); barra(); pinta(); aviso(''); });
+    v.addEventListener('input', () => {
+      const resto = v.value.length - v.selectionStart; // formata sem tirar o cursor do lugar
+      v.value = DY.formatarReais(v.value);
+      const pos = Math.max(0, v.value.length - resto); v.setSelectionRange(pos, pos);
+      valor = DY.lerReais(v.value); barra(); pinta(); aviso('');
+      clearTimeout(t); t = setTimeout(confere, 1200);
+    });
+    v.addEventListener('focus', () => setTimeout(() => v.select(), 0));
+    v.addEventListener('blur', () => { clearTimeout(t); if (valor) v.value = txt(DY.centavos(valor)); confere(); });
+    v.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); v.blur(); } });
+    $('.en-regua__v', el).addEventListener('click', (e) => { if (e.target !== v) v.focus(); });
+    if (apt) apt.addEventListener('input', () => { apt.value = apt.value.replace(/\D/g, ''); pinta(); });
+    ir.addEventListener('click', (e) => { if (!el.classList.contains('is-baixo')) return; e.preventDefault(); v.focus(); confere(); });
+    barra(); pinta();
   });
 
   /* ---------- Cards de plano ---------- */
@@ -705,6 +815,19 @@
       clearTimeout(esp); esp = setTimeout(() => { const h = document.documentElement.scrollHeight; if (h !== alt) { alt = h; ScrollTrigger.refresh(); } }, 300);
     }, true);
   }
+})();
+/* aviso de cookies (03/12): canto de baixo à esquerda no computador; embaixo e no centro no tablet e no celular.
+   Some no "Entendi" e não volta (fica guardado só que a pessoa viu, sem nenhum dado dela). */
+(() => {
+  let visto = false; try { visto = !!localStorage.getItem('dy_cookies'); } catch (e) { /* navegador sem armazenamento: mostra */ }
+  if (visto || document.documentElement.classList.contains('pg-contratar')) return;
+  const el = document.createElement('div'); el.className = 'ck-aviso'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Aviso de cookies');
+  el.innerHTML = '<p>Usamos cookies para o site funcionar e ficar melhor para você. Saiba mais na <a href="/privacidade">Política de privacidade</a>.</p><button type="button" class="ck-aviso__ok">Entendi</button>';
+  el.querySelector('button').addEventListener('click', () => {
+    try { localStorage.setItem('dy_cookies', new Date().toISOString().slice(0, 10)); } catch (e) { /* */ }
+    el.classList.remove('is-in'); setTimeout(() => el.remove(), 400);
+  });
+  setTimeout(() => { document.body.append(el); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-in'))); }, 1500);
 })();
 /* origem: todo link para /contratar leva o serviço, a página e o lugar do clique (menu, barra, seção) */
 (() => {

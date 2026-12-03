@@ -1,0 +1,51 @@
+/* Do Yourself v2 — simulador de energia (régua). Peça única: home, /energia, /energia/simulador,
+   /energia/comercio e /energia/condominio. Código em js/home.js ([data-en-regua]). Desde 03/12. */
+.en-nota { margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: var(--cinza); } .en-nota a { color: var(--luz-ink); font-weight: 600; } .en-nota--c { grid-column: 1 / -1; max-width: 64ch; margin-inline: auto; text-align: center; }
+
+/* régua */
+.en-regua { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 56px; align-items: center; max-width: 1080px; margin: 40px auto 0; padding: 44px; border-radius: var(--raio-g); background: linear-gradient(160deg, #fff4e6, #ffe3c2); }
+.en-regua__in label { display: block; font-size: 17px; } .en-regua__in output { display: block; margin-top: 6px; font: 500 clamp(40px, 5vw, 64px)/1 var(--font-display); letter-spacing: -.045em; white-space: nowrap; }
+.en-regua input[type=range] { --p: 0%; width: 100%; height: 48px; margin: 20px 0 0; background: none; -webkit-appearance: none; appearance: none; cursor: grab; touch-action: pan-y; }
+.en-regua input[type=range]::-webkit-slider-runnable-track { height: 14px; border-radius: 99px; background: linear-gradient(90deg, var(--luz) var(--p), #fff var(--p)); }
+.en-regua input[type=range]::-moz-range-track { height: 14px; border-radius: 99px; background: linear-gradient(90deg, var(--luz) var(--p), #fff var(--p)); }
+.en-regua input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 42px; height: 42px; margin-top: -14px; border-radius: 50%; border: 10px solid #fff; background: var(--luz); box-shadow: 0 8px 20px rgb(154 69 8 / .4); }
+.en-regua input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; border: 10px solid #fff; background: var(--luz); box-shadow: 0 8px 20px rgb(154 69 8 / .4); }
+.en-regua__m { display: flex; justify-content: space-between; font-size: 14px; color: #6d4a2a; }
+.en-apt { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; padding: 10px 10px 10px 20px; border-radius: 18px; background: #fff; } .en-apt input { width: 92px; height: 48px; border: 1.5px solid #e8cfae; border-radius: 12px; background: #fff; text-align: center; font: 600 19px/1 var(--font-text); }
+.en-contas { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: end; height: 300px; }
+.en-conta { position: relative; display: flex; flex-direction: column; justify-content: end; min-width: 0; padding: 22px; border-radius: 24px 24px 12px 12px; overflow: hidden; transition: height .5s cubic-bezier(.2, .8, .2, 1); } .en-conta i { position: absolute; top: 22px; left: 22px; width: 34px; height: 8px; border-radius: 9px; background: currentColor; opacity: .35; box-shadow: 0 18px 0 currentColor; }
+.en-conta--a { height: 100%; background: #fff; color: #5b5148; } .en-conta--b { height: var(--h, 80%); background: linear-gradient(170deg, #f08a2c, #c95b08); color: #fff; } .en-conta small { font-size: 15px; } .en-conta b { font: 600 clamp(19px, 2vw, 26px)/1.2 var(--font-display); letter-spacing: -.03em; white-space: nowrap; }
+.en-res { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 14px; margin: 0; } .en-res div { min-width: 0; padding: 20px 22px; border-radius: 22px; background: #fff; } .en-res dt { font-size: 15px; color: var(--cinza); } .en-res dd { margin: 4px 0 0; font: 600 clamp(20px, 2.1vw, 27px)/1.2 var(--font-display); letter-spacing: -.03em; white-space: nowrap; } .en-res .is-g dd { color: var(--luz-ink); } .en-res .is-cb { background: #c6f2dd; color: #064a2d; } .en-res .is-cb dt { color: inherit; }
+.en-regua__b { grid-column: 1 / -1; justify-content: center; margin: 0; }
+
+/* 03/12: o valor virou campo: o cliente digita o valor exato (com centavos) ou arrasta a barra */
+.en-regua__rot { display: block; font-size: 17px; }
+.en-regua__v { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 14px 6px 18px; border: 1.5px solid #f0cfa6; border-radius: 20px; background: #fff; cursor: text; transition: border-color .2s, box-shadow .2s; }
+.en-regua__v:hover { border-color: #e6a967; }
+.en-regua__v:focus-within { border-color: var(--luz); box-shadow: 0 0 0 4px rgb(240 138 44 / .22); }
+.en-regua__v > span { font: 500 clamp(22px, 2.4vw, 30px)/1 var(--font-display); letter-spacing: -.03em; color: #8a5a2b; }
+.en-regua__v input { flex: 1; width: 100%; min-width: 0; height: clamp(58px, 6.4vw, 80px); padding: 0; border: 0; background: none; color: var(--tinta); font: 500 clamp(40px, 5vw, 64px)/1 var(--font-display); letter-spacing: -.045em; outline: 0 !important; }
+.en-regua__v svg { flex: none; width: 22px; height: 22px; fill: none; stroke: #c26a1a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.en-regua__in .en-nota { margin-top: 10px; }
+.en-regua.is-aviso .en-nota[data-en-msg] { color: #a3380a; font-weight: 600; }
+.en-regua.is-baixo .en-contas, .en-regua.is-baixo .en-res { opacity: .45; }
+
+@media (max-width: 1123px) {
+  .en-regua { padding: 30px; gap: 26px; } .en-conta { padding: 16px; } .en-conta i { left: 16px; } .en-conta b { font-size: 18px; } .en-contas { gap: 12px; } .en-res { grid-auto-flow: row; grid-template-columns: 1fr 1fr; } .en-res:not(:has(> :nth-child(4))) > .is-cb { grid-column: 1 / -1; } 
+}
+@media (max-width: 760px) {
+  .en-regua { grid-template-columns: 1fr; }
+}
+@media (max-width: 619px) {
+  .en-regua { padding: 26px 20px; margin-top: 28px; border-radius: 28px; } .en-contas { height: 220px; gap: 12px; } .en-conta i { left: 14px; top: 16px; } .en-res { gap: 10px; } .en-res div { padding: 14px 12px; } .en-res dd { font-size: 18px; } .en-conta { padding: 14px 12px; } .en-conta b { font-size: 17px; } .en-res .is-cb { grid-column: 1 / -1; } .en-res:has(> :nth-child(4)) > :nth-child(3) { grid-column: 1 / -1; } .en-regua__b { flex-direction: column; } .en-regua__b .bt { width: 100%; }
+  .en-regua__v { padding: 4px 12px 4px 16px; border-radius: 18px; }
+  .en-regua__v input { height: 58px; font-size: 40px; }
+}
+
+/* 03/12: card "Com o desconto" mais vivo e legível */
+.en-conta--b { background: linear-gradient(165deg, #ff8f26 0%, #e8650b 48%, #b04500 100%); box-shadow: 0 22px 44px -14px rgba(196, 84, 4, .6), inset 0 1px 0 rgba(255, 255, 255, .35); }
+.en-conta--b i { opacity: .55; }
+.en-conta--b small { font-weight: 600; text-shadow: 0 1px 2px rgba(80, 30, 0, .25); }
+.en-conta--b b { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; text-shadow: 0 1px 2px rgba(80, 30, 0, .3); }
+.en-conta__pct { position: absolute; top: 14px; right: 14px; padding: 6px 10px; border-radius: 999px; background: #fff; color: #b04500; font: 700 15px/1 var(--font-display); font-style: normal; letter-spacing: -.01em; box-shadow: 0 4px 12px rgba(120, 45, 0, .25); }
+@media (max-width: 619px) { .en-conta--b b { font-size: 19px; } .en-conta__pct { top: 10px; right: 10px; padding: 5px 8px; font-size: 13px; } }
