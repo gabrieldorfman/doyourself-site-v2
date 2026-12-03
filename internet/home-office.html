@@ -114,9 +114,19 @@
   </section>
 
   <!--atalhos-->
-  <section class="dy atalhos-sec atalhos-sec--pg" aria-labelledby="atalhos-h">
+  <section class="dy atalhos-sec atalhos-sec--pg" id="buscar" aria-labelledby="atalhos-h">
     <div class="cx">
-      <p class="atalhos__t" id="atalhos-h" data-sobe>Atalhos rápidos</p>
+      <div class="busca" data-sobe>
+        <h2 class="busca__t" id="atalhos-h">O que você procura?</h2>
+        <p class="busca__d">Busque um assunto no site todo ou vá direto a uma parte desta página.</p>
+        <form class="busca__f" role="search" data-busca>
+          <label class="busca__l" for="busca-q">Buscar no site</label>
+          <span class="busca__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+          <input id="busca-q" type="search" placeholder="Ex.: como contratar, Wi-Fi 6, Cashback" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="busca-res">
+          <button class="busca__x" type="button" aria-label="Limpar a busca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <ul class="busca__res" id="busca-res" role="listbox" aria-label="Resultados da busca" hidden></ul>
+        </form>
+      </div>
       <nav class="atalhos2 atalhos2--n4" aria-labelledby="atalhos-h" data-sobe>
         <a class="ata ata--net" href="#reuniao"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/notebook.webp" srcset="/img/v/160/3d-g/notebook.webp 160w, /img/v/320/3d-g/notebook.webp 320w, /img/v/480/3d-g/notebook.webp 480w, /img/3d-g/notebook.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Videochamada</b><small>Como os outros veem você</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></a>
         <a class="ata ata--net" href="#arquivos"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/pc.webp" srcset="/img/v/160/3d-g/pc.webp 160w, /img/v/320/3d-g/pc.webp 320w, /img/v/480/3d-g/pc.webp 480w, /img/3d-g/pc.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Enviar arquivos</b><small>Quanto tempo leva</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></a>
@@ -184,13 +194,26 @@
 
   <section class="dy" id="duvidas" aria-labelledby="duvidas-h"><div class="cx duv">
     <div data-sobe><span class="eyebrow"><i style="background:var(--net)">?</i>Dúvidas</span><h2 class="h-sec" id="duvidas-h">Perguntas de quem trabalha em casa</h2><p class="lede">Não achou a sua pergunta? A&nbsp;gente responde no WhatsApp, a qualquer hora.</p><div class="botoes"><a class="bt bt--linha" data-zap="Olá! Tenho uma dúvida sobre a internet para trabalhar de casa." href="https://wa.me/5541995701636">Perguntar no WhatsApp</a></div></div>
-    <div class="faq" data-sobe><div class="faq__item"><h3>A VPN da empresa funciona?</h3><p>Sim. Basta seguir as orientações da área de TI da sua empresa.</p></div><div class="faq__item"><h3>Vocês têm IP fixo?</h3><p>Não, só IP dinâmico. Se a sua empresa pede IP fixo, confirme com a TI antes de contratar.</p></div><div class="faq__item"><h3>Quantos Mega eu preciso para trabalhar?</h3><p>Para uma pessoa, 500 Mega já dão conta de reuniões e sistemas. Com mais gente em casa ou arquivos pesados, o 1.000 Mega dá mais folga.</p></div><div class="faq__item"><h3>O que é upload?</h3><p>É a velocidade para enviar: a sua imagem na reunião, um arquivo, um backup. Nos nossos planos, ele é metade da velocidade contratada.</p></div><div class="faq__item"><h3>É melhor usar cabo ou Wi-Fi?</h3><p>Se o notebook fica sempre na mesma mesa, o cabo é o mais estável. Para andar pela casa, use o Wi-Fi na rede 5 GHz.</p></div><div class="faq__item"><h3>Preciso de plano empresarial para trabalhar em casa?</h3><p>Não. No seu CPF, o plano de casa já serve. Se você quer contratar no CNPJ, <a href="/internet/empresa">veja os planos para empresa</a>.</p></div><div class="faq__item"><h3>Em quanto tempo instala?</h3><p>Em até 48 horas, com data combinada com você.</p></div></div>
+    <div class="faq" data-sobe><div class="faq__item"><h3>A VPN da empresa funciona?</h3><p>Sim. Basta seguir as orientações da área de TI da sua empresa.</p></div><div class="faq__item"><h3>Vocês têm IP fixo?</h3><p>Não, só IP dinâmico. Se a sua empresa pede IP fixo, confirme com a TI antes de contratar.</p></div><div class="faq__item"><h3>Quantos Mega eu preciso para trabalhar?</h3><p>Para uma pessoa, 500 Mega já dão conta de reuniões e sistemas. Com mais gente em casa ou arquivos pesados, o 1.000 Mega dá mais folga.</p><p class="faq__mais"><a href="/internet/casa#planos-internet">Ver os planos de internet<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div><div class="faq__item"><h3>O que é upload?</h3><p>É a velocidade para enviar: a sua imagem na reunião, um arquivo, um backup. Nos nossos planos, ele é metade da velocidade contratada.</p></div><div class="faq__item"><h3>É melhor usar cabo ou Wi-Fi?</h3><p>Se o notebook fica sempre na mesma mesa, o cabo é o mais estável. Para andar pela casa, use o Wi-Fi na rede 5 GHz.</p><p class="faq__mais"><a href="/internet/wi-fi">Entender o Wi-Fi 5 e o Wi-Fi 6<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div><div class="faq__item"><h3>Preciso de plano empresarial para trabalhar em casa?</h3><p>Não. No seu CPF, o plano de casa já serve. Se você quer contratar no CNPJ, <a href="/internet/empresa">veja os planos para empresa</a>.</p></div><div class="faq__item"><h3>Em quanto tempo instala?</h3><p>Em até 48 horas, com data combinada com você.</p><p class="faq__mais"><a href="/internet/casa#instalacao">Ver como é a contratação<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div></div>
   </div></section>
 
   <section class="dy fim-sec" aria-labelledby="fim-h"><div class="cx"><div class="fim" data-sobe>
     <div class="fim__obj" aria-hidden="true"><div class="obj"><img src="/img/3d-g/notebook.webp" srcset="/img/v/160/3d-g/notebook.webp 160w, /img/v/320/3d-g/notebook.webp 320w, /img/v/480/3d-g/notebook.webp 480w, /img/3d-g/notebook.webp 720w" sizes="(max-width: 619px) 157px, (max-width: 1123px) 209px, 312px" alt="" width="720" height="720" loading="lazy"></div></div>
     <div class="fim__txt"><h2 id="fim-h">Seu escritório começa na internet</h2><p>Consulte o seu CEP e veja se a fibra chega até você.</p><div class="botoes"><a class="bt bt--ouro" href="/contratar?origem=internet&amp;para=casa&amp;plano=1000">Consultar meu CEP<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="bt bt--linha-claro" data-zap="Olá! Quero internet para trabalhar de casa." href="https://wa.me/5541995701636">Chamar no WhatsApp</a></div></div>
   </div></div></section>
+
+  <!--veja-->
+  <section class="dy atalhos-sec atalhos-sec--pg atalhos-sec--veja" aria-labelledby="veja-h">
+    <div class="cx">
+      <p class="atalhos__t" id="veja-h" data-sobe>Veja também</p>
+      <nav class="atalhos2 atalhos2--n3" aria-labelledby="veja-h" data-sobe>
+        <a class="ata ata--net" href="/internet/wi-fi"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/modem6.webp" srcset="/img/v/160/3d-g/modem6.webp 160w, /img/v/320/3d-g/modem6.webp 320w, /img/v/480/3d-g/modem6.webp 480w, /img/3d-g/modem6.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Wi-Fi 5 ou Wi-Fi 6</b><small>O sinal na casa toda</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <a class="ata ata--net" href="/internet/wttx"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/torre.webp" srcset="/img/v/160/3d-g/torre.webp 160w, /img/v/320/3d-g/torre.webp 320w, /img/v/480/3d-g/torre.webp 480w, /img/3d-g/torre.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>WTTx, internet sem fio</b><small>Onde a fibra não chega</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <a class="ata ata--net" href="/internet/casa"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/wifi.webp" srcset="/img/v/160/3d-g/wifi.webp 160w, /img/v/320/3d-g/wifi.webp 320w, /img/v/480/3d-g/wifi.webp 480w, /img/3d-g/wifi.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Internet para casa</b><small>Fibra com Wi-Fi 5 ou Wi-Fi 6</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      </nav>
+    </div>
+  </section>
+<!--/veja-->
 </main>
 
 <!--#rodape-->

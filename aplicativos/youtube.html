@@ -115,9 +115,19 @@
   </section>
 
   <!--atalhos-->
-  <section class="dy atalhos-sec atalhos-sec--pg" aria-labelledby="atalhos-h">
+  <section class="dy atalhos-sec atalhos-sec--pg" id="buscar" aria-labelledby="atalhos-h">
     <div class="cx">
-      <p class="atalhos__t" id="atalhos-h" data-sobe>Atalhos rápidos</p>
+      <div class="busca" data-sobe>
+        <h2 class="busca__t" id="atalhos-h">O que você procura?</h2>
+        <p class="busca__d">Busque um assunto no site todo ou vá direto a uma parte desta página.</p>
+        <form class="busca__f" role="search" data-busca>
+          <label class="busca__l" for="busca-q">Buscar no site</label>
+          <span class="busca__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+          <input id="busca-q" type="search" placeholder="Ex.: como contratar, Wi-Fi 6, Cashback" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="busca-res">
+          <button class="busca__x" type="button" aria-label="Limpar a busca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <ul class="busca__res" id="busca-res" role="listbox" aria-label="Resultados da busca" hidden></ul>
+        </form>
+      </div>
       <nav class="atalhos2 atalhos2--n4" aria-labelledby="atalhos-h" data-sobe>
         <a class="ata ata--net" href="#na-pratica"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/tv.webp" srcset="/img/v/160/3d-g/tv.webp 160w, /img/v/320/3d-g/tv.webp 320w, /img/v/480/3d-g/tv.webp 480w, /img/3d-g/tv.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Na prática</b><small>Com e sem Premium</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></a>
         <a class="ata ata--net" href="#planos"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/wifi.webp" srcset="/img/v/160/3d-g/wifi.webp 160w, /img/v/320/3d-g/wifi.webp 320w, /img/v/480/3d-g/wifi.webp 480w, /img/3d-g/wifi.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>O plano</b><small>O preço com o aplicativo</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></a>
@@ -206,6 +216,19 @@
       </div>
     </div>
   </section>
+
+  <!--veja-->
+  <section class="dy atalhos-sec atalhos-sec--pg atalhos-sec--veja" aria-labelledby="veja-h">
+    <div class="cx">
+      <p class="atalhos__t" id="veja-h" data-sobe>Veja também</p>
+      <nav class="atalhos2 atalhos2--n3" aria-labelledby="veja-h" data-sobe>
+        <a class="ata ata--net" href="/aplicativos"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/tv.webp" srcset="/img/v/160/3d-g/tv.webp 160w, /img/v/320/3d-g/tv.webp 320w, /img/v/480/3d-g/tv.webp 480w, /img/3d-g/tv.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Aplicativos nos planos</b><small>HBO Max, Paramount+ e mais</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <a class="ata ata--net" href="/internet/streaming"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/pipoca.webp" srcset="/img/v/160/3d-g/pipoca.webp 160w, /img/v/320/3d-g/pipoca.webp 320w, /img/v/480/3d-g/pipoca.webp 480w, /img/3d-g/pipoca.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Internet para streaming</b><small>Séries e filmes sem travar</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <a class="ata ata--net" href="/internet/casa"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/wifi.webp" srcset="/img/v/160/3d-g/wifi.webp 160w, /img/v/320/3d-g/wifi.webp 320w, /img/v/480/3d-g/wifi.webp 480w, /img/3d-g/wifi.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Internet para casa</b><small>Fibra com Wi-Fi 5 ou Wi-Fi 6</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      </nav>
+    </div>
+  </section>
+<!--/veja-->
 </main>
 
 <!--#rodape-->

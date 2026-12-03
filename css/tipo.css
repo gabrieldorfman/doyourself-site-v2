@@ -9,3 +9,16 @@
   --f-nota: 14px;                     /* observações */
 }
 @media (max-width: 374px) { :root { --f-h1: 36px; --f-h2: 29px; } }
+
+/* Transição entre páginas (03/12): a página atual some de leve e a próxima sobe no lugar, e o menu fica parado.
+   Só em navegadores que suportam (Chrome, Edge, Safari 18+); nos outros a troca é normal. */
+@view-transition { navigation: auto; }
+header.nav { view-transition-name: dy-menu; }
+::view-transition-old(root) { animation: dy-pg-sai .2s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: dy-pg-entra .42s cubic-bezier(.2, .7, .2, 1) both; }
+::view-transition-group(dy-menu) { animation-duration: .3s; }
+@keyframes dy-pg-sai { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes dy-pg-entra { from { opacity: 0; transform: translateY(22px); } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}

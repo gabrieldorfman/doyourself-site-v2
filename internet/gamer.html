@@ -115,9 +115,19 @@
   </section>
 
   <!--atalhos-->
-  <section class="dy atalhos-sec atalhos-sec--pg" aria-labelledby="atalhos-h">
+  <section class="dy atalhos-sec atalhos-sec--pg" id="buscar" aria-labelledby="atalhos-h">
     <div class="cx">
-      <p class="atalhos__t" id="atalhos-h" data-sobe>Atalhos rápidos</p>
+      <div class="busca" data-sobe>
+        <h2 class="busca__t" id="atalhos-h">O que você procura?</h2>
+        <p class="busca__d">Busque um assunto no site todo ou vá direto a uma parte desta página.</p>
+        <form class="busca__f" role="search" data-busca>
+          <label class="busca__l" for="busca-q">Buscar no site</label>
+          <span class="busca__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+          <input id="busca-q" type="search" placeholder="Ex.: como contratar, Wi-Fi 6, Cashback" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="busca-res">
+          <button class="busca__x" type="button" aria-label="Limpar a busca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <ul class="busca__res" id="busca-res" role="listbox" aria-label="Resultados da busca" hidden></ul>
+        </form>
+      </div>
       <nav class="atalhos2 atalhos2--n4" aria-labelledby="atalhos-h" data-sobe>
         <a class="ata ata--net" href="#atraso"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/controle.webp" srcset="/img/v/160/3d-g/controle.webp 160w, /img/v/320/3d-g/controle.webp 320w, /img/v/480/3d-g/controle.webp 480w, /img/3d-g/controle.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Sinta o atraso</b><small>Ping baixo e ping alto</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></a>
         <a class="ata ata--net" href="#baixar"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/pc.webp" srcset="/img/v/160/3d-g/pc.webp 160w, /img/v/320/3d-g/pc.webp 320w, /img/v/480/3d-g/pc.webp 480w, /img/3d-g/pc.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Tempo para baixar</b><small>Com jogos de verdade</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></a>
@@ -202,7 +212,7 @@
   <section class="dy" id="duvidas" aria-labelledby="duvidas-h"><div class="cx duv">
     <div data-sobe><span class="eyebrow"><i style="background:var(--net)">?</i>Dúvidas</span><h2 class="h-sec" id="duvidas-h">Perguntas de quem joga</h2><p class="lede">Não achou a sua pergunta? A&nbsp;gente responde no WhatsApp, a qualquer hora.</p><div class="botoes"><a class="bt bt--linha" data-zap="Olá! Tenho uma dúvida sobre a internet para jogar." href="https://wa.me/5541995701636">Perguntar no WhatsApp</a></div></div>
     <div class="faq" data-sobe>
-      <div class="faq__item"><h3>Preciso de 1.000 Mega para jogar?</h3><p>Não. O jogo online usa pouca velocidade. Os 1.000 Mega ajudam a baixar mais rápido e a casa toda usar junto. Para a partida, conta mais ter pouco atraso.</p></div>
+      <div class="faq__item"><h3>Preciso de 1.000 Mega para jogar?</h3><p>Não. O jogo online usa pouca velocidade. Os 1.000 Mega ajudam a baixar mais rápido e a casa toda usar junto. Para a partida, conta mais ter pouco atraso.</p><p class="faq__mais"><a href="/internet/casa#planos-internet">Ver os planos de internet<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
       <div class="faq__item"><h3>Qual vai ser o meu ping?</h3><p>Depende da distância até o servidor do jogo, do seu aparelho e de como ele está conectado. Por isso, não prometemos um número.</p></div>
       <div class="faq__item"><h3>Vale a pena o 2.000 Mega para jogar?</h3><p>Para a maioria das casas, não. A partida usa pouca velocidade, e o 1.000 Mega já baixa rápido e tem 500 Mega de upload para transmitir. O <a href="/internet/casa/2000-mega">2.000 Mega</a> é para quem transmite ou envia arquivos muito pesados todo dia.</p></div>
       <div class="faq__item"><h3>Tem limite de dados?</h3><p>Não. Você baixa e joga à vontade.</p></div>
@@ -213,6 +223,19 @@
     <div class="fim__obj" aria-hidden="true"><div class="obj"><img src="/img/3d-g/pc.webp" srcset="/img/v/160/3d-g/pc.webp 160w, /img/v/320/3d-g/pc.webp 320w, /img/v/480/3d-g/pc.webp 480w, /img/3d-g/pc.webp 720w" sizes="(max-width: 619px) 157px, (max-width: 1123px) 209px, 312px" alt="" width="720" height="720" loading="lazy"></div></div>
     <div class="fim__txt"><h2 id="fim-h">Pronto para a próxima partida?</h2><p>Consulte o seu CEP e veja se a fibra chega até você.</p><div class="botoes"><a class="bt bt--ouro" href="/contratar?origem=internet&amp;para=casa&amp;plano=1000">Consultar meu CEP<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="bt bt--linha-claro" data-zap="Olá! Quero a internet de 1.000 Mega para jogar." href="https://wa.me/5541995701636">Chamar no WhatsApp</a></div></div>
   </div></div></section>
+
+  <!--veja-->
+  <section class="dy atalhos-sec atalhos-sec--pg atalhos-sec--veja" aria-labelledby="veja-h">
+    <div class="cx">
+      <p class="atalhos__t" id="veja-h" data-sobe>Veja também</p>
+      <nav class="atalhos2 atalhos2--n3" aria-labelledby="veja-h" data-sobe>
+        <a class="ata ata--net" href="/internet/wi-fi"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/modem6.webp" srcset="/img/v/160/3d-g/modem6.webp 160w, /img/v/320/3d-g/modem6.webp 320w, /img/v/480/3d-g/modem6.webp 480w, /img/3d-g/modem6.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Wi-Fi 5 ou Wi-Fi 6</b><small>O sinal na casa toda</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <a class="ata ata--net" href="/internet/streaming"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/pipoca.webp" srcset="/img/v/160/3d-g/pipoca.webp 160w, /img/v/320/3d-g/pipoca.webp 320w, /img/v/480/3d-g/pipoca.webp 480w, /img/3d-g/pipoca.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Internet para streaming</b><small>Séries e filmes sem travar</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <a class="ata ata--net" href="/internet/casa"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/wifi.webp" srcset="/img/v/160/3d-g/wifi.webp 160w, /img/v/320/3d-g/wifi.webp 320w, /img/v/480/3d-g/wifi.webp 480w, /img/3d-g/wifi.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Internet para casa</b><small>Fibra com Wi-Fi 5 ou Wi-Fi 6</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      </nav>
+    </div>
+  </section>
+<!--/veja-->
 </main>
 
 <!--#rodape-->

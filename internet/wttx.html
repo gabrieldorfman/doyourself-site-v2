@@ -118,9 +118,19 @@
   </section>
 
   <!--atalhos-->
-  <section class="dy atalhos-sec atalhos-sec--pg" aria-labelledby="atalhos-h">
+  <section class="dy atalhos-sec atalhos-sec--pg" id="buscar" aria-labelledby="atalhos-h">
     <div class="cx">
-      <p class="atalhos__t" id="atalhos-h" data-sobe>Atalhos rápidos</p>
+      <div class="busca" data-sobe>
+        <h2 class="busca__t" id="atalhos-h">O que você procura?</h2>
+        <p class="busca__d">Busque um assunto no site todo ou vá direto a uma parte desta página.</p>
+        <form class="busca__f" role="search" data-busca>
+          <label class="busca__l" for="busca-q">Buscar no site</label>
+          <span class="busca__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+          <input id="busca-q" type="search" placeholder="Ex.: como contratar, Wi-Fi 6, Cashback" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="busca-res">
+          <button class="busca__x" type="button" aria-label="Limpar a busca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <ul class="busca__res" id="busca-res" role="listbox" aria-label="Resultados da busca" hidden></ul>
+        </form>
+      </div>
       <nav class="atalhos2 atalhos2--n4" aria-labelledby="atalhos-h" data-sobe>
         <a class="ata ata--net" href="#planos-wttx"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/torre.webp" srcset="/img/v/160/3d-g/torre.webp 160w, /img/v/320/3d-g/torre.webp 320w, /img/v/480/3d-g/torre.webp 480w, /img/3d-g/torre.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Planos</b><small>Escolha a franquia</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></a>
         <a class="ata ata--net" href="#diferenca"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/wifi.webp" srcset="/img/v/160/3d-g/wifi.webp 160w, /img/v/320/3d-g/wifi.webp 320w, /img/v/480/3d-g/wifi.webp 480w, /img/3d-g/wifi.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Fibra ou WTTx</b><small>Depende do endereço</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></a>
@@ -261,13 +271,13 @@
         <div class="faq__item"><h3>O modem é comprado à parte?</h3><p>Não. O modem vem incluso no plano. Se você cancelar, devolve o modem.</p></div>
         <div class="faq__item"><h3>Como sei se tem cobertura no meu endereço?</h3><p>Mande o CEP no WhatsApp. A gente consulta a cobertura antes de você contratar.</p></div>
         <div class="faq__item"><h3>Posso testar?</h3><p>Sim. São 7 dias depois da ativação do chip. Se a cobertura não agradar, você devolve sem custo.</p></div>
-        <div class="faq__item"><h3>Qual a diferença entre franquia e velocidade?</h3><p>A franquia é quanto você pode usar no mês, como o tamanho de um tanque. A velocidade é a rapidez da navegação, como a largura da torneira. Os planos de 80, 100 e 500 GB têm a mesma velocidade.</p></div>
-        <div class="faq__item"><h3>O que acontece quando a franquia acaba?</h3><p>É igual ao plano de celular: a navegação para e volta quando a franquia renova, automaticamente, no mês seguinte.</p></div>
+        <div class="faq__item"><h3>Qual a diferença entre franquia e velocidade?</h3><p>A franquia é quanto você pode usar no mês, como o tamanho de um tanque. A velocidade é a rapidez da navegação, como a largura da torneira. Os planos de 80, 100 e 500 GB têm a mesma velocidade.</p><p class="faq__mais"><a href="#planos-wttx">Ver os planos de WTTx<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
+        <div class="faq__item"><h3>O que acontece quando a franquia acaba?</h3><p>É igual ao plano de celular: a navegação para e volta quando a franquia renova, automaticamente, no mês seguinte.</p><p class="faq__mais"><a href="#planos-wttx">Ver os planos de WTTx<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
         <div class="faq__item"><h3>MEI pode contratar?</h3><p>Pode. O WTTx é para qualquer CNPJ, inclusive MEI.</p></div>
         <div class="faq__item"><h3>Posso levar o modem para outro lugar?</h3><p>Pode. Ele funciona em qualquer lugar com tomada e sinal das antenas da operadora parceira: estande, evento, obra ou visita a um cliente. A qualidade muda conforme a cobertura de cada lugar.</p></div>
         <div class="faq__item"><h3>Serve como internet de reserva?</h3><p>Sim. Se a internet principal cair, o WTTx mantém a empresa conectada.</p></div>
         <div class="faq__item"><h3>Quem dá o suporte?</h3><p>A Do Yourself, pelo WhatsApp.</p></div>
-        <div class="faq__item"><h3>Quando recebo o Cashback?</h3><p>Em até 7 dias depois que o contrato é concluído, com o chip do modem ativado, via PIX na sua conta bancária. É pago uma vez: 50% de uma mensalidade do plano.</p></div>
+        <div class="faq__item"><h3>Quando recebo o Cashback?</h3><p>Em até 7 dias depois que o contrato é concluído, com o chip do modem ativado, via PIX na sua conta bancária. É pago uma vez: 50% de uma mensalidade do plano.</p><p class="faq__mais"><a href="/cashback">Como funciona o Cashback<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
       </div>
     </div>
   </section>
@@ -284,6 +294,19 @@
       </div>
     </div>
   </section>
+
+  <!--veja-->
+  <section class="dy atalhos-sec atalhos-sec--pg atalhos-sec--veja" aria-labelledby="veja-h">
+    <div class="cx">
+      <p class="atalhos__t" id="veja-h" data-sobe>Veja também</p>
+      <nav class="atalhos2 atalhos2--n3" aria-labelledby="veja-h" data-sobe>
+        <a class="ata ata--emp" href="/internet/empresa"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/predio.webp" srcset="/img/v/160/3d-g/predio.webp 160w, /img/v/320/3d-g/predio.webp 320w, /img/v/480/3d-g/predio.webp 480w, /img/3d-g/predio.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Internet para empresa</b><small>No CNPJ e no MEI</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <a class="ata ata--cel" href="/celular"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/celular.webp" srcset="/img/v/160/3d-g/celular.webp 160w, /img/v/320/3d-g/celular.webp 320w, /img/v/480/3d-g/celular.webp 480w, /img/3d-g/celular.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Celular para empresa</b><small>Planos para CNPJ e MEI</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <a class="ata ata--ouro" href="/cashback"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/cashback.webp" srcset="/img/v/160/3d-g/cashback.webp 160w, /img/v/320/3d-g/cashback.webp 320w, /img/v/480/3d-g/cashback.webp 480w, /img/3d-g/cashback.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Cashback</b><small>Quanto volta para você</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      </nav>
+    </div>
+  </section>
+<!--/veja-->
 </main>
 
 <!--#rodape-->

@@ -291,6 +291,134 @@
     addEventListener('pageshow', (e) => { if (e.persisted) fecha(); });
   }
 
+  /* ---------- Busca do site (03/12) ----------
+     Fica na seção de atalhos, logo abaixo do topo. O índice (js/busca.json, gerado por ferramentas/busca.py)
+     só é baixado quando o cliente toca na caixa. Regras: na home, os resultados levam sempre a outras páginas;
+     nas outras páginas, o que é da página aparece primeiro e depois o resto do site. Se a busca cita outro
+     serviço (ex.: "como contratar energia" na página do combo), vale o serviço citado. Enter vai para o primeiro. */
+  $$('[data-busca]').forEach((f) => {
+    const q = $('input', f), lista = document.getElementById(q.getAttribute('aria-controls')), limpa = $('.busca__x', f);
+    const aqui = location.pathname.replace(/\.html$/, '').replace(/\/(index)?$/, '') || '/';
+    const pg = aqui === '/' ? '' : aqui;
+    const sa = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/wi-?fi/g, 'wifi');
+    const PARE = new Set('a o as os ao aos de da do das dos e em no na nos nas um uma uns umas para pra pro por com como que qual quais quanto meu minha meus minhas eu voce se sobre ter tem tenho quero queria saber fazer onde'.split(' '));
+    const SV = [['luz', /^(energia|luz|solar|usina|fatura)/], ['emp', /^(empresa|empresarial|cnpj)/], ['wtx', /^(wttx|4g)/], ['net', /^(internet|fibra|wi-?fi|wifi|mega|modem)/], ['cel', /^(celular|chip|linhas?|5g|portabilidade)/], ['combo', /^combo/], ['ouro', /^cashback/]];
+    const COR = { luz: 'luz', emp: 'emp', wtx: 'net', net: 'net', cel: 'cel', combo: 'combo', ouro: 'ouro', marca: 'marca' };
+    let base = null, achados = [], ativo = -1;
+    const pal = (t) => sa(t).split(/[^a-z0-9]+/).filter((w) => w.length >= 4);
+    const carrega = () => base || (base = fetch('/js/busca.json').then((r) => r.json())
+      .then((l) => l.filter((i) => i.u.split('#')[0] !== '/').map((i) => ({ ...i, T: sa(i.t), P: sa(i.p), K: sa(i.k + ' ' + i.d), WT: pal(i.t), WP: pal(i.p), WK: pal(i.k) })))
+      .catch(() => { base = null; return []; }));
+    // diferença de até 1 letra (erro de digitação)
+    const perto = (a, b) => {
+      if (Math.abs(a.length - b.length) > 1) return false;
+      let i = 0, j = 0, d = 0;
+      while (i < a.length && j < b.length) {
+        if (a[i] === b[j]) { i++; j++; continue; }
+        if (++d > 1) return false;
+        if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+      }
+      return d + (a.length - i) + (b.length - j) <= 1;
+    };
+    const temPalavra = (txt, tk) => new RegExp('(^|[^a-z0-9])' + tk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(txt);
+    const quase = (ws, tk) => tk.length >= 5 && ws.some((w) => perto(w, tk) || perto(w.slice(0, tk.length), tk));
+    const pts = (i, tk) => temPalavra(i.T, tk) ? 10 : temPalavra(i.P, tk) ? 6 : temPalavra(i.K, tk) ? 4
+      : quase(i.WT, tk) ? 7 : quase(i.WP, tk) ? 5 : quase(i.WK, tk) ? 2 : 0;
+    function busca(l, texto) {
+      const fr = sa(texto).trim(); if (fr.length < 2) return [];
+      let tks = fr.split(/[^a-z0-9]+/).filter((t) => (t.length > 1 || /\d/.test(t)) && !PARE.has(t));
+      if (!tks.length) tks = fr.split(/[^a-z0-9]+/).filter(Boolean);
+      const qsv = new Set(); tks.forEach((t) => SV.forEach(([s, rx]) => { if (rx.test(t)) qsv.add(s); }));
+      if (qsv.has('net')) { qsv.add('emp'); qsv.add('wtx'); }
+      // palavra que não aparece em lugar nenhum não atrapalha (ex.: "preciso")
+      const uteis = tks.filter((tk) => l.some((i) => pts(i, tk)));
+      if (!uteis.length) return [];
+      const meu = l.find((i) => i.u === pg), dele = !qsv.size || (meu && qsv.has(meu.s));
+      const r = [];
+      for (const i of l) {
+        let s = 0, ok = true;
+        for (const tk of uteis) { const p = pts(i, tk); if (!p) { ok = false; break; } s += p; }
+        if (!ok || (i.n === 'pg' && i.u === pg)) continue;
+        if (i.T.includes(fr)) s += 8;
+        s += i.n === 'pg' ? 3 : i.n === 'sec' ? 2 : 0;
+        if (qsv.size) s += qsv.has(i.s) ? 8 : -6;
+        const daqui = !!pg && (i.u === pg || i.u.startsWith(pg + '#'));
+        if (daqui) s += 6;
+        r.push({ i, s, daqui: daqui && dele });
+      }
+      r.sort((a, b) => (b.daqui - a.daqui) || (b.s - a.s) || (a.i.u.length - b.i.u.length));
+      const fim = []; let faq = 0;
+      for (const x of r) {
+        if (x.i.n === 'faq' && ++faq > 2) continue;
+        if (x.i.n !== 'faq' && fim.some((y) => y.i.u === x.i.u && y.i.n !== 'faq')) continue;
+        fim.push(x); if (fim.length === 6) break;
+      }
+      return fim;
+    }
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const destino = (i) => {
+      const [p, a] = i.u.split('#'), mesma = p === aqui;
+      if (mesma) return a ? '#' + a : '#';
+      return i.n === 'faq' ? i.u + ':~:text=' + encodeURIComponent(i.t) : i.u;
+    };
+    const fecha = () => { lista.hidden = true; q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); };
+    function mostra(texto) {
+      ativo = -1; q.removeAttribute('aria-activedescendant');
+      if (!texto.trim()) { fecha(); return; }
+      const grupos = pg && achados.some((y) => y.daqui);
+      let h = '', grupo = null;
+      achados.forEach((x, n) => {
+        const g = x.daqui ? 'Nesta página' : 'No site';
+        if (grupos && g !== grupo) { h += `<li class="busca__g" role="presentation">${g}</li>`; grupo = g; }
+        const i = x.i, sub = i.n === 'faq' ? 'Pergunta frequente' : i.d;
+        h += `<li role="option" id="busca-o${n}" aria-selected="false"><a href="${esc(destino(i))}" tabindex="-1"><span class="busca__selo busca__selo--${COR[i.s] || 'marca'}">${esc(i.n === 'pg' ? 'Página' : i.p)}</span><b>${esc(i.t)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</a></li>`;
+      });
+      if (!achados.length) h = `<li class="busca__nada" role="presentation">Não achamos “${esc(texto.trim())}”. <a href="${esc(DY.linkWhatsApp('Olá! Procurei no site e não achei: ' + texto.trim()))}" target="_blank" rel="noopener">Pergunte no WhatsApp</a></li>`;
+      lista.innerHTML = h; lista.hidden = false; lista.style.maxHeight = Math.max(220, Math.min(440, innerHeight - f.getBoundingClientRect().bottom - 20)) + 'px'; q.setAttribute('aria-expanded', 'true');
+    }
+    const marca = (n) => {
+      const o = $$('[role=option]', lista); o.forEach((x, k) => x.setAttribute('aria-selected', String(k === n))); ativo = n;
+      if (o[n]) { q.setAttribute('aria-activedescendant', o[n].id); o[n].scrollIntoView({ block: 'nearest' }); }
+    };
+    const vai = (a) => {
+      if (!a) return;
+      const h = a.getAttribute('href'), x = achados[+a.closest('li').id.slice(7)];
+      fecha();
+      if (!h.startsWith('#')) { location.href = h; return; }
+      const alvo = h.length > 1 && document.getElementById(h.slice(1)); if (!alvo) return;
+      const faq = x && x.i.n === 'faq' && $$('.faq__item h3', alvo).find((e) => sa(e.textContent).trim() === x.i.T.trim());
+      q.blur();
+      (faq ? faq.closest('.faq__item') : alvo).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      history.replaceState(null, '', h);
+    };
+    let vez = 0;
+    const roda = async () => { const v = ++vez, t = q.value; limpa.hidden = !t; const l = await carrega(); if (v !== vez) return; achados = busca(l, t); mostra(t); };
+    q.addEventListener('focus', () => {
+      carrega();
+      // no celular, sobe a caixa para o alto da tela, para os resultados caberem acima do teclado
+      // no computador, só sobe se faltar espaço embaixo para os resultados
+      const y = f.getBoundingClientRect().top, cel = matchMedia('(max-width: 767px)').matches;
+      if (cel ? y > 110 : innerHeight - y < 420) scrollBy({ top: y - (cel ? 84 : 110), behavior: 'smooth' });
+      if (q.value.trim()) roda();
+    });
+    q.addEventListener('input', roda);
+    q.addEventListener('keydown', (e) => {
+      const n = $$('[role=option]', lista).length;
+      if (e.key === 'ArrowDown' && n) { e.preventDefault(); if (lista.hidden) { mostra(q.value); } marca((ativo + 1) % n); }
+      else if (e.key === 'ArrowUp' && n) { e.preventDefault(); marca((ativo - 1 + n) % n); }
+      else if (e.key === 'Escape') { if (!lista.hidden) { e.stopPropagation(); fecha(); } else if (q.value) { q.value = ''; limpa.hidden = true; } }
+    });
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const escolhido = ativo;
+      if (lista.hidden || escolhido < 0) await roda();
+      vai($$('[role=option] a', lista)[escolhido >= 0 ? escolhido : 0]);
+    });
+    lista.addEventListener('click', (e) => { const a = e.target.closest('[role=option] a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); vai(a); });
+    limpa.addEventListener('click', () => { q.value = ''; limpa.hidden = true; fecha(); q.focus(); });
+    document.addEventListener('click', (e) => { if (!f.contains(e.target) && !lista.contains(e.target)) fecha(); });
+  });
+
   /* ---------- Simulador de energia (régua) ----------
      Peça única desde 03/12: _partes/simulador.html (home, /energia e /energia/simulador) e as réguas de
      /energia/comercio e /energia/condominio (com o campo de apartamentos). O cliente digita o valor exato,

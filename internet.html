@@ -148,9 +148,19 @@
   </section>
 
   <!--atalhos-->
-  <section class="dy atalhos-sec atalhos-sec--pg" aria-labelledby="atalhos-h">
+  <section class="dy atalhos-sec atalhos-sec--pg" id="buscar" aria-labelledby="atalhos-h">
     <div class="cx">
-      <p class="atalhos__t" id="atalhos-h" data-sobe>Atalhos rápidos</p>
+      <div class="busca" data-sobe>
+        <h2 class="busca__t" id="atalhos-h">O que você procura?</h2>
+        <p class="busca__d">Busque um assunto no site todo ou vá direto a uma parte desta página.</p>
+        <form class="busca__f" role="search" data-busca>
+          <label class="busca__l" for="busca-q">Buscar no site</label>
+          <span class="busca__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+          <input id="busca-q" type="search" placeholder="Ex.: como contratar, Wi-Fi 6, Cashback" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="busca-res">
+          <button class="busca__x" type="button" aria-label="Limpar a busca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <ul class="busca__res" id="busca-res" role="listbox" aria-label="Resultados da busca" hidden></ul>
+        </form>
+      </div>
       <nav class="atalhos2 atalhos2--n4" aria-labelledby="atalhos-h" data-sobe>
         <a class="ata ata--net" href="#escolha"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/wifi.webp" srcset="/img/v/160/3d-g/wifi.webp 160w, /img/v/320/3d-g/wifi.webp 320w, /img/v/480/3d-g/wifi.webp 480w, /img/3d-g/wifi.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Tipos de internet</b><small>Casa, empresa e WTTx</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></a>
         <a class="ata ata--net" href="#diferenca"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/torre.webp" srcset="/img/v/160/3d-g/torre.webp 160w, /img/v/320/3d-g/torre.webp 320w, /img/v/480/3d-g/torre.webp 480w, /img/3d-g/torre.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Fibra ou WTTx</b><small>Depende do endereço</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></a>
@@ -420,6 +430,17 @@
         </div>
       </div>
     </div>
+    <div class="cx jo__acao">
+      <!--ct-->
+      <div class="ct ct--net" data-sobe>
+        <div class="ct__tx"><b>Pronto para começar?</b><p>Escolha o jeito mais fácil para você. Nada é cobrado agora, e quem atende é uma pessoa de verdade.</p></div>
+        <div class="ct__ops">
+          <a class="ct__op ct__op--site" href="/contratar?origem=internet"><span class="ct__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="ct__x"><b>Ver ofertas do meu endereço</b><small>Pelo site, em poucos minutos</small></span><svg class="ct__seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ct__op ct__op--zap" data-zap="Olá! Quero contratar internet pela Do Yourself." href="https://wa.me/5541995701636"><span class="ct__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></span><span class="ct__x"><b>Contratar pelo WhatsApp</b><small>Fale agora com uma pessoa</small></span><svg class="ct__seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+      </div>
+      <!--/ct-->
+    </div>
   </section>
 
   <section class="dy" id="duvidas" aria-labelledby="duvidas-h">
@@ -433,10 +454,10 @@
       <div class="faq" data-sobe>
         <div class="faq__item"><h3>Como sei se a fibra chega no meu endereço?</h3><p>Consulte o <a href="/contratar">CEP e o número</a>. A checagem é na hora, e você já pode seguir para a contratação.</p></div>
         <div class="faq__item"><h3>E se a fibra não chegar?</h3><p>Para empresas, existe o WTTx, a internet sem fio pela rede 4G. Chame no WhatsApp e a gente consulta a cobertura.</p></div>
-        <div class="faq__item"><h3>Posso contratar o WTTx no CPF?</h3><p>Não. O WTTx é só para CNPJ, inclusive MEI. No CPF, temos os planos de fibra.</p></div>
-        <div class="faq__item"><h3>Qual é a diferença entre franquia e velocidade?</h3><p>Franquia é quanto você pode usar no mês. Velocidade é a rapidez da navegação. A fibra não tem franquia. O WTTx tem de 40 a 500 GB por mês.</p></div>
-        <div class="faq__item"><h3>Preciso pagar pela instalação ou pelo modem?</h3><p>Não. Na fibra, a instalação é grátis e o modem vem em comodato. No WTTx, o modem com chip já vem no plano. Se cancelar, você devolve o modem.</p></div>
-        <div class="faq__item"><h3>Quando recebo o Cashback?</h3><p>Em até 7 dias depois que o contrato é concluído, via PIX na sua conta bancária. É pago uma vez: 50% de uma mensalidade, na fibra ou no WTTx.</p></div>
+        <div class="faq__item"><h3>Posso contratar o WTTx no CPF?</h3><p>Não. O WTTx é só para CNPJ, inclusive MEI. No CPF, temos os planos de fibra.</p><p class="faq__mais"><a href="/internet/wttx">Conhecer o WTTx<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
+        <div class="faq__item"><h3>Qual é a diferença entre franquia e velocidade?</h3><p>Franquia é quanto você pode usar no mês. Velocidade é a rapidez da navegação. A fibra não tem franquia. O WTTx tem de 40 a 500 GB por mês.</p><p class="faq__mais"><a href="/internet/wttx#planos-wttx">Ver os planos de WTTx<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
+        <div class="faq__item"><h3>Preciso pagar pela instalação ou pelo modem?</h3><p>Não. Na fibra, a instalação é grátis e o modem vem em comodato. No WTTx, o modem com chip já vem no plano. Se cancelar, você devolve o modem.</p><p class="faq__mais"><a href="/internet/casa#instalacao">Ver como é a contratação<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
+        <div class="faq__item"><h3>Quando recebo o Cashback?</h3><p>Em até 7 dias depois que o contrato é concluído, via PIX na sua conta bancária. É pago uma vez: 50% de uma mensalidade, na fibra ou no WTTx.</p><p class="faq__mais"><a href="/cashback">Como funciona o Cashback<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
       </div>
     </div>
   </section>
@@ -469,6 +490,19 @@
       </div>
     </div>
   </section>
+
+  <!--veja-->
+  <section class="dy atalhos-sec atalhos-sec--pg atalhos-sec--veja" aria-labelledby="veja-h">
+    <div class="cx">
+      <p class="atalhos__t" id="veja-h" data-sobe>Veja também</p>
+      <nav class="atalhos2 atalhos2--n3" aria-labelledby="veja-h" data-sobe>
+        <a class="ata ata--net" href="/internet/wi-fi"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/modem6.webp" srcset="/img/v/160/3d-g/modem6.webp 160w, /img/v/320/3d-g/modem6.webp 320w, /img/v/480/3d-g/modem6.webp 480w, /img/3d-g/modem6.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Wi-Fi 5 ou Wi-Fi 6</b><small>O sinal na casa toda</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <a class="ata ata--net" href="/aplicativos"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/tv.webp" srcset="/img/v/160/3d-g/tv.webp 160w, /img/v/320/3d-g/tv.webp 320w, /img/v/480/3d-g/tv.webp 480w, /img/3d-g/tv.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Aplicativos nos planos</b><small>HBO Max, Paramount+ e mais</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <a class="ata ata--combo" href="/combo"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/cashback.webp" srcset="/img/v/160/3d-g/cashback.webp 160w, /img/v/320/3d-g/cashback.webp 320w, /img/v/480/3d-g/cashback.webp 480w, /img/3d-g/cashback.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Combo</b><small>Um Cashback de cada serviço</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      </nav>
+    </div>
+  </section>
+<!--/veja-->
 </main>
 
 <!--#rodape-->

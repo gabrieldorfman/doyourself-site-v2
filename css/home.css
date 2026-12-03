@@ -664,7 +664,7 @@ a.perfil:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -28px rgb(
 .perfil__t { font-size: 13px; font-weight: 700; color: var(--pq-ink); }
 .perfil b { font-size: 18px; line-height: 1.25; }
 .perfil p { margin: 0; font-size: var(--f-nota); line-height: 1.45; color: var(--cinza); }
-a.perfil::after { content: "Ver o plano →"; margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 600; color: var(--pq-ink); }
+a.perfil::after { content: "Saiba mais →"; margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 600; color: var(--pq-ink); }
 
 /* faixa: contratando direto × com a Do Yourself */
 .nos { margin-top: 28px; padding: 32px; border-radius: var(--raio-g, 32px); background: linear-gradient(160deg, #183a2b 0%, #0f2a1f 100%); color: #fff; display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px; align-items: center; }
@@ -1855,3 +1855,89 @@ main > section.atalhos-sec--pg { padding: 48px 0 44px; }
   .atalhos2--n4 .ata__painel > img { width: 74px; height: 74px; }
   .atalhos2--n4 .ata__tx b { font-size: 14px; } .atalhos2--n4 .ata__tx small { font-size: 12px; }
 }
+
+/* ---------- Como contratar com saída (03/12) ----------
+   No fim de cada "Como contratar": pelo site (abre o painel de CEP) ou pelo WhatsApp. */
+.jo__acao { padding-block: 8px 72px; }
+.ct { --ct: var(--net); --ct-a: var(--net-a); display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.65fr); align-items: center; gap: 28px 40px; max-width: 1080px; margin: 48px auto 0; padding: 32px 36px; border-radius: var(--raio-g); background: #fff; border: 1px solid #e7e4dc; box-shadow: 0 40px 70px -56px rgb(27 29 28 / .45); }
+.ct--luz { --ct: var(--luz); --ct-a: var(--luz-a); } .ct--cel { --ct: var(--cel); --ct-a: var(--cel-a); } .ct--emp { --ct: var(--emp); --ct-a: #eef1f5; }
+.ct--marca { --ct: var(--marca); --ct-a: #e8f1ec; } .ct--ouro { --ct: #7a5a0c; --ct-a: #fbf3dc; }
+.ct__tx b { display: block; font: 500 var(--f-h3)/1.15 var(--font-display); letter-spacing: -0.02em; }
+.ct__tx p { margin: 10px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--cinza); }
+.ct__ops { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ct__op { display: flex; align-items: center; gap: 14px; min-height: 84px; padding: 14px 16px; border-radius: 20px; text-decoration: none; transition: transform .2s, box-shadow .2s, background .2s; }
+.ct__op:hover { transform: translateY(-2px); box-shadow: 0 18px 30px -20px rgb(0 0 0 / .35); }
+.ct__op--site { background: var(--ct); color: #fff; }
+.ct__op--zap { background: #128c4a; color: #fff; }
+.ct__ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: rgb(255 255 255 / .18); }
+.ct__ic svg { width: 24px; height: 24px; }
+.ct__op--site .ct__ic svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; }
+.ct__op--zap .ct__ic svg { fill: currentColor; }
+.ct__x { flex: 1; display: grid; gap: 3px; }
+.ct__x b { font: 600 16px/1.25 var(--font-text); }
+.ct__x small { font-size: 13.5px; line-height: 1.3; opacity: .88; }
+.ct__seta { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .2s; }
+.ct__op:hover .ct__seta { transform: translateX(3px); }
+@media (max-width: 1123px) { .ct { grid-template-columns: 1fr; padding: 28px; } }
+@media (max-width: 619px) {
+  .jo__acao { padding-block: 0 48px; }
+  .ct { margin-top: 32px; padding: 22px 18px; border-radius: 26px; gap: 18px; }
+  .ct__ops { grid-template-columns: 1fr; gap: 10px; }
+  .ct__op { min-height: 72px; }
+}
+
+/* ---------- Busca do site (03/12) ----------
+   Na seção de atalhos, logo abaixo do topo de cada página (e na home). Os resultados abrem por cima dos cartões. */
+main > section.atalhos-sec { position: relative; z-index: 6; overflow: visible; }
+.busca { max-width: 720px; margin: 0 auto; text-align: center; }
+.busca__t { margin: 0; font: 700 var(--f-h3g)/1.1 var(--font-display); letter-spacing: -.03em; color: var(--tinta); }
+.busca__d { margin: 8px auto 20px; max-width: 520px; font-size: var(--f-txt); line-height: 1.5; color: var(--cinza); }
+.busca__f { position: relative; margin: 0; text-align: left; }
+.busca__l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.busca__f input { width: 100%; height: 60px; padding: 0 56px 0 56px; border: 1px solid #dfdcd2; border-radius: 999px; background: #fff; color: var(--tinta); font: 500 17px/1 var(--font-text); box-shadow: 0 18px 36px -30px rgb(27 29 28 / .45); -webkit-appearance: none; appearance: none; transition: border-color .2s, box-shadow .2s; }
+.busca__f input::placeholder { color: #8b8e88; }
+.busca__f input::-webkit-search-cancel-button, .busca__f input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+.busca__f input:focus { outline: none; border-color: var(--marca); box-shadow: 0 0 0 4px rgb(64 116 92 / .16), 0 18px 36px -30px rgb(27 29 28 / .45); }
+.busca__ic { position: absolute; left: 20px; top: 30px; translate: 0 -50%; display: grid; color: var(--marca); pointer-events: none; }
+.busca__ic svg, .busca__x svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.busca__x { position: absolute; right: 8px; top: 30px; translate: 0 -50%; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--cinza); cursor: pointer; }
+.busca__x[hidden] { display: none; }
+.busca__x:hover { background: #f1efe8; color: var(--tinta); }
+.busca__x svg { width: 18px; height: 18px; }
+.busca__res { position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; right: 0; max-height: min(440px, 62vh); overflow: auto; margin: 0; padding: 8px; list-style: none; border: 1px solid #e7e4dc; border-radius: 24px; background: #fff; box-shadow: 0 30px 60px -30px rgb(27 29 28 / .45); overscroll-behavior: contain; }
+.busca__res[hidden] { display: none; }
+.busca__res a { display: grid; justify-items: start; gap: 3px; padding: 12px 14px; border-radius: 16px; color: var(--tinta); text-decoration: none; }
+.busca__res [aria-selected="true"] a, .busca__res a:hover { background: #f4f3ee; }
+.busca__res b { font-size: 16px; line-height: 1.3; }
+.busca__res small { font-size: 13.5px; line-height: 1.4; color: var(--cinza); }
+.busca__selo { margin-bottom: 3px; padding: 3px 9px; border-radius: 999px; font: 600 12px/1.3 var(--font-text); background: rgb(64 116 92 / .1); color: var(--marca); }
+.busca__selo--luz { background: var(--luz-a); color: var(--luz-ink); }
+.busca__selo--net { background: var(--net-a); color: var(--net-ink); }
+.busca__selo--emp { background: #eef1f5; color: #2c4a66; }
+.busca__selo--cel { background: var(--cel-a); color: var(--cel-ink); }
+.busca__selo--combo { background: #f1efe8; color: var(--marca-esc); }
+.busca__selo--ouro { background: #c6f2dd; color: #064a2d; }
+.busca__g { padding: 10px 14px 4px; font: 700 12px/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--cinza); }
+.busca__g ~ .busca__g { margin-top: 6px; border-top: 1px solid #efede6; padding-top: 14px; }
+.busca__nada { padding: 16px 14px; font-size: 15px; line-height: 1.5; color: var(--cinza); }
+.busca__nada a { color: var(--marca); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 619px) {
+  .busca__d { margin-bottom: 16px; font-size: 15px; }
+  .busca__f input { height: 54px; padding: 0 50px 0 50px; font-size: 16px; }
+  .busca__ic { left: 17px; top: 27px; } .busca__x { top: 27px; right: 5px; }
+  .busca__res { max-height: 56vh; border-radius: 20px; }
+}
+
+/* ---------- Veja também (03/12): no fim das páginas, três páginas irmãs ---------- */
+main > section.atalhos-sec--veja { padding: 64px 0 80px; }
+.atalhos-sec--veja .atalhos__t { margin-bottom: 0; }
+@media (max-width: 619px) { main > section.atalhos-sec--veja { padding: 44px 0 56px; } }
+.busca + .atalhos2 { margin-top: 28px; }
+
+/* ---------- Link no fim de cada resposta das dúvidas (03/12) ---------- */
+.faq__mais { margin: 12px 0 0; }
+.faq__mais a { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 15px; color: var(--marca); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.faq__mais svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
+.faq__mais a:hover svg { transform: translateX(3px); }
+.pg-luz .faq__mais a { color: var(--luz-ink); }
+.pg-aj .faq__mais a { color: var(--marca); }

@@ -115,9 +115,19 @@
   </section>
 
   <!--atalhos-->
-  <section class="dy atalhos-sec atalhos-sec--pg" aria-labelledby="atalhos-h">
+  <section class="dy atalhos-sec atalhos-sec--pg" id="buscar" aria-labelledby="atalhos-h">
     <div class="cx">
-      <p class="atalhos__t" id="atalhos-h" data-sobe>Atalhos rápidos</p>
+      <div class="busca" data-sobe>
+        <h2 class="busca__t" id="atalhos-h">O que você procura?</h2>
+        <p class="busca__d">Busque um assunto no site todo ou vá direto a uma parte desta página.</p>
+        <form class="busca__f" role="search" data-busca>
+          <label class="busca__l" for="busca-q">Buscar no site</label>
+          <span class="busca__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+          <input id="busca-q" type="search" placeholder="Ex.: como contratar, Wi-Fi 6, Cashback" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="busca-res">
+          <button class="busca__x" type="button" aria-label="Limpar a busca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <ul class="busca__res" id="busca-res" role="listbox" aria-label="Resultados da busca" hidden></ul>
+        </form>
+      </div>
       <nav class="atalhos2 atalhos2--n4" aria-labelledby="atalhos-h" data-sobe>
         <a class="ata ata--luz" href="#economia"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/predio.webp" srcset="/img/v/160/3d-g/predio.webp 160w, /img/v/320/3d-g/predio.webp 320w, /img/v/480/3d-g/predio.webp 480w, /img/3d-g/predio.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Some as contas</b><small>A economia do grupo</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></a>
         <a class="ata ata--luz" href="#faixas"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/lampada.webp" srcset="/img/v/160/3d-g/lampada.webp 160w, /img/v/320/3d-g/lampada.webp 320w, /img/v/480/3d-g/lampada.webp 480w, /img/3d-g/lampada.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Faixas de desconto</b><small>Conta maior, desconto maior</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></a>
@@ -163,6 +173,15 @@
     <div class="cx">
       <div class="sub__topo sub__topo--c" data-sobe><div><span class="eyebrow eyebrow--luz">Como contratar</span><h2 class="h-sec h-sec--m" id="como-h">Você manda a fatura, a gente cuida do resto</h2><p>Sem visita e sem obra, tudo pelo WhatsApp.</p></div></div>
       <ol class="en-passos" data-sobe><li><img src="/img/3d-g/celular.webp" srcset="/img/v/160/3d-g/celular.webp 160w, /img/v/320/3d-g/celular.webp 320w, /img/v/480/3d-g/celular.webp 480w, /img/3d-g/celular.webp 720w" sizes="(max-width: 619px) 74px, (max-width: 1123px) 126px, 126px" alt="" width="200" height="200" loading="lazy"><h3>Envie a fatura</h3><p>Uma foto ou o PDF da última conta de cada unidade, todas no mesmo titular.</p></li><li><img src="/img/3d-g/conversa.webp" srcset="/img/v/160/3d-g/conversa.webp 160w, /img/v/320/3d-g/conversa.webp 320w, /img/v/480/3d-g/conversa.webp 480w, /img/3d-g/conversa.webp 720w" sizes="(max-width: 619px) 74px, (max-width: 1123px) 126px, 126px" alt="" width="200" height="200" loading="lazy"><h3>Receba a proposta</h3><p>A gente calcula o desconto real. Você só segue se gostar.</p></li><li><img src="/img/3d-g/escudo.webp" srcset="/img/v/160/3d-g/escudo.webp 160w, /img/v/320/3d-g/escudo.webp 320w, /img/v/480/3d-g/escudo.webp 480w, /img/3d-g/escudo.webp 720w" sizes="(max-width: 619px) 74px, (max-width: 1123px) 126px, 126px" alt="" width="200" height="200" loading="lazy"><h3>Faça a biometria</h3><p>A assinatura é feita por um link, no celular.</p></li><li><img src="/img/3d-g/cashback.webp" srcset="/img/v/160/3d-g/cashback.webp 160w, /img/v/320/3d-g/cashback.webp 320w, /img/v/480/3d-g/cashback.webp 480w, /img/3d-g/cashback.webp 720w" sizes="(max-width: 619px) 74px, (max-width: 1123px) 126px, 126px" alt="" width="200" height="200" loading="lazy"><h3>Receba o Cashback</h3><p>10% da nova conta, via PIX na sua conta bancária, em até 7 dias depois da biometria.</p></li><li><img src="/img/3d-g/calendario.webp" srcset="/img/v/160/3d-g/calendario.webp 160w, /img/v/320/3d-g/calendario.webp 320w, /img/v/480/3d-g/calendario.webp 480w, /img/3d-g/calendario.webp 720w" sizes="(max-width: 619px) 74px, (max-width: 1123px) 126px, 126px" alt="" width="200" height="200" loading="lazy"><h3>Espere os créditos</h3><p>A primeira conta com desconto pode levar até 90 dias.</p></li></ol>
+      <!--ct-->
+      <div class="ct ct--luz" data-sobe>
+        <div class="ct__tx"><b>Pronto para começar?</b><p>Escolha o jeito mais fácil para você. Nada é cobrado agora, e quem atende é uma pessoa de verdade.</p></div>
+        <div class="ct__ops">
+          <a class="ct__op ct__op--site" href="/contratar?origem=energia"><span class="ct__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="ct__x"><b>Contratar pelo site</b><small>Comece pelo seu endereço</small></span><svg class="ct__seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ct__op ct__op--zap" data-zap="Olá! Quero o desconto nas contas de luz da minha empresa. Posso mandar as faturas?" href="https://wa.me/5541995701636"><span class="ct__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></span><span class="ct__x"><b>Mandar a fatura no WhatsApp</b><small>Uma pessoa calcula o seu desconto</small></span><svg class="ct__seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+      </div>
+      <!--/ct-->
     </div>
   </section>
 
@@ -176,14 +195,14 @@
       </div>
       <div class="faq" data-sobe>
         <div class="faq__item"><h3>Minha empresa é de alta tensão. Vocês atendem?</h3><p>Envie a fatura. A gente analisa e diz qual é a melhor opção para o seu caso.</p></div>
-        <div class="faq__item"><h3>Tenho unidades em estados diferentes. Posso contratar?</h3><p>Pode, desde que estejam no mesmo titular. Cada unidade é analisada na distribuidora dela.</p></div>
+        <div class="faq__item"><h3>Tenho unidades em estados diferentes. Posso contratar?</h3><p>Pode, desde que estejam no mesmo titular. Cada unidade é analisada na distribuidora dela.</p><p class="faq__mais"><a href="/energia#como-funciona">Ver como funciona<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
         <div class="faq__item"><h3>Precisa de investimento?</h3><p>Não. Não há compra de placas nem financiamento.</p></div>
         <div class="faq__item"><h3>A produção para em algum momento?</h3><p>Não. Nada é instalado e a energia não é desligada.</p></div>
         <div class="faq__item"><h3>Vou receber uma ou duas contas?</h3><p>Depende da empresa parceira que atende a sua região. Se forem duas, a soma delas é a que fica menor. O atendente explica antes de você assinar.</p></div>
-        <div class="faq__item"><h3>A conta de luz zera?</h3><p>Não. O desconto vale para a energia que você consome. O custo mínimo da ligação e a iluminação pública continuam.</p></div>
+        <div class="faq__item"><h3>A conta de luz zera?</h3><p>Não. O desconto vale para a energia que você consome. O custo mínimo da ligação e a iluminação pública continuam.</p><p class="faq__mais"><a href="/ajuda/energia#conta">Entender a conta de luz<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
         <div class="faq__item"><h3>Quando vem a primeira conta com desconto?</h3><p>Pode levar até 90 dias depois da assinatura, que é o tempo de ligar os créditos à sua conta.</p></div>
-        <div class="faq__item"><h3>Tenho conta de luz atrasada. Posso contratar?</h3><p>Fale com a gente no WhatsApp. A conta em atraso pode precisar ser paga antes.</p></div>
-        <div class="faq__item"><h3>Como recebo o Cashback?</h3><p>Você recebe 10% da nova conta, uma única vez, via PIX na sua conta bancária, em até 7 dias depois da biometria do contrato.</p></div>
+        <div class="faq__item"><h3>Tenho conta de luz atrasada. Posso contratar?</h3><p>Fale com a gente no WhatsApp. A conta em atraso pode precisar ser paga antes.</p><p class="faq__mais"><a href="/energia#como-funciona">Ver como funciona<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
+        <div class="faq__item"><h3>Como recebo o Cashback?</h3><p>Você recebe 10% da nova conta, uma única vez, via PIX na sua conta bancária, em até 7 dias depois da biometria do contrato.</p><p class="faq__mais"><a href="/cashback">Como funciona o Cashback<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
         <div class="faq__item"><h3>Isso é regulamentado?</h3><p>Sim. A geração compartilhada de energia é prevista na Lei 14.300, de 2022.</p></div>
       </div>
     </div>
@@ -201,6 +220,19 @@
       </div>
     </div>
   </section>
+
+  <!--veja-->
+  <section class="dy atalhos-sec atalhos-sec--pg atalhos-sec--veja" aria-labelledby="veja-h">
+    <div class="cx">
+      <p class="atalhos__t" id="veja-h" data-sobe>Veja também</p>
+      <nav class="atalhos2 atalhos2--n3" aria-labelledby="veja-h" data-sobe>
+        <a class="ata ata--luz" href="/energia/simulador"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/lampada.webp" srcset="/img/v/160/3d-g/lampada.webp 160w, /img/v/320/3d-g/lampada.webp 320w, /img/v/480/3d-g/lampada.webp 480w, /img/3d-g/lampada.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Simular o desconto</b><small>Digite o valor da sua conta</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <a class="ata ata--luz" href="/energia/comercio"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/lampada.webp" srcset="/img/v/160/3d-g/lampada.webp 160w, /img/v/320/3d-g/lampada.webp 320w, /img/v/480/3d-g/lampada.webp 480w, /img/3d-g/lampada.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Energia para comércio</b><small>Mais dinheiro no caixa</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <a class="ata ata--cel" href="/celular"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/celular.webp" srcset="/img/v/160/3d-g/celular.webp 160w, /img/v/320/3d-g/celular.webp 320w, /img/v/480/3d-g/celular.webp 480w, /img/3d-g/celular.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Celular para empresa</b><small>Planos para CNPJ e MEI</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      </nav>
+    </div>
+  </section>
+<!--/veja-->
 </main>
 
 <!--#rodape-->

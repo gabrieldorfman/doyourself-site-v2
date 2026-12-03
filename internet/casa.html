@@ -163,9 +163,19 @@
   </section>
 
   <!--atalhos-->
-  <section class="dy atalhos-sec atalhos-sec--pg" aria-labelledby="atalhos-h">
+  <section class="dy atalhos-sec atalhos-sec--pg" id="buscar" aria-labelledby="atalhos-h">
     <div class="cx">
-      <p class="atalhos__t" id="atalhos-h" data-sobe>Atalhos rápidos</p>
+      <div class="busca" data-sobe>
+        <h2 class="busca__t" id="atalhos-h">O que você procura?</h2>
+        <p class="busca__d">Busque um assunto no site todo ou vá direto a uma parte desta página.</p>
+        <form class="busca__f" role="search" data-busca>
+          <label class="busca__l" for="busca-q">Buscar no site</label>
+          <span class="busca__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+          <input id="busca-q" type="search" placeholder="Ex.: como contratar, Wi-Fi 6, Cashback" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="busca-res">
+          <button class="busca__x" type="button" aria-label="Limpar a busca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <ul class="busca__res" id="busca-res" role="listbox" aria-label="Resultados da busca" hidden></ul>
+        </form>
+      </div>
       <nav class="atalhos2 atalhos2--n4" aria-labelledby="atalhos-h" data-sobe>
         <a class="ata ata--net" href="#planos-internet"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/wifi.webp" srcset="/img/v/160/3d-g/wifi.webp 160w, /img/v/320/3d-g/wifi.webp 320w, /img/v/480/3d-g/wifi.webp 480w, /img/3d-g/wifi.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Planos</b><small>Escolha a sua velocidade</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></a>
         <a class="ata ata--net" href="#streaming"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/tv.webp" srcset="/img/v/160/3d-g/tv.webp 160w, /img/v/320/3d-g/tv.webp 320w, /img/v/480/3d-g/tv.webp 480w, /img/3d-g/tv.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Streaming</b><small>Aplicativos no plano</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></a>
@@ -480,6 +490,17 @@
         </div>
       </div>
     </div>
+    <div class="cx jo__acao">
+      <!--ct-->
+      <div class="ct ct--net" data-sobe>
+        <div class="ct__tx"><b>Pronto para começar?</b><p>Escolha o jeito mais fácil para você. Nada é cobrado agora, e quem atende é uma pessoa de verdade.</p></div>
+        <div class="ct__ops">
+          <a class="ct__op ct__op--site" href="/contratar?origem=internet&amp;para=casa"><span class="ct__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="ct__x"><b>Ver ofertas do meu endereço</b><small>Pelo site, em poucos minutos</small></span><svg class="ct__seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="ct__op ct__op--zap" data-zap="Olá! Quero contratar internet fibra para a minha casa." href="https://wa.me/5541995701636"><span class="ct__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></span><span class="ct__x"><b>Contratar pelo WhatsApp</b><small>Fale agora com uma pessoa</small></span><svg class="ct__seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+      </div>
+      <!--/ct-->
+    </div>
   </section>
 
   <section class="dy" id="duvidas" aria-labelledby="duvidas-h">
@@ -494,14 +515,14 @@
         <div class="faq__item"><h3>Tem fidelidade?</h3><p>Sim. Os planos no CPF têm fidelidade de 12 meses.</p></div>
         <div class="faq__item"><h3>Quais as formas de pagamento?</h3><p>Débito em conta, com os preços que aparecem no site, nos bancos Banco do Brasil, Bradesco, C6 Bank, Inter, Itaú, Nubank e Santander. No boleto ou no PIX, a mensalidade fica R$ 10 mais cara.</p></div>
         <div class="faq__item"><h3>A internet tem limite de dados?</h3><p>Não. Os planos não têm franquia: você usa à vontade, sem a velocidade cair no fim do mês.</p></div>
-        <div class="faq__item"><h3>Preciso pagar pelo modem ou pela instalação?</h3><p>Não. O modem Wi-Fi vem em comodato, sem custo, e a instalação é grátis, em até 48 horas.</p></div>
-        <div class="faq__item"><h3>A velocidade é a mesma no Wi-Fi?</h3><p>A velocidade contratada é medida no cabo, e o técnico faz o teste na instalação. No Wi-Fi, ela varia com a distância do modem, as paredes e o aparelho usado.</p></div>
-        <div class="faq__item"><h3>A VPN do trabalho funciona?</h3><p>Funciona. Os planos usam IP dinâmico, e a VPN da empresa funciona normalmente: é só seguir as orientações da área de TI.</p></div>
+        <div class="faq__item"><h3>Preciso pagar pelo modem ou pela instalação?</h3><p>Não. O modem Wi-Fi vem em comodato, sem custo, e a instalação é grátis, em até 48 horas.</p><p class="faq__mais"><a href="#instalacao">Ver como é a contratação<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
+        <div class="faq__item"><h3>A velocidade é a mesma no Wi-Fi?</h3><p>A velocidade contratada é medida no cabo, e o técnico faz o teste na instalação. No Wi-Fi, ela varia com a distância do modem, as paredes e o aparelho usado.</p><p class="faq__mais"><a href="/internet/wi-fi">Entender o Wi-Fi 5 e o Wi-Fi 6<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
+        <div class="faq__item"><h3>A VPN do trabalho funciona?</h3><p>Funciona. Os planos usam IP dinâmico, e a VPN da empresa funciona normalmente: é só seguir as orientações da área de TI.</p><p class="faq__mais"><a href="/internet/home-office">Internet para trabalhar de casa<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
         <div class="faq__item"><h3>Preciso ter telefone fixo?</h3><p>Não. Basta o endereço estar na área de cobertura da fibra. Você também não precisa contratar um provedor à parte.</p></div>
         <div class="faq__item"><h3>A internet funciona se faltar luz?</h3><p>Não. O modem precisa de energia elétrica, então a internet volta quando a luz voltar.</p></div>
         <div class="faq__item"><h3>Já tenho internet de outra empresa. Como faço a troca?</h3><p>Contrate a nova, espere a instalação e só depois cancele a antiga, direto com a empresa atual. Assim você não fica nenhum dia sem internet.</p></div>
-        <div class="faq__item"><h3>Posso mudar o plano do streaming?</h3><p>O streaming vem incluso no plano. Se quiser um plano maior dentro do aplicativo, a diferença é paga à parte, direto no streaming.</p></div>
-        <div class="faq__item"><h3>Quando recebo o Cashback?</h3><p>Em até 7 dias depois que o contrato é concluído, via PIX na sua conta bancária. É pago uma vez: 50% de uma mensalidade do plano.</p></div>
+        <div class="faq__item"><h3>Posso mudar o plano do streaming?</h3><p>O streaming vem incluso no plano. Se quiser um plano maior dentro do aplicativo, a diferença é paga à parte, direto no streaming.</p><p class="faq__mais"><a href="/aplicativos">Ver os aplicativos dos planos<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
+        <div class="faq__item"><h3>Quando recebo o Cashback?</h3><p>Em até 7 dias depois que o contrato é concluído, via PIX na sua conta bancária. É pago uma vez: 50% de uma mensalidade do plano.</p><p class="faq__mais"><a href="/cashback">Como funciona o Cashback<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
       </div>
     </div>
   </section>
@@ -518,6 +539,19 @@
       </div>
     </div>
   </section>
+
+  <!--veja-->
+  <section class="dy atalhos-sec atalhos-sec--pg atalhos-sec--veja" aria-labelledby="veja-h">
+    <div class="cx">
+      <p class="atalhos__t" id="veja-h" data-sobe>Veja também</p>
+      <nav class="atalhos2 atalhos2--n3" aria-labelledby="veja-h" data-sobe>
+        <a class="ata ata--net" href="/internet/gamer"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/controle.webp" srcset="/img/v/160/3d-g/controle.webp 160w, /img/v/320/3d-g/controle.webp 320w, /img/v/480/3d-g/controle.webp 480w, /img/3d-g/controle.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Internet para jogar</b><small>Menos atraso nas partidas</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <a class="ata ata--net" href="/internet/streaming"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/pipoca.webp" srcset="/img/v/160/3d-g/pipoca.webp 160w, /img/v/320/3d-g/pipoca.webp 320w, /img/v/480/3d-g/pipoca.webp 480w, /img/3d-g/pipoca.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Internet para streaming</b><small>Séries e filmes sem travar</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <a class="ata ata--combo" href="/combo"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/cashback.webp" srcset="/img/v/160/3d-g/cashback.webp 160w, /img/v/320/3d-g/cashback.webp 320w, /img/v/480/3d-g/cashback.webp 480w, /img/3d-g/cashback.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Combo</b><small>Um Cashback de cada serviço</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      </nav>
+    </div>
+  </section>
+<!--/veja-->
 </main>
 
 <!--#rodape-->

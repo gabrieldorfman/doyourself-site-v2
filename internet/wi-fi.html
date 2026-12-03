@@ -113,9 +113,19 @@
   </section>
 
   <!--atalhos-->
-  <section class="dy atalhos-sec atalhos-sec--pg" aria-labelledby="atalhos-h">
+  <section class="dy atalhos-sec atalhos-sec--pg" id="buscar" aria-labelledby="atalhos-h">
     <div class="cx">
-      <p class="atalhos__t" id="atalhos-h" data-sobe>Atalhos rápidos</p>
+      <div class="busca" data-sobe>
+        <h2 class="busca__t" id="atalhos-h">O que você procura?</h2>
+        <p class="busca__d">Busque um assunto no site todo ou vá direto a uma parte desta página.</p>
+        <form class="busca__f" role="search" data-busca>
+          <label class="busca__l" for="busca-q">Buscar no site</label>
+          <span class="busca__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+          <input id="busca-q" type="search" placeholder="Ex.: como contratar, Wi-Fi 6, Cashback" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="busca-res">
+          <button class="busca__x" type="button" aria-label="Limpar a busca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <ul class="busca__res" id="busca-res" role="listbox" aria-label="Resultados da busca" hidden></ul>
+        </form>
+      </div>
       <nav class="atalhos2 atalhos2--n4" aria-labelledby="atalhos-h" data-sobe>
         <a class="ata ata--net" href="#o-que-e"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/wifi.webp" srcset="/img/v/160/3d-g/wifi.webp 160w, /img/v/320/3d-g/wifi.webp 320w, /img/v/480/3d-g/wifi.webp 480w, /img/3d-g/wifi.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Internet e Wi-Fi</b><small>Não são a mesma coisa</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></a>
         <a class="ata ata--net" href="#diferenca"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/modem6.webp" srcset="/img/v/160/3d-g/modem6.webp 160w, /img/v/320/3d-g/modem6.webp 320w, /img/v/480/3d-g/modem6.webp 480w, /img/3d-g/modem6.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Wi-Fi 5 ou Wi-Fi 6</b><small>Quem entrega mais</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></a>
@@ -209,13 +219,26 @@
 
   <section class="dy" id="duvidas" aria-labelledby="duvidas-h"><div class="cx duv">
     <div data-sobe><span class="eyebrow"><i style="background:var(--net)">?</i>Dúvidas</span><h2 class="h-sec" id="duvidas-h">Perguntas sobre o Wi-Fi</h2><p class="lede">Não achou a sua pergunta? A&nbsp;gente responde no WhatsApp, a qualquer hora.</p><div class="botoes"><a class="bt bt--linha" data-zap="Olá! Tenho uma dúvida sobre o Wi-Fi." href="https://wa.me/5541995701636">Perguntar no WhatsApp</a></div></div>
-    <div class="faq" data-sobe><div class="faq__item"><h3>O Wi-Fi tem a mesma velocidade do cabo?</h3><p>Nem sempre. O cabo é a ligação mais direta. No Wi-Fi, a velocidade muda com a distância, as paredes e o aparelho.</p></div><div class="faq__item"><h3>Posso escolher o modem?</h3><p>Ele vem de acordo com o plano: Wi-Fi 5 até o 800 Mega e Wi-Fi 6 no 1.000 Mega. O modelo depende da sua região.</p></div><div class="faq__item"><h3>Pago pelo modem?</h3><p>Não. Ele vem incluso e continua com você enquanto durar o plano.</p></div><div class="faq__item"><h3>Meu celular é antigo. Funciona no Wi-Fi 6?</h3><p>Funciona. Só que ele usa a tecnologia que tem. Para aproveitar tudo do Wi-Fi 6, o aparelho também precisa ser Wi-Fi 6.</p></div><div class="faq__item"><h3>E o Wi-Fi 7?</h3><p>Ele vem no <a href="/internet/casa/2000-mega">2.000 Mega</a>, para quem tem muitos aparelhos ou envia arquivos muito pesados.</p></div><div class="faq__item"><h3>Se acabar a luz, o Wi-Fi continua?</h3><p>Não. O modem precisa de energia elétrica para funcionar.</p></div><div class="faq__item"><h3>Como troco o nome e a senha do Wi-Fi?</h3><p>O atendente explica no WhatsApp, de acordo com o seu modem. <a href="/ajuda/internet">Veja a ajuda da internet</a>.</p></div></div>
+    <div class="faq" data-sobe><div class="faq__item"><h3>O Wi-Fi tem a mesma velocidade do cabo?</h3><p>Nem sempre. O cabo é a ligação mais direta. No Wi-Fi, a velocidade muda com a distância, as paredes e o aparelho.</p><p class="faq__mais"><a href="/internet/casa#planos-internet">Ver os planos de internet<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div><div class="faq__item"><h3>Posso escolher o modem?</h3><p>Ele vem de acordo com o plano: Wi-Fi 5 até o 800 Mega e Wi-Fi 6 no 1.000 Mega. O modelo depende da sua região.</p></div><div class="faq__item"><h3>Pago pelo modem?</h3><p>Não. Ele vem incluso e continua com você enquanto durar o plano.</p></div><div class="faq__item"><h3>Meu celular é antigo. Funciona no Wi-Fi 6?</h3><p>Funciona. Só que ele usa a tecnologia que tem. Para aproveitar tudo do Wi-Fi 6, o aparelho também precisa ser Wi-Fi 6.</p></div><div class="faq__item"><h3>E o Wi-Fi 7?</h3><p>Ele vem no <a href="/internet/casa/2000-mega">2.000 Mega</a>, para quem tem muitos aparelhos ou envia arquivos muito pesados.</p></div><div class="faq__item"><h3>Se acabar a luz, o Wi-Fi continua?</h3><p>Não. O modem precisa de energia elétrica para funcionar.</p></div><div class="faq__item"><h3>Como troco o nome e a senha do Wi-Fi?</h3><p>O atendente explica no WhatsApp, de acordo com o seu modem. <a href="/ajuda/internet">Veja a ajuda da internet</a>.</p></div></div>
   </div></section>
 
   <section class="dy fim-sec" aria-labelledby="fim-h"><div class="cx"><div class="fim" data-sobe>
     <div class="fim__obj" aria-hidden="true"><div class="obj"><img src="/img/3d-g/wifi.webp" srcset="/img/v/160/3d-g/wifi.webp 160w, /img/v/320/3d-g/wifi.webp 320w, /img/v/480/3d-g/wifi.webp 480w, /img/3d-g/wifi.webp 720w" sizes="(max-width: 619px) 157px, (max-width: 1123px) 209px, 312px" alt="" width="720" height="720" loading="lazy"></div></div>
     <div class="fim__txt"><h2 id="fim-h">Leve o <span class="nw">Wi-Fi 6</span> para casa</h2><p>Consulte o seu CEP e veja se a fibra chega até você.</p><div class="botoes"><a class="bt bt--ouro" href="/contratar?origem=internet&amp;para=casa&amp;plano=1000">Consultar meu CEP<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="bt bt--linha-claro" data-zap="Olá! Quero a internet com Wi-Fi 6." href="https://wa.me/5541995701636">Chamar no WhatsApp</a></div></div>
   </div></div></section>
+
+  <!--veja-->
+  <section class="dy atalhos-sec atalhos-sec--pg atalhos-sec--veja" aria-labelledby="veja-h">
+    <div class="cx">
+      <p class="atalhos__t" id="veja-h" data-sobe>Veja também</p>
+      <nav class="atalhos2 atalhos2--n3" aria-labelledby="veja-h" data-sobe>
+        <a class="ata ata--net" href="/internet/casa"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/wifi.webp" srcset="/img/v/160/3d-g/wifi.webp 160w, /img/v/320/3d-g/wifi.webp 320w, /img/v/480/3d-g/wifi.webp 480w, /img/3d-g/wifi.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Internet para casa</b><small>Fibra com Wi-Fi 5 ou Wi-Fi 6</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <a class="ata ata--net" href="/internet/gamer"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/controle.webp" srcset="/img/v/160/3d-g/controle.webp 160w, /img/v/320/3d-g/controle.webp 320w, /img/v/480/3d-g/controle.webp 480w, /img/3d-g/controle.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Internet para jogar</b><small>Menos atraso nas partidas</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <a class="ata ata--net" href="/internet/home-office"><span class="ata__painel" aria-hidden="true"><img src="/img/3d-g/notebook.webp" srcset="/img/v/160/3d-g/notebook.webp 160w, /img/v/320/3d-g/notebook.webp 320w, /img/v/480/3d-g/notebook.webp 480w, /img/3d-g/notebook.webp 720w" sizes="(max-width: 619px) 66px, (max-width: 1123px) 94px, 114px" alt="" loading="lazy" decoding="async"></span><span class="ata__tx"><b>Internet para home office</b><small>Reunião sem cair</small></span><span class="ata__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      </nav>
+    </div>
+  </section>
+<!--/veja-->
 </main>
 
 <!--#rodape-->
