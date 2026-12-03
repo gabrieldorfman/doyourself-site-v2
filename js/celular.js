@@ -3,7 +3,8 @@
    2. Monte as linhas da equipe: soma as linhas, o total por mês e o Cashback
    3. Portabilidade: onde o número está hoje
    4. Como ativar o 5G, por marca
-   5. Lista do que conferir antes da portabilidade */
+   5. Lista do que conferir antes da portabilidade
+   6. Para quem é: dez profissões com o plano indicado */
 (function () {
   const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
   const brl = (cent) => DY.brl(cent);
@@ -105,5 +106,31 @@
       $('[data-tk-t]', lt).textContent = n === cx.length ? 'Tudo pronto. Pode pedir a portabilidade.' : n ? 'Está quase. Se faltar algo, a gente ajuda no WhatsApp.' : 'Marque o que você já tem.';
     };
     cx.forEach((x) => x.addEventListener('change', pinta)); pinta();
+  }
+  /* 6. Para quem é: dez profissões, cada uma com o plano indicado (03/12).
+     O preço, o Cashback e o exemplo de linhas vêm do config.js; "barato" é o plano mais em conta do estado. */
+  const pf = $('[data-prof]');
+  if (pf && window.DY) {
+    const cards = $$('[data-pf-painel]', pf);
+    const plano = (c) => {
+      const l = DY.planosCnpj || [];
+      if (c.dataset.plano !== 'barato') return l.find((x) => x.id === c.dataset.plano);
+      return [...l].sort((a, b) => a.preco - b.preco || b.gb - a.gb)[0];
+    };
+    const pinta = () => cards.forEach((c) => {
+      const p = plano(c); if (!p) return;
+      const n = +c.dataset.linhas, un = Math.round(p.preco * 100), tot = un * n;
+      $('[data-pf-gb]', c).textContent = `Plano de ${p.gb} GB`;
+      $('[data-pf-preco]', c).textContent = brl(un);
+      $('[data-pf-ex]', c).innerHTML = `Ex.: ${n} ${n === 1 ? 'linha' : 'linhas'} por <b>${brl(tot)}</b> por mês e <b>${brl(DY.cashbackCentavos(tot, 100))}</b> de <b>Cashback</b>, uma vez, via PIX.`;
+      $('[data-pf-mei]', c).hidden = !(p.preco <= 100 && n <= 3);
+      $('[data-pf-ir]', c).href = DY.linkContratar({ origem: 'celular', cel: p.id, linhas: n }, 'profissoes');
+      $('[data-pf-zap]', c).href = DY.linkWhatsApp(`Olá! Vi no site o plano indicado para ${c.dataset.quem[0].toLowerCase() + c.dataset.quem.slice(1)}. Quero o plano de ${p.gb} GB${n > 1 ? ` para ${n} linhas` : ''}.`);
+    });
+    grupo($$('[data-pf]', pf), (b) => cards.forEach((c) => (c.hidden = c.dataset.pfPainel !== b.dataset.pf)));
+    // no celular a fileira desliza: o botão tocado vem para perto do começo
+    const ops = $('.pf__ops', pf);
+    ops.addEventListener('click', (e) => { const b = e.target.closest('[data-pf]'); if (b && ops.scrollWidth > ops.clientWidth) ops.scrollTo({ left: b.offsetLeft - 20, behavior: 'smooth' }); });
+    pinta(); document.addEventListener('dy:planos', pinta);
   }
 })();

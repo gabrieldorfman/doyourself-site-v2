@@ -745,3 +745,46 @@ main > section.fb { background: linear-gradient(180deg, #f3f7fc 0%, #e8f1fb 100%
 /* etiquetas sem cobrir o logo */
 .zz__tag--2 { top: 12%; } .zz__tag--1 { top: 20%; left: 5%; } .zz__tag--3 { bottom: 10%; } .zz__tag--4 { bottom: 18%; right: 5%; }
 @media (max-width: 767px) { .zz__tag--1 { top: 14%; } .zz__tag--2 { top: 8%; } .zz__tag--3 { bottom: 7%; } .zz__tag--4 { bottom: 14%; } }
+
+/* ---------- Celular: para quem é (03/12) ----------
+   Fileira de profissões (no celular desliza para o lado) e um cartão só, que troca conforme a escolha. */
+.pf__ops { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 1040px; margin: 0 auto; }
+.pf__ops button { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 16px 4px 6px; border: 1.5px solid #d8e6de; border-radius: 999px; background: #fff; color: var(--tinta); font: 600 15px/1.2 var(--font-text); white-space: nowrap; cursor: pointer; transition: border-color .2s, background .2s; }
+.pf__ops button img { width: 38px; height: 38px; object-fit: contain; }
+.pf__ops button:hover { border-color: #b9d6c6; }
+.pf__ops [aria-checked="true"] { border-color: var(--cel); background: var(--cel-a); color: var(--cel-ink); }
+.pf__cards { max-width: 1080px; margin: 24px auto 0; }
+.pf__card { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); border: 1px solid #e3ece6; border-radius: var(--raio-g); background: #fff; overflow: hidden; box-shadow: 0 40px 70px -56px rgb(15 60 40 / .45); }
+.pf__card[hidden] { display: none; }
+.pf__tx { padding: clamp(26px, 3vw, 36px) clamp(24px, 3.4vw, 40px); }
+.pf__img { display: block; width: 96px; height: 96px; margin: -8px 0 8px -6px; }
+.pf__img img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 14px rgb(15 34 56 / .18)); }
+.pf__tx h3 { margin: 0; font: 600 var(--f-h3g)/1.1 var(--font-display); letter-spacing: -.03em; }
+.pf__quem { margin: 6px 0 14px; font-size: var(--f-nota); font-weight: 600; color: var(--cel-ink); }
+.pf__tx > p:not([class]) { margin: 0; font-size: var(--f-txt); line-height: 1.55; color: var(--cinza); }
+.pf__rot { margin: 18px 0 8px; font: 700 12px/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--cinza); }
+.pf__apps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pf__apps li { padding: 6px 12px; border-radius: 999px; background: var(--cel-a); color: var(--cel-ink); font: 600 13.5px/1.2 var(--font-text); }
+.pf__plano { display: grid; align-content: center; gap: 6px; padding: 36px 36px; background: linear-gradient(160deg, var(--cel-a), #dff3e8); }
+.pf__plano small { font: 700 12px/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--cel-ink); }
+.pf__gb { font: 600 clamp(26px, 2.4vw, 32px)/1.1 var(--font-display); letter-spacing: -.03em; }
+.pf__preco { margin: 0; font-size: var(--f-txt); color: var(--cinza); } .pf__preco b { font-size: 22px; color: var(--tinta); }
+.pf__ex { margin: 4px 0 0; font-size: var(--f-nota); line-height: 1.5; color: var(--cinza); } .pf__ex b { color: var(--tinta); }
+.pf__mei { margin: 2px 0 0; font-size: var(--f-nota); font-weight: 600; color: var(--cel-ink); }
+.pf__plano .botoes { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 767px) {
+  .pf__card { grid-template-columns: 1fr; }
+  .pf__tx { padding: 28px; } .pf__plano { padding: 26px 28px 28px; }
+}
+@media (max-width: 619px) {
+  .pf__ops { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-inline: calc(var(--gut) * -1); padding: 2px var(--gut) 6px; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .pf__ops::-webkit-scrollbar { display: none; }
+  .pf__ops button { scroll-snap-align: start; flex: none; }
+  .pf__cards { margin-top: 16px; }
+  .pf__card { border-radius: 26px; }
+  .pf__tx { padding: 22px 20px; } .pf__plano { padding: 22px 20px 24px; }
+  .pf__img { width: 72px; height: 72px; }
+  .pf__plano .botoes .bt { flex: 1 1 100%; justify-content: center; }
+}
+.pf { margin-top: 28px; } @media (max-width: 619px) { .pf { margin-top: 20px; } }
+.pf__ex b, .pf__mei { white-space: nowrap; } .pf__mei { white-space: normal; }
