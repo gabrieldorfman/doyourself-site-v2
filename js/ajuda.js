@@ -25,3 +25,11 @@
   inp.addEventListener('input', busca);
   $$('.aj-bu__s button', bu).forEach((b) => b.addEventListener('click', () => { inp.value = b.textContent; busca(); }));
 })();
+/* tutoriais: "Deu certo?" mostra a resposta de cada botão ([data-tu-ok]) */
+document.querySelectorAll('[data-tu-ok]').forEach((ok) => {
+  const bs = ok.querySelectorAll('[data-tu-r]'), ps = ok.querySelectorAll('[data-tu-p]');
+  bs.forEach((b) => b.addEventListener('click', () => {
+    bs.forEach((x) => x.setAttribute('aria-pressed', x === b));
+    ps.forEach((p) => (p.hidden = p.dataset.tuP !== b.dataset.tuR));
+  }));
+});
