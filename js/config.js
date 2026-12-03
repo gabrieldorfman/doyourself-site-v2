@@ -9,8 +9,8 @@ window.DY = window.DY || {};
 
 DY.config = {
   // [A DEFINIR] Número oficial da Do Yourself. Hoje é o que aparece no Figma.
-  whatsapp: '5541995701636',
-  whatsappExibicao: '(41) 99570-1636',
+  whatsapp: '5541995022321',
+  whatsappExibicao: '(41) 99502-2321',
   // Página de conversão (passo a passo até o WhatsApp)
   paginaConversao: '/contratar.html',
   // Supabase — URL do projeto + chave PUBLICÁVEL (anon). Nunca a service_role aqui.
