@@ -291,6 +291,54 @@
     addEventListener('pageshow', (e) => { if (e.persisted) fecha(); });
   }
 
+  /* ---------- Dúvidas que abrem e fecham (03/12) ----------
+     Em todas as páginas: cada pergunta vira um botão com + e −. Só a primeira de cada lista começa aberta.
+     Cada pergunta ganha um id tirado do texto (p-<texto-sem-acento>), o mesmo que ferramentas/busca.py usa:
+     link com #id (da busca do site, da busca da ajuda ou de outro lugar) abre a pergunta e rola até ela.
+     A resposta fechada fica "hidden=until-found": o Ctrl+F do navegador acha o texto e abre a pergunta. */
+  const idDuvida = (t) => 'p-' + t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+/, '').slice(0, 60).replace(/-+$/, '');
+  const abreDuvida = (it, abrir = true, anima = true) => {
+    const bt = $('.faq__q', it), r = $('.faq__r', it); if (!bt || !r) return;
+    if (abrir === it.classList.contains('is-aberto')) return;
+    bt.setAttribute('aria-expanded', String(abrir));
+    if (abrir) {
+      r.hidden = false; void r.offsetHeight; it.classList.add('is-aberto');
+    } else {
+      it.classList.remove('is-aberto');
+      const fim = () => { if (!it.classList.contains('is-aberto')) r.hidden = 'until-found'; };
+      if (anima && !reduz) setTimeout(fim, 320); else fim();
+    }
+  };
+  $$('.faq').forEach((lista) => {
+    $$(':scope > .faq__item', lista).forEach((it, k) => {
+      const h = $(':scope > h3', it); if (!h || $('.faq__q', it)) return;
+      if (!it.id) it.id = idDuvida(h.textContent);
+      const r = document.createElement('div'), dentro = document.createElement('div');
+      r.className = 'faq__r'; r.id = it.id + '-r';
+      [...it.children].filter((x) => x !== h).forEach((x) => dentro.append(x));
+      r.append(dentro); it.append(r);
+      const bt = document.createElement('button');
+      bt.type = 'button'; bt.className = 'faq__q'; bt.setAttribute('aria-controls', r.id); bt.setAttribute('aria-expanded', 'false');
+      bt.innerHTML = `<span>${h.innerHTML}</span><span class="faq__ic" aria-hidden="true"></span>`;
+      h.replaceChildren(bt);
+      r.hidden = 'until-found';
+      r.addEventListener('beforematch', () => abreDuvida(it, true, false));
+      bt.addEventListener('click', () => abreDuvida(it, !it.classList.contains('is-aberto')));
+      if (k === 0) abreDuvida(it, true, false);
+    });
+  });
+  // link para uma pergunta (#id): abre e rola até ela
+  const vaiDuvida = (hash, suave) => {
+    if (!hash || hash.length < 2) return false;
+    let el; try { el = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return false; }
+    const it = el && el.closest('.faq__item'); if (!it) return false;
+    abreDuvida(it, true, false);
+    requestAnimationFrame(() => it.scrollIntoView({ behavior: suave && !reduz ? 'smooth' : 'auto', block: 'start' }));
+    return true;
+  };
+  if (location.hash) { vaiDuvida(location.hash, false); addEventListener('load', () => vaiDuvida(location.hash, false), { once: true }); }
+  addEventListener('hashchange', () => vaiDuvida(location.hash, true));
+
   /* ---------- Busca do site (03/12) ----------
      Fica na seção de atalhos, logo abaixo do topo. O índice (js/busca.json, gerado por ferramentas/busca.py)
      só é baixado quando o cliente toca na caixa. Regras: na home, os resultados levam sempre a outras páginas;
@@ -362,7 +410,7 @@
     const destino = (i) => {
       const [p, a] = i.u.split('#'), mesma = p === aqui;
       if (mesma) return a ? '#' + a : '#';
-      return i.n === 'faq' ? i.u + ':~:text=' + encodeURIComponent(i.t) : i.u;
+      return i.u;
     };
     const fecha = () => { lista.hidden = true; q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); };
     function mostra(texto) {
@@ -388,11 +436,11 @@
       const h = a.getAttribute('href'), x = achados[+a.closest('li').id.slice(7)];
       fecha();
       if (!h.startsWith('#')) { location.href = h; return; }
-      const alvo = h.length > 1 && document.getElementById(h.slice(1)); if (!alvo) return;
-      const faq = x && x.i.n === 'faq' && $$('.faq__item h3', alvo).find((e) => sa(e.textContent).trim() === x.i.T.trim());
       q.blur();
-      (faq ? faq.closest('.faq__item') : alvo).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       history.replaceState(null, '', h);
+      if (vaiDuvida(h, true)) return;
+      const alvo = h.length > 1 && document.getElementById(h.slice(1)); if (!alvo) return;
+      alvo.scrollIntoView({ behavior: reduz ? 'auto' : 'smooth', block: 'start' });
     };
     let vez = 0;
     const roda = async () => { const v = ++vez, t = q.value; limpa.hidden = !t; const l = await carrega(); if (v !== vez) return; achados = busca(l, t); mostra(t); };
