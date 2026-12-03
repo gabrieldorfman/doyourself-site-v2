@@ -27,7 +27,7 @@
     pagina: (q.get('pagina') || (() => { try { const u = new URL(document.referrer); return u.host === location.host ? u.pathname : ''; } catch (e) { return ''; } })()).replace(/[^a-z0-9/-]/gi, '').replace(/^\/|\/$/g, '').slice(0, 60), botao: (q.get('botao') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 40),
     end: { cep: '', logradouro: '', bairro: '', cidade: '', uf: '', numero: '', comp: '' }, modo: location.hash === '#buscar-cep' ? 'rua' : 'cep', achou: false,
     rua: { uf: DY.uf, cidade: '', nome: '', num: '' }, fibra: 'talvez', disp: {}, sel: [], idx: 0, editando: false, todosNet: false,
-    luz: { conta: 0, tit: '' }, net: { id: '', op: 0, para: '' }, cel: { id: '', n: 1, tipo: '', porta: null }, ok: {},
+    luz: { conta: 0, tit: '' }, net: { id: '', op: 0, para: '' }, cel: { id: '', n: 1, tipo: '', porta: null, np: null, nums: [] }, ok: {},
     nome: '', tel: '', email: '', cpf: '', cnpj: '', aceite: false, pag: { tipo: 'debito', banco: '' },
   };
   (function daUrl() {
@@ -65,10 +65,13 @@
     return ORDEM.filter(tem).map((s) => {
       if (s === 'energia') { const e = E.simular(st.luz.conta), t = st.luz.tit.toUpperCase(); return { produto: s, titulo: S[s].t, sub: `No ${t} · estimativa com ${e.pct}% de desconto`, antes: e.conta, mensal: e.comDesconto, cashback: e.cashback, conta_luz: e.conta, estimativa_desconto_pct: e.pct, titular: st.luz.tit, linhaZap: `Desconto na conta de luz, para uma conta de ${brl(e.conta)} (${t})` }; }
       if (s === 'internet') { const p = pNet(), o = p.opcoes[opNet(p)], v = c(o.preco), doc = st.net.para === 'empresa' ? 'CNPJ' : 'CPF', mais = o.nome === 'Somente Internet' ? '' : ' com ' + nomeOp(o); return { produto: s, titulo: `Internet fibra de ${mil(p.num)} Mega${mais}`, sub: `No ${doc} · Wi-Fi e instalação inclusos`, mensal: v, cashback: cbk(v, 50), plano: p.id, opcao: o.nome, para: st.net.para, titular: doc.toLowerCase(), linhaZap: `Internet fibra de ${mil(p.num)} Mega${mais}, ${brl(v)} por mês no débito em conta (${doc})` }; }
-      const p = pCel(), u = c(p.preco), t = u * st.cel.n, doc = st.cel.tipo === 'mei' ? 'MEI' : 'CNPJ', l = `${st.cel.n} ${st.cel.n > 1 ? 'linhas' : 'linha'}`, num = st.cel.porta ? 'com portabilidade' : 'com número novo';
-      return { produto: s, titulo: `${l} de celular de ${p.gb} GB`, sub: `No ${doc} · ${num} · ${brl(u)} por linha`, mensal: t, cashback: cbk(t, 100), plano: p.id, linhas: st.cel.n, para: st.cel.tipo, portabilidade: st.cel.porta, titular: 'cnpj', linhaZap: `${l} de celular de ${p.gb} GB ${num}, ${brl(u)} cada, total de ${brl(t)} por mês (${doc})` };
+      const p = pCel(), u = c(p.preco), t = u * st.cel.n, doc = st.cel.tipo === 'mei' ? 'MEI' : 'CNPJ', l = `${st.cel.n} ${st.cel.n > 1 ? 'linhas' : 'linha'}`, num = txtPorta();
+      return { produto: s, titulo: `${l} de celular de ${p.gb} GB`, sub: `No ${doc} · ${num} · ${brl(u)} por linha`, mensal: t, cashback: cbk(t, 100), plano: p.id, linhas: st.cel.n, para: st.cel.tipo, portabilidade: st.cel.porta, portabilidade_linhas: nPorta(), titular: 'cnpj', linhaZap: `${l} de celular de ${p.gb} GB ${num}, ${brl(u)} cada, total de ${brl(t)} por mês (${doc})` };
     });
   }
+  // portabilidade: quantas linhas trazem o número (null = todas) e o texto que descreve isso
+  const nPorta = () => (st.cel.porta ? limita(st.cel.np == null ? st.cel.n : st.cel.np, 1, st.cel.n) : 0);
+  const txtPorta = () => { const n = st.cel.n, p = nPorta(), L = (k) => `${k} ${k > 1 ? 'linhas' : 'linha'}`; if (!p) return 'com número novo'; if (p === n) return n > 1 ? `portabilidade para ${L(n)}` : 'com portabilidade'; return `portabilidade para ${L(p)} e ${n - p} ${n - p > 1 ? 'números novos' : 'número novo'}`; };
   const tem = (s) => !!st.ok[s] && pronto[s](), boleto = () => st.pag.tipo === 'boleto' && tem('internet');
   const mes = (i) => i.mensal + (i.produto === 'internet' && boleto() ? DY.boletoPix * 100 : 0);
   const soma = (l, f) => l.reduce((a, i) => a + f(i), 0);
@@ -76,43 +79,53 @@
 
   /* ---------- resumo ---------- */
   // nome curto de cada item, para as listas (passagem e barra)
-  const curto = (i) => (i.produto === 'energia' ? 'Conta de luz com desconto' : i.produto === 'internet' ? i.titulo.replace('Internet fibra de ', 'Internet ') : i.titulo.replace(' de celular', ''));
+  const curto = (i) => (i.produto === 'energia' ? 'Sua nova conta de luz' : i.produto === 'internet' ? i.titulo.replace('Internet fibra de ', 'Internet ') : i.titulo.replace(' de celular', ''));
   const cbMini = (v) => `<span class="cbk cbk--p"><img src="/img/3d/cashback-p.webp" alt="">+ <b>${brl(v)}</b> de Cashback<span class="cbk__u">, uma vez</span></span>`;
-  // 03/12: o preço por mês vem primeiro; o Cashback aparece depois, como bônus
+  // total como numa nota: a conta de luz separada dos serviços de telecom, e o total por mês
+  const telNome = (t) => (t.length > 1 ? 'Internet e celular' : t[0].produto === 'internet' ? 'Internet' : 'Celular');
+  const mesH = (v) => `${nb(brl(v))}&nbsp;<small>/mês</small>`;
+  function partes(l) { const luz = l.find((i) => i.produto === 'energia'), tel = l.filter((i) => i.produto !== 'energia'); return { luz, tel, sub: luz && tel.length ? [['Conta de luz <small>(estimativa)</small>', luz.mensal], [telNome(tel), soma(tel, mes)]] : [] }; }
   function htmlTotal(l) {
-    const luz = l.some((i) => i.produto === 'energia'), net = l.some((i) => i.produto === 'internet');
+    const { luz, sub } = partes(l), net = l.some((i) => i.produto === 'internet');
     const nt = [luz ? 'A conta de luz é uma estimativa e depende da sua fatura.' : '', net ? (boleto() ? 'Internet no boleto ou PIX.' : `Internet no débito em conta${st.pag.banco ? ` (${st.pag.banco})` : ''}.`) : ''].filter(Boolean).join(' ');
-    return `<div class="rs__tm"><p><span>Total por mês${luz ? ' <small>(estimativa)</small>' : ''}</span><b data-tm>${brl(soma(l, mes))}</b></p>${nt ? `<small>${nt}</small>` : ''}</div>`;
+    return `<div class="rs__tm">${sub.map(([t, v]) => `<p class="rs__ts"><span>${t}</span><b>${mesH(v)}</b></p>`).join('')}<p class="rs__tt"><span>Total por mês${luz ? ' <small>(estimativa)</small>' : ''}</span><b data-tm>${mesH(soma(l, mes))}</b></p>${nt ? `<small>${nt}</small>` : ''}</div>`;
+  }
+  function htmlNota(l, novo) {
+    const { luz, sub } = partes(l);
+    return `<div class="nf"><ul class="nf__l">${l.map((i) => `<li data-s="${S[i.produto].k}"${i.produto === novo ? ' class="is-novo"' : ''}><img src="${S[i.produto].img}" alt=""><span>${nb(curto(i))}${i.produto === 'energia' ? '*' : ''}</span><b>${mesH(mes(i))}</b></li>`).join('')}</ul>
+      ${sub.length ? `<div class="nf__sub">${sub.map(([t, v]) => `<p><span>${t}</span><b>${mesH(v)}</b></p>`).join('')}</div>` : ''}
+      <p class="nf__tot"><span>Total por mês</span><b>${mesH(soma(l, mes))}</b></p>${luz ? '<p class="nf__nt">* A conta de luz é uma estimativa. A proposta com o valor certo chega pelo WhatsApp.</p>' : ''}
+      <p class="nf__cb"><img src="/img/3d/cashback-p.webp" alt="">Cashback total de <b>${nb(brl(soma(l, (i) => i.cashback)))}</b>, uma vez, via PIX</p></div>`;
   }
   function htmlResumo({ editar = true } = {}) {
     const l = itens(); if (!l.length) return '<p class="rs__vazio">Escolha um serviço para começar.</p>';
     return `<ul class="rs">${l.map((i) => `<li data-s="${S[i.produto].k}"><img src="${S[i.produto].img}" alt="" width="64" height="64"><div class="rs__tx"><b>${nb(i.titulo)}</b><small>${nb(i.sub)}</small></div>
-      <p class="rs__v">${i.antes ? `<s>${brl(i.antes)}</s>` : ''}<span><b>${brl(mes(i))}</b><small>/mês</small></span></p>${cbMini(i.cashback)}
+      <p class="rs__v">${i.antes ? `<s>${brl(i.antes)}</s>` : ''}<span><b>${brl(mes(i))}</b>&nbsp;<small>/mês</small></span></p>${cbMini(i.cashback)}
       ${editar ? `<p class="rs__a"><button type="button" data-editar="${i.produto}">Alterar</button><button type="button" data-remover="${i.produto}">Remover</button></p>` : ''}</li>`).join('')}</ul>
       <div class="rs__tot">${htmlTotal(l)}
       <div class="rs__cb"><img src="/img/3d-g/cashback.webp" alt=""><p><span>E você ainda recebe de Cashback</span><b data-cbt>${brl(soma(l, (i) => i.cashback))}</b></p><small>Pago uma vez, via PIX na sua conta bancária, em até 7 dias depois que cada contrato é concluído. <button type="button" data-cb>Como funciona</button></small></div></div>`;
   }
   function atualiza() {
     const l = itens(), lado = $('[data-lado]'), semLado = ['endereco', 'consulta', 'servicos', 'resumo', 'gerando', 'fim'].includes(tela);
-    lado.hidden = semLado || tela === 'produto' || !l.length; document.body.classList.toggle('com-lado', !lado.hidden);
+    lado.hidden = semLado || tela === 'produto' || tela === 'numeros' || !l.length; document.body.classList.toggle('com-lado', !lado.hidden);
     if (!lado.hidden) lado.innerHTML = `<div class="lado__c"><h2>Seu pedido</h2><button class="link" type="button" data-alterar>Alterar</button></div>${htmlResumo({ editar: false })}<p class="lado__n">Nada é cobrado agora.</p>`;
-    const r = $('[data-abrir-resumo]'); r.hidden = semLado || !l.length; const rv = $('[data-rod-v]'), nv = brl(soma(l, mes)) + '/mês'; if (rv.textContent !== nv) { rv.textContent = nv; if (gs && !r.hidden) gs.fromTo(r, { scale: 1.08 }, { scale: 1, duration: .5, ease: 'back.out(3)', clearProps: 'all' }); }
+    const r = $('[data-abrir-resumo]'); r.hidden = semLado || !l.length; const rv = $('[data-rod-v]'), nv = brl(soma(l, mes)) + '\u00a0/mês'; if (rv.textContent !== nv) { rv.textContent = nv; if (gs && !r.hidden) gs.fromTo(r, { scale: 1.08 }, { scale: 1, duration: .5, ease: 'back.out(3)', clearProps: 'all' }); }
     $('[data-jan-resumo]').innerHTML = htmlResumo();
   }
 
   /* ---------- navegação ---------- */
   let tela = 'endereco', T = {};
   const etapas = () => ['Endereço', 'Serviços', 'Seus dados', ...(st.sel.length && !st.sel.includes('internet') ? [] : ['Pagamento'])];
-  const ETAPA = { endereco: 0, consulta: 0, servicos: 1, produto: 1, resumo: 1, contato: 2, dados: 2, pagamento: 3, gerando: 9, fim: 9 };
+  const ETAPA = { endereco: 0, consulta: 0, servicos: 1, produto: 1, numeros: 1, resumo: 1, contato: 2, dados: 2, pagamento: 3, gerando: 9, fim: 9 };
   function progresso() {
-    const e = etapas(), n = ETAPA[tela], parte = { endereco: .4, consulta: .85, servicos: .2, produto: .3 + .5 * (st.idx / Math.max(1, st.sel.length)), resumo: .9, contato: .35, dados: .75, pagamento: .6 }[tela] || 1;
+    const e = etapas(), n = ETAPA[tela], parte = { endereco: .4, consulta: .85, servicos: .2, produto: .3 + .5 * (st.idx / Math.max(1, st.sel.length)), numeros: .3 + .5 * ((st.idx + .5) / Math.max(1, st.sel.length)), resumo: .9, contato: .35, dados: .75, pagamento: .6 }[tela] || 1;
     $('[data-etapas]').innerHTML = e.map((t, i) => `<li class="${i < n ? 'is-feita' : i === n ? 'is-atual' : ''}"${i === n ? ' aria-current="step"' : ''}><i>${i < n ? '' : i + 1}</i>${t}</li>`).join('');
     $('[data-etapas]').hidden = n === 9; $('[data-barra]').style.width = n === 9 ? '100%' : ((Math.min(n, e.length - 1) + parte) / e.length) * 100 + '%';
   }
   function mostra(nome, { volta = false, empurra = true } = {}) {
     $$('dialog[open]').forEach((d) => d.close());
     if (nome === 'endereco' && volta) { st.ok = {}; st.idx = 0; st.editando = false; }
-    tela = nome; document.body.dataset.t = nome; document.body.dataset.k = nome === 'produto' ? S[st.sel[st.idx]].k : '';
+    tela = nome; document.body.dataset.t = nome; document.body.dataset.k = nome === 'produto' ? S[st.sel[st.idx]].k : nome === 'numeros' ? 'cel' : '';
     const el = $('[data-tela]'); el.innerHTML = T[nome].html(); if (T[nome].liga) T[nome].liga(el);
     botao(); atualiza(); progresso();
     if (empurra) history.pushState({ t: nome, i: st.idx }, '', location.pathname + location.search);
@@ -130,6 +143,7 @@
     if (cortOn) cortOn();
     const s = e.state || { t: 'endereco' };
     if (tela === 'fim' || tela === 'gerando') { history.pushState({ t: 'fim' }, ''); return; }
+    if (s.t === 'numeros' && !(st.sel[s.i] === 'celular' && st.cel.porta)) s.t = 'produto';
     if (s.t === 'produto' && !st.sel[s.i]) s.t = 'servicos';
     if (s.t === 'servicos' && !st.disp.celular) s.t = 'endereco';
     if (['resumo', 'contato', 'dados', 'pagamento', 'fim'].includes(s.t) && !itens().length) s.t = 'endereco';
@@ -328,54 +342,59 @@
   /* passagem entre serviços, um momento por vez: primeiro o que entrou no pedido, depois o que vem agora.
      Um toque na tela adianta. A próxima tela só é desenhada quando a passagem termina. */
   let cortOn = null;
-  // 03/12: o que entrou no pedido, com o preço por mês, e o pedido até agora (o item novo na cor do serviço)
-  function htmlFeito(f, it) {
-    const l = itens(), luz = it.produto === 'energia', e = luz && E.simular(st.luz.conta);
-    const item = luz
-      ? `<p class="cort__n">${e.pct}% de desconto na sua conta de ${nb(brl(e.conta))}</p><p class="cort__v">Sua nova conta: cerca de <b>${nb(brl(it.mensal))}</b><small>/mês</small></p><small class="cort__nt">É uma estimativa. A proposta com o valor certo chega pelo WhatsApp.</small>`
-      : `<p class="cort__n">${nb(it.titulo)}</p><p class="cort__v"><b>${nb(brl(mes(it)))}</b><small>/mês</small></p>`;
-    const ped = l.length > 1 ? `<div class="cort__ped"><p class="cort__pt">Seu pedido até agora</p><ul>${l.map((i) => `<li data-s="${S[i.produto].k}"${i.produto === it.produto ? ' class="is-novo"' : ''}><img src="${S[i.produto].img}" alt=""><span>${nb(curto(i))}</span><b>${nb(brl(mes(i)))}<small>/mês</small></b></li>`).join('')}</ul>
-      <p class="cort__tot"><span>Total por mês${l.some((i) => i.produto === 'energia') ? ' <small>(estimativa)</small>' : ''}</span><b>${nb(brl(soma(l, mes)))}</b></p><p class="cort__cbt"><img src="/img/3d/cashback-p.webp" alt="">Cashback total de <b>${nb(brl(soma(l, (i) => i.cashback)))}</b>, uma vez, via PIX</p></div>` : '';
-    return `<div class="cort__o"><img src="${f.img}" alt="">${CHECK}</div><b class="cort__h">${f.ok}</b><div class="cort__it">${item}<p class="cort__cb"><img src="/img/3d/cashback-p.webp" alt="">Cashback deste item: <b>${nb(brl(it.cashback))}</b></p></div>${ped}<button class="bt bt--marca cort__bt" type="button">Continuar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
+  const SETA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  // 03/12: primeiro o que entrou no pedido, com o preço por mês
+  function htmlFeito(f, it, bt) {
+    let item;
+    if (it.produto === 'energia') { const e = E.simular(st.luz.conta); item = `<p class="cort__n">${e.pct}% de desconto na sua conta de: <b>${nb(brl(e.conta))}</b></p><p class="cort__v"><small>Sua nova conta:</small> <b>${nb(brl(it.mensal))}</b>&nbsp;<small>/mês</small><sup>*</sup></p><p class="cort__nt">* É uma estimativa.<br>A proposta com o valor certo chega pelo WhatsApp.</p>`; }
+    else if (it.produto === 'internet') { const p = pNet(), of = oferta(planosNet()) === p; item = `${of ? '<span class="cort__selo">Oferta do mês</span>' : ''}<p class="cort__n">${nb(it.titulo)}</p><p class="cort__s">Wi-Fi e instalação inclusos</p><p class="cort__v"><b>${nb(brl(mes(it)))}</b>&nbsp;<small>/mês</small></p>`; }
+    else { const p = pCel(), n = st.cel.n; item = `${p.id === oferta(planosCel()).id ? '<span class="cort__selo">Oferta do mês</span>' : ''}<p class="cort__n">${n} ${n > 1 ? 'linhas' : 'linha'} de celular</p><p class="cort__s">Plano de ${p.gb} GB · ${nb(brl(c(p.preco)))} por linha</p><p class="cort__v"><b>${nb(brl(it.mensal))}</b>&nbsp;<small>/mês</small></p>${st.cel.porta ? `<p class="cort__pt">${txtPorta().replace(/^com p/, 'P').replace(/^p/, 'P')}</p>` : ''}`; }
+    return `<div class="cort__o"><img src="${f.img}" alt="">${CHECK}</div><b class="cort__h">${f.ok}</b><div class="cort__it" data-s="${f.k}">${item}<p class="cort__cb"><img src="/img/3d/cashback-p.webp" alt="">Cashback deste item: <b>${nb(brl(it.cashback))}</b></p></div>${bt ? `<button class="bt bt--marca cort__bt" type="button">Continuar${SETA}</button>` : '<p class="cort__toque">Toque na tela para continuar</p>'}`;
   }
-  /* passagem entre serviços, um momento por vez: primeiro o que entrou no pedido (espera o toque em Continuar),
-     depois o que vem agora. A próxima tela só é desenhada quando a passagem termina. */
+  /* passagem entre serviços, um momento por vez: o que entrou no pedido, o pedido até agora (com 2 ou mais
+     serviços, espera o toque em Continuar) e o que vem agora. A próxima tela só é desenhada quando a passagem termina. */
   function cortina(prox, feito, troca) {
-    if (cortOn) return; const x = $('[data-cort]'), m = $('main'), a = prox && S[prox], f = feito && S[feito], it = feito && itens().find((i) => i.produto === feito);
+    if (cortOn) return; const x = $('[data-cort]'), m = $('main'), a = prox && S[prox], f = feito && S[feito], l0 = itens(), it = feito && l0.find((i) => i.produto === feito), ped = f && l0.length > 1;
     const obj = (img, ok) => `<div class="cort__o"><img src="${img}" alt="">${ok ? CHECK : ''}</div>`, l = [];
-    if (f) l.push([f.k, htmlFeito(f, it), 'ok']);
-    l.push(a ? [a.k, `${obj(a.img)}<b>${f ? 'Agora, ' + a.art : st.sel.length > 1 ? 'Primeiro, ' + a.art : a.t}</b>`] : ['marca', `${obj('/img/3d-g/cashback.webp')}<b>Seu pedido está montado!</b>`]);
-    x.innerHTML = l.map(([k, h, ok]) => `<div class="cort__q${ok ? ' cort__q--ok' : ''}" data-s="${k}"><div>${h}</div></div>`).join(''); x.hidden = false; m.inert = true;
-    const qs = $$('.cort__q', x), DUR = f ? [2.75, 1.5] : [1.2], bt = $('.cort__bt', x); let tl, tm, trocou = false;
+    if (f) l.push([f.k, htmlFeito(f, it, !ped), 'ok', ped ? 5.2 : 2.75, ped ? 0 : 2.45]);
+    if (ped) l.push([f.k, `<b class="cort__h">Seu pedido até agora</b>${htmlNota(l0, feito)}<button class="bt bt--marca cort__bt" type="button">Continuar${SETA}</button>`, 'ped', 1.6, 1.3]);
+    l.push(a ? [a.k, `${obj(a.img)}<b>${f ? 'Agora, ' + a.art : st.sel.length > 1 ? 'Primeiro, ' + a.art : a.t}</b>`, '', f ? 1.5 : 1.2, 0] : ['marca', `${obj('/img/3d-g/cashback.webp')}<b>Seu pedido está montado!</b>`, '', 1.5, 0]);
+    x.innerHTML = l.map(([k, h, t]) => `<div class="cort__q${t ? ' cort__q--' + t : ''}" data-s="${k}"><div>${h}</div></div>`).join(''); x.hidden = false; m.inert = true;
+    const qs = $$('.cort__q', x); let tl, tm, trocou = false;
     const some = () => { if (tl) tl.kill(); clearTimeout(tm); x.hidden = true; x.innerHTML = ''; m.inert = false; cortOn = x.onclick = null; };
     const passa = () => { if (!trocou) { trocou = true; m.inert = false; troca(); m.inert = true; } };
     const acaba = () => { passa(); some(); const h = $('h1', m); if (h) h.focus({ preventScroll: true }); };
-    const foca = () => { if (bt) bt.focus({ preventScroll: true }); };
+    const foca = (k) => { const b = $('.cort__bt', qs[k]); if (b) b.focus({ preventScroll: true }); };
     cortOn = some;
-    if (!gs) { let k = 0; const vez = () => { if (k >= qs.length) return acaba(); qs.forEach((e, j) => (e.hidden = j !== k)); const ok = qs[k].classList.contains('cort__q--ok'); k++; if (ok) foca(); else tm = setTimeout(vez, DUR[k - 1] * 1000); }; x.onclick = () => { clearTimeout(tm); vez(); }; return vez(); }
-    gs.set(x, { clearProps: 'all' }); tl = gs.timeline({ onComplete: acaba }); let t = 0, pausa = 0; const troco = [];
+    if (!gs) { let k = 0; const vez = () => { if (k >= qs.length) return acaba(); qs.forEach((e, j) => (e.hidden = j !== k)); const [, , , dur, pa] = l[k]; k++; if (pa) foca(k - 1); else tm = setTimeout(vez, dur * 1000); }; x.onclick = () => { clearTimeout(tm); vez(); }; return vez(); }
+    gs.set(x, { clearProps: 'all' }); tl = gs.timeline({ onComplete: acaba }); let t = 0; const fx = [];
     qs.forEach((e, k) => {
-      const o = $('.cort__o', e), im = $('img', o), ck = $('.ck', e);
+      const [, , tipo, dur, pa] = l[k], o = $('.cort__o', e), ck = o && $('.ck', o);
       tl.fromTo(e, { clipPath: 'circle(0% at 50% 100%)' }, { clipPath: 'circle(150% at 50% 100%)', duration: .45, ease: 'power2.in' }, t);
-      tl.from(im, { scale: .4, rotate: -14, y: 40, autoAlpha: 0, duration: .55, ease: 'back.out(1.8)' }, t + .25);
+      if (o) tl.from($('img', o), { scale: .4, rotate: -14, y: 40, autoAlpha: 0, duration: .55, ease: 'back.out(1.8)' }, t + .25);
       if (ck) { tl.from(ck, { scale: 0, duration: .45, ease: 'back.out(2.4)' }, t + .65); tl.to($('path', ck), { strokeDashoffset: 0, duration: .4, ease: 'power2.out' }, t + .8); }
-      if (e.classList.contains('cort__q--ok')) {
-        // começa grande no meio da tela; depois o objeto sobe, diminui e o resto aparece embaixo
-        const h = $('.cort__h', e), resto = $$('.cort__it, .cort__ped, .cort__bt', e), sc = 1.9, gap = 18;
+      if (tipo === 'ok') {
+        // começa grande no meio da tela; depois o objeto sobe, diminui e o item aparece embaixo
+        const h = $('.cort__h', e), resto = $$('.cort__it, .cort__bt, .cort__toque', e), sc = 1.9, gap = 18;
         const R = o.getBoundingClientRect(), H = h.getBoundingClientRect(), alto = R.height * sc + gap + H.height, topo = innerHeight / 2 - alto / 2;
         tl.fromTo(o, { y: topo + (R.height * sc) / 2 - (R.top + R.height / 2), scale: sc }, { y: 0, scale: 1, duration: .65, ease: 'power3.inOut' }, t + 1.45);
         tl.fromTo(h, { y: topo + R.height * sc + gap - H.top }, { y: 0, duration: .65, ease: 'power3.inOut' }, t + 1.45);
         tl.from(h, { autoAlpha: 0, scale: .9, duration: .35 }, t + .6);
         tl.from(resto, { y: 30, autoAlpha: 0, duration: .4, stagger: .12, ease: 'power2.out' }, t + 1.75);
-        pausa = t + 2.45; tl.addPause(pausa, foca);
-      } else tl.from($$('b, .cbk, .cort__p', $('div', e)).filter((z) => z.parentElement === e.firstChild), { y: 24, autoAlpha: 0, duration: .35, stagger: .1 }, t + (ck ? .6 : .4));
-      t += DUR[k]; troco.push(t);
+      } else if (tipo === 'ped') {
+        tl.from([$('.cort__h', e), $('.nf', e), $('.cort__bt', e)], { y: 30, autoAlpha: 0, duration: .45, stagger: .1, ease: 'power2.out' }, t + .3);
+        tl.from($$('.nf__l li', e), { x: -24, autoAlpha: 0, duration: .35, stagger: .08, ease: 'power2.out' }, t + .5);
+        const nv = $('.nf__l .is-novo', e); if (nv) tl.fromTo(nv, { scale: 1 }, { scale: 1.04, duration: .22, yoyo: true, repeat: 1, ease: 'power1.inOut' }, t + 1);
+      } else tl.from($$('b, .cort__p', $('div', e)).filter((z) => z.parentElement === e.firstChild), { y: 24, autoAlpha: 0, duration: .35, stagger: .1 }, t + (ck ? .6 : .4));
+      if (pa) tl.addPause(t + pa, () => foca(k));
+      fx.push([t, pa ? t + pa : 0, t + dur]); t += dur;
     });
     tl.call(passa, null, t - .1).to(x, { yPercent: -100, duration: .5, ease: 'power3.inOut' }, t);
     x.onclick = () => {
       if (tl.paused()) return tl.play();
-      if (pausa && tl.time() < pausa) { tl.pause(pausa + .002); return foca(); }
-      const p = troco.find((v) => v > tl.time() + .05); if (p) tl.time(Math.min(p, t - .12), false);
+      const now = tl.time(), k = fx.findIndex(([ini, , fim]) => now >= ini && now < fim); if (k < 0) return;
+      const [, pa, fim] = fx[k]; if (pa && now < pa) { tl.pause(pa + .002); return foca(k); }
+      tl.time(Math.min(fim, t - .12), false);
     };
   }
 
@@ -417,7 +436,7 @@
         ${st.cel.tipo === 'mei' ? '' : `<p class="nota">Mais de ${DY.linhasEspecial} linhas? <a class="link" target="_blank" rel="noopener" href="${esc(DY.linkWhatsApp(`Olá! Quero mais de ${DY.linhasEspecial} linhas de celular para a minha empresa.`))}">Peça a condição especial</a></p>`}</div>${tot(v, '/mês', cbk(v, 100), n > 1 ? `${n} linhas de ${brl(c(p.preco))}` : 'Valor de 1 linha')}</div>`;
     },
   };
-  const tot = (v, per, cbv, txt) => `<div class="pn__t"><small>${txt}</small>${`<p class="pn__v"><b data-pv data-v="${v}">${brl(v)}</b>${per}</p>`}<p class="pn__cb"><img src="/img/3d/cashback-p.webp" alt=""><span>Cashback de <b data-pcb data-v="${cbv}">${brl(cbv)}</b></span></p><button class="link" type="button" data-cb>Como funciona o Cashback</button></div>`;
+  const tot = (v, per, cbv, txt) => `<div class="pn__t"><small>${txt}</small>${`<p class="pn__v"><b data-pv data-v="${v}">${brl(v)}</b>${per}</p>`}<p class="pn__cb"><img src="/img/3d/cashback-p.webp" alt=""><span>Cashback de: <b data-pcb data-v="${cbv}">${brl(cbv)}</b></span></p><button class="link" type="button" data-cb>Como funciona o Cashback</button></div>`;
   const P = {
     energia: () => `${passos()}${cab('Quanto vem a sua conta de luz?', 'Digite o valor e veja o desconto na hora.', { s: 'luz', img: S.energia.img })}
       <section class="bl"><h2>A conta está em nome de quem?</h2>${opcoes('luz.tit', 'Titular da conta de luz', [['cpf', 'CPF', 'Casa ou apartamento', '/img/3d-g/casa.webp'], ['cnpj', 'CNPJ', 'Condomínio ou empresa', '/img/3d-g/predio.webp']], st.luz.tit, 'ops--2')}</section>
@@ -460,7 +479,7 @@
   T.produto = {
     html: () => P[sAtual()]() + `<button class="link link--c pular-s" type="button" data-pular>${st.ok[sAtual()] ? 'Tirar ' + S[sAtual()].art + ' do pedido' : 'Continuar sem ' + S[sAtual()].art}</button>`,
     bt: () => (pronto[sAtual()]() ? (st.editando ? 'Salvar' : 'Adicionar e continuar') : falta()), pode: () => pronto[sAtual()](),
-    ir() { const s = sAtual(); st.ok[s] = true; if (st.editando) return segue(); cortina(st.sel[st.idx + 1], s, segue); },
+    ir() { const s = sAtual(); if (s === 'celular' && st.cel.porta) return mostra('numeros'); st.ok[s] = true; if (st.editando) return segue(); cortina(st.sel[st.idx + 1], s, segue); },
     liga(el) {
       const s = sAtual(), refaz = (foco) => { const y = scrollY; el.innerHTML = T.produto.html(); T.produto.liga(el); scrollTo({ top: y, behavior: 'instant' }); botao(); atualiza(); const f = foco && $(foco, el); if (f) f.focus({ preventScroll: true }); };
       const surge = (x) => { if (!x) return; if (gs) { gs.from(x, { y: 30, autoAlpha: 0, duration: .5, ease: 'power3.out', clearProps: 'all' }); const pcs = $$('.pc', x); if (pcs.length) gs.from(pcs, { y: 60, scale: .9, autoAlpha: 0, duration: .55, stagger: .09, ease: 'back.out(1.3)', clearProps: 'all' }); } rola(x, 'start'); };
@@ -516,6 +535,35 @@
       }
     },
   };
+  /* 03/12: portabilidade: para quantas linhas e quais números. Os números vão só no pedido (nunca na URL
+     nem no navegador). Começa com 3 campos; ao chegar no campo 2 aparece o 4, no 3 aparece o 5, e assim por diante. */
+  const vPorta = (k) => (v) => { const d = so(v), e = validar.telefone(v); if (e) return d.length < 10 ? e : 'Confira o número: precisa ser um celular, com o DDD (começa com 9 depois do DDD).'; return st.cel.nums.some((x, j) => j !== k && j < nPorta() && so(x) === d) ? 'Esse número já foi digitado em outro campo.' : ''; };
+  const numsOk = () => { const p = nPorta(); for (let k = 0; k < p; k++) if (vPorta(k)(st.cel.nums[k] || '')) return false; return true; };
+  T.numeros = {
+    html() {
+      const n = st.cel.n, p = nPorta(), vis = Math.min(p, Math.max(3, st.cel.nums.slice(0, p).filter((x) => so(x).length === 11).length + 1));
+      const q = n > 1 ? `<section class="bl"><h2>Você quer fazer portabilidade para quantas linhas?</h2><p class="nota nota--t">Você escolheu ${n} linhas. As que você não trouxer vêm com número novo.</p><div class="npt"><button type="button" class="npt__t" data-np-t aria-pressed="${p === n}">Todas as ${n}</button><label class="npt__c"><span>Ou digite quantas</span><input data-np type="text" inputmode="numeric" maxlength="${String(n).length}" value="${p}" aria-describedby="np-m"></label></div><p class="cp__m" id="np-m" data-np-m></p></section>` : '';
+      const campos = Array.from({ length: p }, (_, k) => `<div data-nk="${k}"${k >= vis ? ' hidden' : ''}>${campo('p' + k, p > 1 ? `Número ${k + 1}` : 'Número com DDD', 'type="tel" inputmode="numeric" autocomplete="off" maxlength="15"', mascara.telefone(st.cel.nums[k] || ''))}</div>`).join('');
+      return `${cab(p > 1 ? 'Quais números você vai trazer?' : 'Qual número você vai trazer?', 'Na portabilidade, o número continua o mesmo e passa para o plano novo.', { s: 'cel', img: S.celular.img })}${q}
+        <section class="bl"><h2>${p > 1 ? `Os ${p} números` : 'O número'}</h2><div class="cx-n" data-nums>${campos}</div><p class="nota">Use números que já estão no mesmo CNPJ. Se tiver dúvida, a gente confere com você no WhatsApp.</p></section>`;
+    },
+    bt: () => (numsOk() ? (st.editando ? 'Salvar' : 'Adicionar e continuar') : nPorta() > 1 ? `Digite os ${nPorta()} números` : 'Digite o número'), pode: numsOk,
+    ir() { st.ok.celular = true; if (st.editando) return segue(); cortina(st.sel[st.idx + 1], 'celular', segue); },
+    liga(el) {
+      const p = nPorta(), refaz = () => { const y = scrollY; el.innerHTML = T.numeros.html(); T.numeros.liga(el); scrollTo({ top: y, behavior: 'instant' }); botao(); atualiza(); };
+      for (let k = 0; k < p; k++) liga('p' + k, { masc: mascara.telefone, val: vPorta(k), guarda: (v) => (st.cel.nums[k] = v) });
+      const nums = $('[data-nums]', el);
+      nums.addEventListener('focusin', (e) => { const w = e.target.closest('[data-nk]'); if (!w) return; const ate = Math.min(p, +w.dataset.nk + 3); $$('[data-nk]', nums).forEach((d) => { if (+d.dataset.nk < ate && d.hidden) { d.hidden = false; if (gs) gs.from(d, { y: 16, autoAlpha: 0, duration: .35, ease: 'power2.out', clearProps: 'all' }); } }); });
+      const ti = $('[data-np-t]', el), ni = $('[data-np]', el); if (!ni) return;
+      ti.addEventListener('click', () => { st.cel.np = null; refaz(); $('[data-np-t]', el).focus({ preventScroll: true }); });
+      ni.addEventListener('focus', () => setTimeout(() => ni.select(), 0));
+      ni.addEventListener('input', () => {
+        ni.value = so(ni.value); const v = +ni.value, msg = $('[data-np-m]', el);
+        if (!v || v > st.cel.n) { msg.textContent = `Digite um número de 1 a ${st.cel.n}.`; return; }
+        msg.textContent = ''; if (v === nPorta()) return; st.cel.np = v === st.cel.n ? null : v; refaz(); const i = $('[data-np]', el); i.focus({ preventScroll: true }); i.setSelectionRange(i.value.length, i.value.length);
+      });
+    },
+  };
   function segue() {
     if (st.editando) { st.editando = false; return mostra('resumo'); }
     if (st.idx < st.sel.length - 1) { st.idx++; mostra('produto'); } else mostra('resumo');
@@ -556,7 +604,7 @@
     html() {
       const i = itens().find((x) => x.produto === 'internet'), mais = DY.boletoPix * 100, n = st.nome.split(/\s+/)[0];
       return `${cab(`${esc(n)}, como prefere pagar a internet?`, 'Nada é cobrado agora.', { img: '/img/3d-g/calendario.webp' })}
-      <section class="bl">${`<div class="ops ops--p" role="radiogroup" aria-label="Forma de pagamento" data-pag>${[['debito', 'Débito em conta', 'Sai da sua conta no vencimento', i.mensal, 'Melhor preço'], ['boleto', 'Boleto ou PIX', `${brl(mais)} a mais por mês`, i.mensal + mais, '']].map(([k, t, s, v, tag]) => `<button type="button" role="radio" aria-checked="${st.pag.tipo === k}" tabindex="${st.pag.tipo === k ? 0 : -1}" data-v="${k}"><span><b>${t}</b><small>${s}</small>${tag ? `<em>${tag}</em>` : ''}</span><strong>${brl(v)}<small>/mês</small></strong></button>`).join('')}</div>`}</section>
+      <section class="bl">${`<div class="ops ops--p" role="radiogroup" aria-label="Forma de pagamento" data-pag>${[['debito', 'Débito em conta', 'Sai da sua conta no vencimento', i.mensal, 'Melhor preço'], ['boleto', 'Boleto ou PIX', `${brl(mais)} a mais por mês`, i.mensal + mais, '']].map(([k, t, s, v, tag]) => `<button type="button" role="radio" aria-checked="${st.pag.tipo === k}" tabindex="${st.pag.tipo === k ? 0 : -1}" data-v="${k}"><span><b>${t}</b><small>${s}</small>${tag ? `<em>${tag}</em>` : ''}</span><strong>${brl(v)}&nbsp;<small>/mês</small></strong></button>`).join('')}</div>`}</section>
       <section class="bl" data-bancos${st.pag.tipo === 'debito' ? '' : ' hidden'}><h2>Qual é o seu banco?</h2><div class="bancos" role="radiogroup" aria-label="Banco">${DY.bancosDebito.map(([, b], k) => `<button type="button" role="radio" aria-checked="${st.pag.banco === b}" tabindex="${st.pag.banco === b || (!st.pag.banco && !k) ? 0 : -1}" data-banco="${b}">${b}</button>`).join('')}</div><p class="nota">Seu banco não está na lista? Escolha boleto ou PIX. A conta e a agência são combinadas no WhatsApp.</p></section>
       <p class="nota">A primeira fatura vem cerca de 30 dias depois da instalação. O Cashback é o mesmo nas duas formas.</p>`;
     },
@@ -574,7 +622,7 @@
   function montaPedido() {
     const l = itens(), utm = {}; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'gclid', 'fbclid'].forEach((k) => q.get(k) && (utm[k] = q.get(k)));
     const { travado, ...end } = st.end;
-    return { id: st.id, etapa: 'pedido_criado', origem: st.origem, pagina: st.pagina, botao: st.botao, atualizado_em: new Date().toISOString(), endereco: end, fibra_viabilidade: st.fibra, itens: l.map(({ linhaZap, antes, ...r }) => r), cashback_total_centavos: soma(l, (i) => i.cashback), nome: st.nome, telefone: so(st.tel), email: st.email, cpf: st.cpf, cnpj: precisaCnpj() ? st.cnpj : '', consentimento: st.aceite, pagamento: tem('internet') ? { tipo: st.pag.tipo, banco: st.pag.tipo === 'debito' ? st.pag.banco : '', mensal_centavos: mes(l.find((i) => i.produto === 'internet')) } : null, utm };
+    return { id: st.id, etapa: 'pedido_criado', origem: st.origem, pagina: st.pagina, botao: st.botao, atualizado_em: new Date().toISOString(), endereco: end, fibra_viabilidade: st.fibra, itens: l.map(({ linhaZap, antes, ...r }) => r), cashback_total_centavos: soma(l, (i) => i.cashback), nome: st.nome, telefone: so(st.tel), email: st.email, cpf: st.cpf, cnpj: precisaCnpj() ? st.cnpj : '', portabilidade_numeros: tem('celular') && st.cel.porta ? st.cel.nums.slice(0, nPorta()).map(so) : [], consentimento: st.aceite, pagamento: tem('internet') ? { tipo: st.pag.tipo, banco: st.pag.tipo === 'debito' ? st.pag.banco : '', mensal_centavos: mes(l.find((i) => i.produto === 'internet')) } : null, utm };
   }
   // carregando → confirmação
   T.gerando = {
