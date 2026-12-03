@@ -300,7 +300,10 @@
     const q = $('input', f), lista = document.getElementById(q.getAttribute('aria-controls')), limpa = $('.busca__x', f);
     const aqui = location.pathname.replace(/\.html$/, '').replace(/\/(index)?$/, '') || '/';
     const pg = aqui === '/' ? '' : aqui;
-    const sa = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/wi-?fi/g, 'wifi');
+    // texto simplificado para comparar: sem acento, "1.000" = "1000", "wi-fi" = "wifi", "1000mb"/"1 giga" = "1000 mega"
+    const sa = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/wi-?fi/g, 'wifi').replace(/(\d)(gb|giga|mb|mbps|megas?)\b/g, '$1 $2')
+      .replace(/(\d)[.\s](?=\d{3}\b)/g, '$1').replace(/\b([12])\s*(giga|gb)\b/g, (m, n, u) => (u === 'gb' ? m : n + '000 mega'))
+      .replace(/(\d)\s*(mb|mbps|megas?)\b/g, '$1 mega');
     const PARE = new Set('a o as os ao aos de da do das dos e em no na nos nas um uma uns umas para pra pro por com como que qual quais quanto meu minha meus minhas eu voce se sobre ter tem tenho quero queria saber fazer onde'.split(' '));
     const SV = [['luz', /^(energia|luz|solar|usina|fatura)/], ['emp', /^(empresa|empresarial|cnpj)/], ['wtx', /^(wttx|4g)/], ['net', /^(internet|fibra|wi-?fi|wifi|mega|modem)/], ['cel', /^(celular|chip|linhas?|5g|portabilidade)/], ['combo', /^combo/], ['ouro', /^cashback/]];
     const COR = { luz: 'luz', emp: 'emp', wtx: 'net', net: 'net', cel: 'cel', combo: 'combo', ouro: 'ouro', marca: 'marca' };
