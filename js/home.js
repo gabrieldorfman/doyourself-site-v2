@@ -697,6 +697,13 @@
     // cards entram em sequência
     $$('.cards').forEach((cs) => ScrollTrigger.create({ trigger: cs, start: 'top 85%', once: true, onEnter: () => gsap.from($$('.pc', cs), { y: 40, autoAlpha: 0, duration: .7, stagger: .08, ease: 'power3.out', clearProps: 'all' }) }));
     addEventListener('load', () => ScrollTrigger.refresh());
+    // 03/12: as imagens de baixo carregam só quando chegam perto (loading="lazy"). Se uma delas mudar
+    // a altura da página, os gatilhos são recalculados uma vez, quando a página para de crescer.
+    let alt = document.documentElement.scrollHeight, esp;
+    document.addEventListener('load', (e) => {
+      if (e.target.tagName !== 'IMG' || e.target.loading !== 'lazy') return;
+      clearTimeout(esp); esp = setTimeout(() => { const h = document.documentElement.scrollHeight; if (h !== alt) { alt = h; ScrollTrigger.refresh(); } }, 300);
+    }, true);
   }
 })();
 /* origem: todo link para /contratar leva o serviço, a página e o lugar do clique (menu, barra, seção) */

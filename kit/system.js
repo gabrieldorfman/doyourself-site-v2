@@ -534,10 +534,8 @@ function pictures() {
     if (img.complete && img.getAttribute('src') && !img.naturalWidth) img.decode().catch(() => fail(img));
     else img.addEventListener('error', () => fail(img), { once: true });
   });
-  const eager = () => document.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
-  const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
-  if (document.readyState === 'complete') idle(eager);
-  else window.addEventListener('load', () => idle(eager), { once: true });
+  // Do Yourself (03/12): o kit forçava aqui todas as imagens lazy a baixar depois do load. Desligado:
+  // quem chega pelo anúncio no 4G baixa só o que vê, e as de baixo vêm quando chegam perto da tela.
 }
 
 /* ------------------------------------------------------------------ guards
