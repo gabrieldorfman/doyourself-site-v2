@@ -758,7 +758,7 @@
       const w = $('.ger', el), p = $('.p', el), t = $('[data-gt]', el), im = $$('.ger__i img', el), fases = [[34, 'Juntando os seus serviços'], [70, 'Somando o seu Cashback'], [100, 'Gerando o número do pedido']];
       const salva = DY.salvarPedido(montaPedido());
       for (let k = 0; k < 3; k++) { p.style.strokeDashoffset = 440 * (1 - fases[k][0] / 100); t.textContent = fases[k][1]; im.forEach((x, j) => x.classList.toggle('on', j === k % im.length)); await espera(850); }
-      await Promise.race([salva, espera(6000)]); if (tela !== 'gerando') return;
+      st.salvo = (await Promise.race([salva, espera(6000).then(() => false)])) === true; if (tela !== 'gerando') return;
       w.classList.add('is-ok'); t.textContent = 'Pedido gerado!'; if (window.dyEvento) dyEvento('pedido', { servicos: itens().map((i) => i.produto).join(','), quantidade: itens().length }); $('p', w).textContent = 'Pedido ' + st.id; confete($('.ger__a', el));
       await espera(1500); if (tela !== 'gerando') return;
       try { sessionStorage.removeItem('dy_endereco'); } catch (e) { /* */ }
@@ -769,7 +769,7 @@
   const formaPg = () => (st.pag.tipo === 'boleto' ? 'Boleto ou PIX' : `Débito em conta (${st.pag.banco})`);
   T.fim = {
     html() {
-      const l = itens(), msg = DY.mensagemPedido({ id: st.id, itens: l }).replace('Meu pedido é', (tem('internet') ? `Pagamento da internet: ${formaPg()}\n` : '') + 'Meu pedido é');
+      const l = itens(), msg = st.salvo ? DY.mensagemCurta({ id: st.id, itens: l }) : DY.mensagemPedido({ id: st.id, itens: l }).replace('Meu pedido é', (tem('internet') ? `Pagamento da internet: ${formaPg()}\n` : '') + 'Meu pedido é');
       T.fim.msg = msg; const zap = esc(DY.linkWhatsApp(msg)), bt = `<a class="bt bt--zap" href="${zap}" target="_blank" rel="noopener"><img src="/img/icones/whatsapp-branco.svg" alt="" width="24" height="24">Enviar no WhatsApp</a>`;
       const so1 = l.length === 1 && l[0].produto, passo = [
         ['Envie o pedido pelo WhatsApp', 'A mensagem já vai pronta, com o número do pedido.', 'conversa'], ['Tire as suas dúvidas', 'Um atendente responde tudo antes de qualquer contrato.', 'info'],

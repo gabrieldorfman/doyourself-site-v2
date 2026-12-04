@@ -158,4 +158,11 @@
     const linhas = pedido.itens.map((it) => '- ' + it.linhaZap);
     return ['Olá, Do Yourself!', 'Eu gostaria de contratar os seguintes produtos:', '', ...linhas, '', 'Meu pedido é o ' + pedido.id + '.'].join('\n');
   };
+  /* 04/12: mensagem curta (os detalhes ficam no painel). Só é usada quando o pedido foi gravado no banco;
+     se não gravou, o /contratar manda a mensagem completa acima, para não perder nada. */
+  DY.mensagemCurta = function (pedido) {
+    const nome = { energia: 'ENERGIA', internet: 'INTERNET', celular: 'CELULAR' };
+    const s = ['energia', 'internet', 'celular'].filter((p) => pedido.itens.some((it) => it.produto === p)).map((p) => '*' + nome[p] + '*');
+    return ['Olá, Do Yourself!', '', 'Acabei de fazer uma solicitação no site', '( ' + s.join(' + ') + ' ).', '', 'Código do Pedido:', '`' + pedido.id + '`'].join('\n');
+  };
 })();
