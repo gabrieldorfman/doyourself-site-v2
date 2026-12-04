@@ -995,15 +995,17 @@
     }, true);
   }
 })();
-/* aviso de cookies (03/12): canto de baixo à esquerda no computador; embaixo e no centro no tablet e no celular.
-   Some no "Entendi" e não volta (fica guardado só que a pessoa viu, sem nenhum dado dela). */
+/* aviso de cookies (03/12; escolha desde 04/12): canto de baixo à esquerda no computador; embaixo e no centro no tablet e no celular.
+   "Aceitar" liga o Google e o Meta Pixel (js/rastreio.js); "Recusar" deixa só o necessário. Guarda só a escolha (dy_cookies = sim | nao). */
 (() => {
-  let visto = false; try { visto = !!localStorage.getItem('dy_cookies'); } catch (e) { /* navegador sem armazenamento: mostra */ }
-  if (visto || document.documentElement.classList.contains('pg-contratar')) return;
+  let escolha = ''; try { escolha = localStorage.getItem('dy_cookies') || ''; } catch (e) { /* navegador sem armazenamento: mostra */ }
+  if (escolha === 'sim' || escolha === 'nao' || document.documentElement.classList.contains('pg-contratar')) return;
   const el = document.createElement('div'); el.className = 'ck-aviso'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Aviso de cookies');
-  el.innerHTML = '<p>Usamos cookies para o site funcionar e ficar melhor para você. Saiba mais na <a href="/privacidade">Política de privacidade</a>.</p><button type="button" class="ck-aviso__ok">Entendi</button>';
-  el.querySelector('button').addEventListener('click', () => {
-    try { localStorage.setItem('dy_cookies', new Date().toISOString().slice(0, 10)); } catch (e) { /* */ }
+  el.innerHTML = '<p>Usamos cookies para o site funcionar e, se você aceitar, para medir os anúncios e mostrar ofertas para você. Saiba mais na <a href="/privacidade#cookies">Política de privacidade</a>.</p><div class="ck-aviso__bts"><button type="button" class="ck-aviso__nao" data-ck="nao">Recusar</button><button type="button" class="ck-aviso__ok" data-ck="sim">Aceitar</button></div>';
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ck]'); if (!b) return;
+    try { localStorage.setItem('dy_cookies', b.dataset.ck); } catch (er) { /* */ }
+    if (b.dataset.ck === 'sim') window.dispatchEvent(new Event('dy:cookies'));
     el.classList.remove('is-in'); setTimeout(() => el.remove(), 400);
   });
   setTimeout(() => { document.body.append(el); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-in'))); }, 1500);

@@ -337,7 +337,7 @@
       ${st.disp.internet === 'talvez' ? '<p class="nota nota--c">A fibra no seu número é confirmada no WhatsApp, antes de qualquer contrato.</p>' : ''}`;
     },
     bt: () => (st.sel.length ? (st.sel.length > 1 ? `Continuar com ${st.sel.length} serviços` : 'Continuar') : 'Escolha um serviço'), pode: () => !!st.sel.length,
-    ir() { ORDEM.forEach((s) => { if (!st.sel.includes(s)) delete st.ok[s]; }); st.idx = 0; st.editando = false; cortina(st.sel[0], '', () => mostra('produto')); },
+    ir() { if (window.dyEvento) dyEvento('inicio_contratacao', { servicos: st.sel.join(',') }); ORDEM.forEach((s) => { if (!st.sel.includes(s)) delete st.ok[s]; }); st.idx = 0; st.editando = false; cortina(st.sel[0], '', () => mostra('produto')); },
     liga(el) {
       if (gs) gs.from($$('.sv', el), { scale: .82, y: 40, duration: .6, stagger: .13, delay: .15, ease: 'back.out(1.5)', clearProps: 'transform' });
       el.querySelector('.svs').addEventListener('click', (e) => { const b = e.target.closest('[data-sv]'); if (!b) return; const s = b.dataset.sv, on = !st.sel.includes(s); st.sel = ORDEM.filter((x) => (x === s ? on : st.sel.includes(x))); b.setAttribute('aria-checked', on); if (gs && on) { gs.fromTo($('img', b), { scale: .8, rotate: -8 }, { scale: 1, rotate: 0, duration: .6, ease: 'back.out(2.6)', clearProps: 'all' }); gs.fromTo($('.sv__b i', b), { scale: 0 }, { scale: 1, duration: .4, ease: 'back.out(3)', clearProps: 'all' }); } botao(); progresso(); });
@@ -638,7 +638,7 @@
       const salva = DY.salvarPedido(montaPedido());
       for (let k = 0; k < 3; k++) { p.style.strokeDashoffset = 440 * (1 - fases[k][0] / 100); t.textContent = fases[k][1]; im.forEach((x, j) => x.classList.toggle('on', j === k % im.length)); await espera(850); }
       await Promise.race([salva, espera(6000)]); if (tela !== 'gerando') return;
-      w.classList.add('is-ok'); t.textContent = 'Pedido gerado!'; $('p', w).textContent = 'Pedido ' + st.id; confete($('.ger__a', el));
+      w.classList.add('is-ok'); t.textContent = 'Pedido gerado!'; if (window.dyEvento) dyEvento('pedido', { servicos: itens().map((i) => i.produto).join(','), quantidade: itens().length }); $('p', w).textContent = 'Pedido ' + st.id; confete($('.ger__a', el));
       await espera(1500); if (tela !== 'gerando') return;
       try { sessionStorage.removeItem('dy_endereco'); } catch (e) { /* */ }
       mostra('fim');

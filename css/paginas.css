@@ -788,3 +788,24 @@ main > section.fb { background: linear-gradient(180deg, #f3f7fc 0%, #e8f1fb 100%
 }
 .pf { margin-top: 28px; } @media (max-width: 619px) { .pf { margin-top: 20px; } }
 .pf__ex b, .pf__mei { white-space: nowrap; } .pf__mei { white-space: normal; }
+/* textos legais: privacidade e termos (04/12) */
+.legal { padding: 64px 0 96px; }
+.legal .cx.legal__g { display: grid; grid-template-columns: 260px minmax(0, 760px); gap: 56px; justify-content: center; align-items: start; }
+.legal__ind { position: sticky; top: 110px; padding: 22px; border-radius: 24px; background: #fff; }
+.legal__ind p { margin: 0 0 10px; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--cinza); }
+.legal__ind ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.legal__ind a { display: block; padding: 6px 8px; border-radius: 10px; color: var(--tinta, #1d211e); font-size: 15px; text-decoration: none; }
+.legal__ind a:hover { background: #f4f3ee; color: var(--marca); }
+.legal__t { display: grid; gap: 14px; }
+.legal__s { padding: 28px 30px; border-radius: 26px; background: #fff; scroll-margin-top: 100px; }
+.legal__s h2 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; font-size: var(--f-h3, 24px); line-height: 1.2; letter-spacing: -.02em; }
+.legal__s h2 span { flex: none; font-size: 14px; font-weight: 700; color: var(--marca); }
+.legal__s p, .legal__s li { font-size: var(--f-txt, 17px); line-height: 1.6; color: #3d403c; }
+.legal__s p { margin: 0 0 12px; } .legal__s p:last-child { margin-bottom: 0; }
+.legal__s ul, .legal__s ol { margin: 0 0 12px; padding-left: 22px; display: grid; gap: 6px; }
+.legal__s ul ul { margin: 8px 0 0; }
+.legal__s a { color: var(--marca); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.legal__data { font-size: 15px !important; color: var(--cinza) !important; }
+@media (max-width: 1123px) { .legal .cx.legal__g { grid-template-columns: minmax(0, 760px); gap: 20px; } .legal__ind { position: static; } .legal__ind ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 619px) { .legal { padding: 40px 0 64px; } .legal__s { padding: 22px 18px; border-radius: 22px; } .legal__ind ol { grid-template-columns: minmax(0, 1fr); } }
+.legal__s ul { list-style: disc; } .legal__s ol { list-style: decimal; } .legal__s li::marker { color: var(--marca); }

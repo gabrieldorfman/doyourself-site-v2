@@ -34,11 +34,6 @@
     const calc = (n) => { let s = 0, p = n - 7; for (let i = 0; i < n; i++) { s += +d[i] * p--; if (p < 2) p = 9; } const r = s % 11; return r < 2 ? 0 : 11 - r; };
     return calc(12) === +d[12] && calc(13) === +d[13];
   }
-  // CPF de teste 000.000.000-00: passa só no ambiente de teste (Vercel e cópia local), nunca no domínio oficial
-  const AMBIENTE_TESTE = /(^localhost$|^127\.0\.0\.1$|\.vercel\.app$)/.test(location.hostname);
-  const cpfTeste = (v) => AMBIENTE_TESTE && so(v) === '00000000000';
-  // CNPJ de teste 00.000.000/0000-00: mesma regra do CPF de teste (tirar no lançamento)
-  const cnpjTeste = (v) => AMBIENTE_TESTE && so(v) === '00000000000000';
   DY.validar = {
     cep: (v) => (so(v).length === 8 ? '' : 'Digite os 8 números do CEP.'),
     numero: (v) => (String(v).trim() ? '' : 'Informe o número do imóvel. Se não tiver, escreva S/N.'),
@@ -58,8 +53,8 @@
       return '';
     },
     email: (v) => (/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(String(v).trim()) ? '' : 'Esse e-mail parece incompleto. Ex.: seunome@gmail.com'),
-    cpf: (v) => (so(v).length < 11 ? 'O CPF tem 11 números.' : cpfOk(v) || cpfTeste(v) ? '' : 'Esse CPF não é válido. Confira os números.'),
-    cnpj: (v) => (so(v).length < 14 ? 'O CNPJ tem 14 números.' : cnpjOk(v) || cnpjTeste(v) ? '' : 'Esse CNPJ não é válido. Confira os números.'),
+    cpf: (v) => (so(v).length < 11 ? 'O CPF tem 11 números.' : cpfOk(v) ? '' : 'Esse CPF não é válido. Confira os números.'),
+    cnpj: (v) => (so(v).length < 14 ? 'O CNPJ tem 14 números.' : cnpjOk(v) ? '' : 'Esse CNPJ não é válido. Confira os números.'),
   };
   DY.so = so;
 
@@ -94,21 +89,36 @@
     } finally { clearTimeout(t); }
   };
 
-  /* Viabilidade de fibra: RPC consultar_viabilidade_fibra(p_cep, p_numero) → 'sim' | 'nao' | 'talvez' */
+  /* ---------- API do próprio site (Hostinger: PHP + MySQL em /api) ---------- */
+  const api = async (rota, opcoes = {}) => {
+    const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 8000);
+    try {
+      const r = await fetch('/api/' + rota, { ...opcoes, signal: ctrl.signal, cache: 'no-store', headers: { 'Content-Type': 'application/json' } });
+      if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) throw new Error('http-' + r.status);
+      return await r.json();
+    } finally { clearTimeout(t); }
+  };
+
+  /* Viabilidade de fibra → 'sim' | 'nao' | 'talvez'. Supabase (quando ligado) ou a base da Hostinger (/api/cobertura) */
   DY.consultarViabilidade = async function (cep, numero) {
     try {
-      const r = await sb('rpc/consultar_viabilidade_fibra', { p_cep: so(cep), p_numero: String(numero) });
+      const r = DY.config.supabaseUrl
+        ? await sb('rpc/consultar_viabilidade_fibra', { p_cep: so(cep), p_numero: String(numero) })
+        : (await api('cobertura?cep=' + so(cep) + '&numero=' + encodeURIComponent(String(numero)))).r;
       return r === 'sim' || r === 'nao' ? r : 'talvez';
     } catch (e) { return 'talvez'; } // sem banco ou fora do ar: a fibra fica "a confirmar" no WhatsApp
   };
 
-  /* Pedido: RPC registrar_pedido_site(p_pedido jsonb) — grava e atualiza pelo id (upsert) */
+  /* Pedido: grava e atualiza pelo id. Supabase (quando ligado) ou o banco da Hostinger (/api/pedido) */
   DY.salvarPedido = async function (pedido) {
-    try { await sb('rpc/registrar_pedido_site', { p_pedido: pedido }); return true; }
-    catch (e) {
-      // Modo demonstração: guarda só o número e os produtos, sem nenhum dado pessoal (sem banco configurado)
+    try {
+      if (DY.config.supabaseUrl) await sb('rpc/registrar_pedido_site', { p_pedido: pedido });
+      else { const r = await api('pedido', { method: 'POST', body: JSON.stringify(pedido) }); if (!r || !r.ok) throw new Error('nao-gravou'); }
+      return true;
+    } catch (e) {
+      // Sem banco (cópia local ou Vercel): guarda só o número e os produtos, sem nenhum dado pessoal
       try { localStorage.setItem('dy_ultimo_pedido_demo', JSON.stringify({ id: pedido.id, etapa: pedido.etapa, itens: pedido.itens })); } catch (er) { /* sem storage */ }
-      if (window.console) console.info('[Do Yourself] Pedido em modo demonstração (Supabase não configurado):', pedido.id, pedido.etapa);
+      if (window.console) console.info('[Do Yourself] Pedido não foi para o banco (modo demonstração):', pedido.id, pedido.etapa);
       return false;
     }
   };

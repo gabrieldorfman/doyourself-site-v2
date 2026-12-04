@@ -14,7 +14,8 @@ DY.config = {
   // Página de conversão (passo a passo até o WhatsApp)
   paginaConversao: '/contratar.html',
   // Supabase — URL do projeto + chave PUBLICÁVEL (anon). Nunca a service_role aqui.
-  // Vazio = modo demonstração: o fluxo funciona, o pedido fica só no navegador e a fibra aparece "a confirmar".
+  // Vazio = usa a API do próprio site (/api/pedido e /api/cobertura, PHP + MySQL na Hostinger, desde 04/12/2026).
+  // Sem essa API (Vercel ou cópia local) o fluxo funciona em modo demonstração e a fibra aparece "a confirmar".
   supabaseUrl: '',
   supabaseChave: '',
 };

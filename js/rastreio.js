@@ -1,0 +1,48 @@
+/* Do Yourself — Google Tag Manager e Meta Pixel (desde 04/12/2026)
+   - Só no domínio oficial (doyourself.digital): no Vercel e na cópia local nada é carregado.
+   - Só depois que a pessoa aceita os cookies (aviso em js/home.js; escolha guardada em dy_cookies = 'sim' | 'nao').
+   - Eventos sem dado pessoal: nunca nome, telefone, e-mail, CPF, CNPJ ou endereço. */
+(function () {
+  var GTM = 'GTM-KV563NG3', PIXEL = '1887731419091642';
+  var oficial = /(^|\.)doyourself\.digital$/.test(location.hostname);
+  var ligado = false;
+  window.dataLayer = window.dataLayer || [];
+
+  function aceitou() { try { return localStorage.getItem('dy_cookies') === 'sim'; } catch (e) { return false; } }
+
+  function liga() {
+    if (ligado || !oficial || !aceitou()) return;
+    ligado = true;
+    // Google Tag Manager
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM;
+    document.head.appendChild(g);
+    // Meta Pixel
+    /* eslint-disable */
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    /* eslint-enable */
+    window.fbq('init', PIXEL);
+    window.fbq('track', 'PageView');
+  }
+
+  /* Evento do site: vai para o Google (dataLayer) e, quando existir, para o Meta (fbq).
+     nome: 'whatsapp' | 'inicio_contratacao' | 'pedido' */
+  var META = { whatsapp: 'Contact', inicio_contratacao: 'InitiateCheckout', pedido: 'Lead' };
+  window.dyEvento = function (nome, dados) {
+    if (!oficial || !aceitou()) return;
+    liga();
+    var d = dados || {};
+    window.dataLayer.push(Object.assign({ event: 'dy_' + nome }, d));
+    if (window.fbq && META[nome]) window.fbq('track', META[nome], d);
+  };
+
+  // Clique em qualquer botão de WhatsApp
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me/"], a[href*="api.whatsapp.com"]');
+    if (a) window.dyEvento('whatsapp', { pagina: location.pathname });
+  }, true);
+
+  // O aviso de cookies avisa quando a pessoa aceita
+  window.addEventListener('dy:cookies', liga);
+  liga();
+})();

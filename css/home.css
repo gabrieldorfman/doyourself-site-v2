@@ -1964,3 +1964,10 @@ main > section.atalhos-sec--veja { padding: 64px 0 80px; }
 .pg-luz .faq__q:hover .faq__ic { border-color: var(--luz); }
 @media (max-width: 619px) { .faq__r > div { padding-right: 0; } .faq__ic { width: 30px; height: 30px; } }
 @media (prefers-reduced-motion: reduce) { .faq__r, .faq__ic, .faq__ic::before, .faq__ic::after { transition: none; } }
+/* aviso de cookies com escolha (04/12) */
+.ck-aviso__bts { flex: none; display: flex; gap: 8px; }
+.ck-aviso__nao { height: 46px; padding: 0 18px; border: 1px solid #d8d6cd; border-radius: 999px; background: #fff; color: var(--tinta, #1d211e); font: 600 15px/1 var(--font-text); cursor: pointer; }
+.ck-aviso__nao:hover { background: #f4f3ee; }
+@media (max-width: 619px) { .ck-aviso { flex-wrap: wrap; } .ck-aviso__bts { width: 100%; } .ck-aviso__bts button { flex: 1; height: 44px; } }
+
+.ck-aviso { flex-wrap: wrap; } .ck-aviso__bts { margin-left: auto; }
