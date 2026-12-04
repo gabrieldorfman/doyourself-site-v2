@@ -191,6 +191,8 @@
     return par || imp ? true : null;
   }
   const sn = () => /^s/i.test(st.end.numero);
+  // endereço em 3 linhas (04/12): rua e número · complemento (bloco antes do apartamento) · cidade/UF
+  const endLinhas = () => `<span class="end3"><b>${esc(st.end.logradouro)}, ${esc(st.end.numero)}</b>${st.end.comp ? `<span>${esc(st.end.comp)}</span>` : ''}<span>${esc(st.end.cidade)}/${esc(st.end.uf)}</span></span>`;
   const endOk = () => st.achou && st.end.logradouro.trim().length >= 3 && !!st.end.numero.trim() && !st.checando && (!unAqui() || unOk());
   // o que a pessoa já escolheu na página de onde veio
   function vindo() {
@@ -295,7 +297,7 @@
   const MAPA = `<svg class="mapa" viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="320" fill="#dfeee5"/><path d="M-20 250C120 200 180 300 320 262S540 190 680 236v110H-20z" fill="#bfe0ee"/><rect x="410" y="24" width="120" height="74" rx="18" fill="#b9dfc6"/><rect x="60" y="150" width="84" height="58" rx="16" fill="#b9dfc6"/><g fill="none" stroke="#fff" stroke-linecap="round"><path stroke-width="16" d="M-10 120H650M200-10V330M470-10 380 330"/><path stroke-width="9" d="M-10 50H650M-10 200C160 190 300 220 650 160M80-10v340M310-10v340M590-10v340"/></g><g fill="#f6faf7"><rect x="100" y="66" width="42" height="36" rx="8"/><rect x="150" y="66" width="34" height="36" rx="8"/><rect x="222" y="66" width="70" height="36" rx="8"/><rect x="226" y="140" width="66" height="40" rx="8"/><rect x="328" y="66" width="60" height="36" rx="8"/><rect x="328" y="140" width="54" height="34" rx="8"/><rect x="470" y="132" width="90" height="30" rx="8"/><rect x="12" y="66" width="52" height="36" rx="8"/><rect x="12" y="140" width="40" height="36" rx="8"/><rect x="222" y="10" width="70" height="28" rx="8"/><rect x="330" y="10" width="62" height="28" rx="8"/></g></svg>`;
   T.consulta = {
     html: () => `<div class="cons"><div class="cons__m" aria-hidden="true">${MAPA}<i class="cons__on"></i><i class="cons__on"></i><img class="cons__pino" src="/img/3d-g/pino.webp" alt=""><svg class="cons__lupa" viewBox="0 0 120 120"><circle cx="50" cy="50" r="36"/><path d="M78 78l28 28"/><path class="br" d="M30 46a22 22 0 0 1 16-18"/></svg><div class="cons__ok">${CHECK}</div></div>
-      <div class="cons__t"><h1 data-ct>Procurando o seu endereço</h1><p>${esc(st.end.logradouro)}, ${esc(st.end.numero)} · ${esc(st.end.cidade)}/${esc(st.end.uf)}</p><ul aria-live="polite"><li>Achando a sua rua no mapa</li><li>Vendo os serviços que chegam até você</li><li>Separando os preços do seu estado</li></ul></div></div>`,
+      <div class="cons__t"><h1 data-ct>Procurando o seu endereço</h1><p>${endLinhas()}</p><ul aria-live="polite"><li>Achando a sua rua no mapa</li><li>Vendo os serviços que chegam até você</li><li>Separando os preços do seu estado</li></ul></div></div>`,
     async liga(el) {
       const li = $$('li', el), vale = () => tela === 'consulta' && li[0].isConnected, lupa = $('.cons__lupa', el), pino = $('.cons__pino', el);
       DY.definirPlanos({ uf: st.end.uf }); DY.salvarLocal(st.end.uf, st.end.cidade);
@@ -449,7 +451,7 @@
         internet: [`A partir de <b>${brl(min)}</b>/mês`, 'Wi-Fi e instalação inclusos.'],
         celular: [`A partir de <b>${brl(celMin)}</b>/mês por linha`, 'Para quem tem CNPJ ou MEI.'],
       };
-      return `${cab('O que você quer contratar?', 'Escolha um, dois ou os três. O Cashback de cada um se soma.', { img: '/img/3d-g/casa.webp', extra: `<p class="ondes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.2 6-10a6 6 0 1 0-12 0c0 4.800 6 10 6 10z"/><circle cx="10" cy="8" r="2.200"/></svg>${esc(st.end.logradouro)}, ${esc(st.end.numero)} · ${esc(st.end.cidade)}/${esc(st.end.uf)}</p>` })}
+      return `${cab('O que você quer contratar?', 'Escolha um, dois ou os três. O Cashback de cada um se soma.', { img: '/img/3d-g/casa.webp', extra: `<p class="ondes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.2 6-10a6 6 0 1 0-12 0c0 4.800 6 10 6 10z"/><circle cx="10" cy="8" r="2.200"/></svg>${endLinhas()}</p>` })}
       <div class="svs">${ORDEM.map((s) => (st.disp[s] === 'nao'
         ? `<div class="sv is-nao" data-s="${S[s].k}"><img src="${S[s].img}" alt=""><div class="sv__x"><h2>${S[s].t}</h2><p>${s === 'internet' ? 'Ainda não temos fibra no seu endereço. Tem CNPJ? Conheça a <a href="/internet/wttx" target="_blank" rel="noopener">internet sem fio</a>.' : 'Ainda não atende a sua região.'}</p></div></div>`
         : `<button type="button" class="sv" role="checkbox" aria-checked="${st.sel.includes(s)}" data-sv="${s}" data-s="${S[s].k}"><span class="sv__d">Disponível</span><img src="${S[s].img}" alt=""><span class="sv__x"><span class="sv__h">${S[s].t}</span><span class="sv__p">${I[s][0]}</span><span class="sv__i">${I[s][1]}</span><span class="sv__cb"><img src="/img/3d/cashback-p.webp" alt="">Cashback de ${S[s].cb}</span></span><span class="sv__b"><i aria-hidden="true"></i><em class="nao">Quero</em><em class="sim">Escolhido</em></span></button>`)).join('')}</div>
