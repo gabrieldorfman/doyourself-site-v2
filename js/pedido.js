@@ -118,8 +118,15 @@
       const j = await api('cobertura?cep=' + so(cep) + '&numero=' + encodeURIComponent(String(numero)));
       const r = j && (j.r === 'sim' || j.r === 'nao') ? j.r : 'talvez';
       return { r, unid: r === 'sim' ? unidades(j.u) : null };
-    } catch (e) { return { r: 'talvez', unid: null }; } // sem banco ou fora do ar: a fibra fica "a confirmar" no WhatsApp
+    } catch (e) {
+      // sem banco ou fora do ar: a fibra fica "a confirmar" no WhatsApp.
+      // Só no ambiente de teste (Vercel e cópia local), um endereço de exemplo mostra os complementos
+      const d = !/(^|\.)doyourself\.digital$/.test(location.hostname) && DEMO_UNIDADES[so(cep) + '|' + so(numero)];
+      return d ? { r: 'sim', unid: unidades(d) } : { r: 'talvez', unid: null };
+    }
   };
+  // 04/12: exemplo para ver o fluxo sem o banco (condomínio com 14 blocos). Não vale no domínio oficial.
+  const DEMO_UNIDADES = { '82940160|718': { s: 0, u: Array.from({ length: 14 }, (x, i) => ['Bloco ' + (i + 1), 1]) } };
   DY.consultarViabilidade = async (cep, numero) => (await DY.consultarCobertura(cep, numero)).r;
 
   /* Pedido: grava e atualiza pelo id. Supabase (quando ligado) ou o banco da Hostinger (/api/pedido) */

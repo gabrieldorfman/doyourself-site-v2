@@ -47,7 +47,9 @@
     let salvo = null; try { salvo = JSON.parse(sessionStorage.getItem('dy_endereco') || 'null'); } catch (e) { /* */ }
     const cep = so(q.get('cep') || (salvo && salvo.cep)); if (cep.length === 8) { st.end.cep = cep; st.end.numero = (q.get('numero') || (salvo && salvo.numero) || '').slice(0, 6); st.modo = 'cep'; }
     // 03/12: veio do painel de CEP do site (CEP e número): a tela de endereço confere e já passa para a consulta
-    st.autoIr = q.get('ir') === 'consulta' && !!q.get('numero') && st.end.cep.length === 8;
+    // 04/12: não pula mais a tela de endereço. Ela abre preenchida, confere o CEP e o número na base
+    // e mostra os complementos (bloco, casa...) para o cliente confirmar antes da consulta
+    st.autoIr = false;
   })();
 
   /* ---------- planos ---------- */
@@ -176,7 +178,7 @@
 
   /* ========== 1. ENDEREÇO ========== */
   const UFS = Object.entries(DY.UFS).sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'));
-  let listaRua = [], pedRua = 0, tRua, ultimo = '';
+  let listaRua = [], pedRua = 0, tRua, tUni, ultimo = '';
   const tiraTipo = (r) => r.replace(/^(rua|r\.|avenida|av\.?|travessa|tv\.?|alameda|al\.?|rodovia|rod\.?|estrada|praça|pça\.?)\s+/i, '').trim() || r.trim();
   const viacep = async (uf, cid, rua) => { try { const l = await (await fetch(`https://viacep.com.br/ws/${uf}/${encodeURIComponent(cid)}/${encodeURIComponent(rua)}/json/`)).json(); return Array.isArray(l) ? l : []; } catch (e) { return null; } };
   // faixa dos Correios: true = o número está nela, false = não está, null = rua sem faixa
@@ -189,7 +191,7 @@
     return par || imp ? true : null;
   }
   const sn = () => /^s/i.test(st.end.numero);
-  const endOk = () => st.achou && st.end.logradouro.trim().length >= 3 && !!st.end.numero.trim();
+  const endOk = () => st.achou && st.end.logradouro.trim().length >= 3 && !!st.end.numero.trim() && !st.checando && (!unAqui() || unOk());
   // o que a pessoa já escolheu na página de onde veio
   function vindo() {
     const o = st.opcaoUrl, l = [];
@@ -214,9 +216,9 @@
         <p class="aviso" data-aviso hidden></p>
       </form>
       <ul class="garante"><li>Nada é cobrado agora</li><li>Leva poucos minutos</li><li>Você termina no WhatsApp, com uma pessoa</li></ul></div></div>`,
-    bt: () => 'Continuar', pode: endOk,
+    bt: () => (st.checando ? 'Conferindo o endereço' : 'Continuar'), pode: endOk,
     ir() {
-      st.end.logradouro = st.end.logradouro.trim();
+      st.end.logradouro = st.end.logradouro.trim(); if (unAqui()) st.end.comp = unComp();
       try { sessionStorage.setItem('dy_endereco', JSON.stringify({ cep: st.end.cep, numero: st.end.numero })); } catch (e) { /* */ }
       mostra('consulta', { empurra: false });
     },
@@ -229,13 +231,14 @@
         ach.innerHTML = `<div class="achado__r"><i aria-hidden="true"></i><div>${livre ? '' : `<b>${esc(e.logradouro)}</b>`}<span>${esc([e.bairro, e.cidade && `${e.cidade}/${e.uf}`].filter(Boolean).join(' · '))}</span></div></div>
           ${livre ? campo('log', 'Rua ou avenida', 'autocomplete="address-line1" maxlength="80"', e.logradouro) : ''}
           <div class="dupla"><div class="cp cp--num" data-cp="num"><label class="cp__c"><input id="f-num" placeholder=" " inputmode="numeric" maxlength="6" autocomplete="off" value="${esc(e.numero)}"${sn() ? ' readonly' : ''} aria-describedby="m-num"><span>Número</span></label><label class="snum"><input type="checkbox" data-sn${sn() ? ' checked' : ''}><i aria-hidden="true"></i>Sem número</label><p class="cp__m" id="m-num" data-dica=""></p></div>
-          ${campo('comp', 'Complemento (opcional)', 'maxlength="40" autocomplete="address-line2"', e.comp)}</div>`;
+          <div data-ucomp>${campo('comp', 'Complemento (opcional)', 'maxlength="40" autocomplete="address-line2"', e.comp)}</div></div>
+          <div class="un__w" data-uni hidden></div>`;
         liga('log', { val: (v) => (v.trim().length >= 3 ? '' : 'Escreva o nome da rua.'), guarda: (v) => (e.logradouro = v) });
-        liga('num', { masc: (v) => v.replace(/[^\dsn/]/gi, '').toUpperCase(), val: validar.numero, guarda: (v) => { e.numero = v; clearTimeout(tRua); av.hidden = true; tRua = setTimeout(confere, 600); } });
+        liga('num', { masc: (v) => v.replace(/[^\dsn/]/gi, '').toUpperCase(), val: validar.numero, guarda: (v) => { e.numero = v; clearTimeout(tRua); av.hidden = true; tRua = setTimeout(confere, 600); clearTimeout(tUni); desenhaUni(); tUni = setTimeout(checaUni, 450); } });
         $('#f-comp').addEventListener('input', (x) => (e.comp = x.target.value.trim()));
         $('[data-sn]').addEventListener('change', (x) => { const i = $('#f-num'); i.value = x.target.checked ? 'S/N' : ''; i.readOnly = x.target.checked; i.dispatchEvent(new Event('input')); if (!x.target.checked) i.focus(); });
         if (foco) { const i = $(livre ? '#f-log' : '#f-num'); if (livre || !e.numero) i.focus(); rola(ach); }
-        botao();
+        botao(); checaUni();
       };
       // rua com mais de um CEP: avisa quando o número é de outro CEP
       async function confere() {
@@ -296,7 +299,7 @@
     async liga(el) {
       const li = $$('li', el), vale = () => tela === 'consulta' && li[0].isConnected, lupa = $('.cons__lupa', el), pino = $('.cons__pino', el);
       DY.definirPlanos({ uf: st.end.uf }); DY.salvarLocal(st.end.uf, st.end.cidade);
-      const f = DY.consultarCobertura(st.end.cep, st.end.numero); let tl;
+      const f = st.cob && st.cob.k === chaveEnd() ? Promise.resolve(st.cob) : DY.consultarCobertura(st.end.cep, st.end.numero); let tl;
       if (gs) {
         const w = $('.cons__m', el).offsetWidth, x = (p) => w * p;
         gs.set(pino, { autoAlpha: 0, y: -160 }); gs.set(lupa, { x: -x(.3), y: -30 });
@@ -304,15 +307,15 @@
           .to(lupa, { autoAlpha: 0, scale: 1.8, duration: .3 }).to(pino, { autoAlpha: 1, y: 0, duration: .55, ease: 'bounce.out' }, '<.05');
       } else lupa.style.display = 'none';
       const bate = (n) => { if (li[n]) li[n].className = 'is-ok'; };
-      li[0].className = 'is-ja'; await espera(1250); bate(0); li[1].className = 'is-ja'; const cob = await f; st.fibra = cob.r; st.unid = cob.unid; await espera(1000); bate(1); li[2].className = 'is-ja'; await espera(1000); bate(2);
+      li[0].className = 'is-ja'; await espera(1250); bate(0); li[1].className = 'is-ja'; const cob = await f; st.cob = { ...cob, k: chaveEnd() }; st.fibra = cob.r; st.unid = cob.unid; await espera(1000); bate(1); li[2].className = 'is-ja'; await espera(1000); bate(2);
       if (tl) await Promise.race([tl.then(), espera(1500)]); if (!vale()) return;
       $('.cons', el).classList.add('is-achou'); $('[data-ct]', el).textContent = 'Achamos o seu endereço!'; if (gs) { gs.to(pino, { y: -26, scale: .72, duration: .4 }); confete($('.cons__m', el)); }
       await espera(1500); if (!vale()) return;
       st.disp = { internet: st.fibra, celular: 'sim', energia: E.atende(st.end.uf) ? 'sim' : 'nao' };
       st.sel = ORDEM.filter((s) => st.sel.includes(s) && st.disp[s] !== 'nao');
       if (st.opcaoUrl) { const i = pNet().opcoes.findIndex((o) => o.nome === st.opcaoUrl); st.net.op = Math.max(0, i); st.opcaoUrl = ''; }
-      if (st.unid) { const k = st.end.cep + '|' + st.end.numero; if (st.un.k !== k) st.un = { v: '', ap: '', outro: '', busca: '', k }; unPrepara(); }
-      mostra(st.unid ? 'unidade' : 'servicos');
+      if (st.unid) unPrepara();
+      mostra(st.unid && !unFeito() ? 'unidade' : 'servicos');
     },
   };
   // papelzinho colorido: só no "Achamos" e no pedido pronto
@@ -325,15 +328,18 @@
 
   /* ========== 2b. UNIDADE (04/12) ==========
      Quando a base conhece os complementos do endereço (condomínio, prédio, casas no mesmo número),
-     o cliente escolhe o seu: o bloco e depois digita o apartamento, ou a casa/sobrado/loja.
-     "Não está na lista" abre um campo livre. O resultado vai em st.end.comp (pedido e painel). */
+     o cliente escolhe o seu na própria tela de endereço, logo depois do número: o bloco e o apartamento,
+     ou a casa/sobrado/loja, sempre com "Não está na lista". O resultado vai em st.end.comp (pedido e painel).
+     A tela "unidade" separada só aparece se a conferência não terminou antes do Continuar. */
   const SEM = '__sem', OUTRO = '__outro';
+  const chaveEnd = () => st.end.cep + '|' + String(st.end.numero || '').trim().toUpperCase();
+  const unAqui = () => !!(st.cob && st.cob.k === chaveEnd() && st.cob.unid);
   const unOp = () => (st.unid ? st.unid.lista.find((o) => o.nome === st.un.v) : null);
   const unPredio = () => !!st.unid && st.unid.lista.length > 0 && st.unid.lista.every((o) => o.ap);
   function unPrepara() {
+    const k = chaveEnd(); if (st.un.k !== k) st.un = { v: '', ap: '', outro: '', busca: '', k };
     const u = st.un, l = st.unid.lista, c = semAcento(st.end.comp || '');
     if (u.v && (u.v === SEM || u.v === OUTRO || l.some((o) => o.nome === u.v))) return;
-    Object.assign(u, { v: '', ap: '', outro: '', busca: '' });
     const igual = c && l.find((o) => semAcento(o.nome) === c);
     if (igual) u.v = igual.nome;
     else if (l.length === 1 && l[0].ap && !st.unid.sem) u.v = l[0].nome;
@@ -352,52 +358,81 @@
     if (u.v === OUTRO) return u.outro.trim().length >= 1 || (st.unid.muitas && st.unid.sem);
     return !!o && (!o.ap || !!u.ap.trim());
   };
+  const unFeito = () => !!st.unid && st.un.k === chaveEnd() && unOk();
+  const unTitulo = () => (unPredio() ? 'Em qual bloco você mora?' : st.unid.muitas ? 'Qual é o complemento?' : 'Qual é o seu imóvel?');
+  const unTexto = () => (unPredio() ? 'Esse endereço é um condomínio. Escolha o bloco e escreva o número do apartamento.'
+    : st.unid.muitas ? 'Esse endereço tem muitos imóveis. Escreva o seu, do jeito que aparece na conta de luz.'
+      : 'Nesse número tem mais de um imóvel. Escolha o seu, para a instalação chegar no lugar certo.');
+  // os botões das unidades e os campos (apartamento ou complemento livre)
+  function unHtml(cabeca) {
+    const un = st.unid, l = un.lista, pr = unPredio(), muitos = l.length > 24, u = st.un;
+    const bt = (v, txt, cls = '') => `<button type="button" role="radio" class="un__o${cls}" aria-checked="${u.v === v}" data-un="${esc(v)}">${esc(txt)}</button>`;
+    const ex = l.length ? l[Math.min(1, l.length - 1)].nome : '';
+    return `${cabeca ? `<div class="un__t"><h2>${unTitulo()}</h2><p>${unTexto()}</p></div>` : ''}
+      ${l.length ? `${muitos ? `<div class="cp un__busca" data-cp="unb"><label class="cp__c"><input id="f-unb" placeholder=" " autocomplete="off" inputmode="search" value="${esc(u.busca)}"><span>Procurar (ex.: ${esc(ex)})</span></label></div>` : ''}
+        <div class="un" role="radiogroup" aria-label="${pr ? 'Bloco' : 'Imóvel'}" data-unl>${l.map((o) => bt(o.nome, o.nome)).join('')}${un.sem ? bt(SEM, 'Sem complemento', ' un__o--x') : ''}${bt(OUTRO, 'Não está na lista', ' un__o--x')}</div>` : ''}
+      <div class="un__cp" data-unap hidden>${campo('unap', 'Número do apartamento', 'maxlength="8" autocomplete="off" enterkeyhint="done"', u.ap, 'Só o número. Ex.: 101')}</div>
+      <div class="un__cp" data-unout hidden>${campo('unout', un.muitas ? 'Complemento' : 'Escreva o complemento', 'maxlength="40" autocomplete="address-line2" enterkeyhint="done"', u.outro, 'Ex.: Casa 3, ou Bloco B, apartamento 204')}</div>`;
+  }
+  function unLiga(el) {
+    const u = st.un, lst = $('[data-unl]', el), ap = $('[data-unap]', el), out = $('[data-unout]', el);
+    const mostraCampos = (foco) => {
+      const o = unOp(); ap.hidden = !(o && o.ap); out.hidden = u.v !== OUTRO;
+      if (foco) { const i = !ap.hidden ? $('#f-unap') : !out.hidden ? $('#f-unout') : null; if (i) { i.focus({ preventScroll: true }); rola(i); } }
+      botao();
+    };
+    if (lst) lst.addEventListener('click', (x) => {
+      const b = x.target.closest('[data-un]'); if (!b) return;
+      u.v = b.dataset.un; $$('[data-un]', lst).forEach((y) => y.setAttribute('aria-checked', y === b));
+      if (gs) gs.fromTo(b, { scale: .94 }, { scale: 1, duration: .4, ease: 'back.out(3)', clearProps: 'all' });
+      mostraCampos(true);
+    });
+    liga('unap', { masc: (v) => v.replace(/[^0-9a-z\- ]/gi, '').toUpperCase().slice(0, 8), val: (v) => (v.trim() ? '' : 'Escreva o número do apartamento.'), guarda: (v) => (u.ap = v) });
+    liga('unout', { val: (v) => (v.trim() || (st.unid.muitas && st.unid.sem) ? '' : 'Escreva o complemento.'), guarda: (v) => (u.outro = v) });
+    const busca = $('#f-unb', el);
+    if (busca) {
+      const filtra = () => {
+        u.busca = busca.value; const t = semAcento(busca.value).trim().split(/\s+/).filter(Boolean);
+        $$('[data-un]', lst).forEach((b) => { const n = semAcento(b.textContent).split(/[\s,]+/); b.hidden = !!t.length && !b.classList.contains('un__o--x') && !t.every((w) => n.some((p) => p.startsWith(w))); });
+      };
+      busca.addEventListener('input', filtra); filtra();
+    }
+    [$('#f-unap'), $('#f-unout')].forEach((i) => i && i.addEventListener('keydown', (x) => { if (x.key === 'Enter') { x.preventDefault(); acao(); } }));
+    mostraCampos(false);
+  }
+  // tela de endereço: confere a base assim que tem CEP e número, e mostra as unidades ali mesmo
+  let pedUni = 0;
+  async function checaUni() {
+    const w = $('[data-uni]'); if (!w || tela !== 'endereco') return;
+    const k = chaveEnd(), n = String(st.end.numero || '').trim();
+    if (st.end.cep.length !== 8 || !n || !st.achou) { st.checando = false; desenhaUni(); return; }
+    if (st.cob && st.cob.k === k) { st.checando = false; desenhaUni(); return; }
+    const meu = ++pedUni; st.checando = true; botao();
+    w.hidden = false; w.innerHTML = '<p class="un__ck">Conferindo o endereço…</p>';
+    const r = await DY.consultarCobertura(st.end.cep, n);
+    if (meu !== pedUni) return;
+    st.checando = false; st.cob = { k, ...r };
+    if (tela === 'endereco' && chaveEnd() === k) desenhaUni(true); else botao();
+  }
+  function desenhaUni(novo) {
+    const w = $('[data-uni]'), fc = $('[data-ucomp]'); if (!w) return;
+    if (!unAqui()) { w.hidden = true; w.innerHTML = ''; if (fc) fc.hidden = false; botao(); return; }
+    st.unid = st.cob.unid; unPrepara();
+    if (fc) fc.hidden = true; w.hidden = false; w.innerHTML = unHtml(true); unLiga(w); botao();
+    if (novo) { if (gs) gs.from(w, { autoAlpha: 0, y: 24, duration: .5, ease: 'power3.out', clearProps: 'all' }); rola(w, 'start'); }
+  }
+  // reserva: a conferência não terminou a tempo e a consulta achou as unidades depois
   T.unidade = {
     html() {
-      const un = st.unid, l = un.lista, pr = unPredio(), e = st.end, muitos = l.length > 24, u = st.un;
-      const t = pr ? 'Em qual bloco você mora?' : un.muitas ? 'Qual é o complemento?' : 'Qual é o seu imóvel?';
-      const s = pr ? 'Esse endereço é um condomínio. Escolha o bloco e escreva o número do apartamento.'
-        : un.muitas ? 'Esse endereço tem muitos imóveis. Escreva o seu, do jeito que aparece na conta de luz.'
-          : 'Nesse número tem mais de um imóvel. Escolha o seu, para a instalação chegar no lugar certo.';
-      const bt = (v, txt, cls = '') => `<button type="button" role="radio" class="un__o${cls}" aria-checked="${u.v === v}" data-un="${esc(v)}">${esc(txt)}</button>`;
-      const ex = l.length ? l[Math.min(1, l.length - 1)].nome : '';
-      return `${cab(t, s, { img: pr ? '/img/3d-g/predio.webp' : '/img/3d-g/casa.webp' })}
+      const e = st.end;
+      return `${cab(unTitulo(), unTexto(), { img: unPredio() ? '/img/3d-g/predio.webp' : '/img/3d-g/casa.webp' })}
       <p class="un__end"><b>${esc(e.logradouro)}, ${esc(e.numero)}</b><span>${esc([e.bairro, e.cidade && `${e.cidade}/${e.uf}`].filter(Boolean).join(' · '))}</span></p>
-      ${l.length ? `<section class="bl"><h2>${pr ? 'Escolha o bloco' : 'Escolha o seu'}</h2>
-        ${muitos ? `<div class="cp un__busca" data-cp="unb"><label class="cp__c"><input id="f-unb" placeholder=" " autocomplete="off" inputmode="search" value="${esc(u.busca)}"><span>Procurar (ex.: ${esc(ex)})</span></label></div>` : ''}
-        <div class="un" role="radiogroup" aria-label="${pr ? 'Bloco' : 'Imóvel'}" data-unl>${l.map((o) => bt(o.nome, o.nome)).join('')}${un.sem ? bt(SEM, 'Sem complemento', ' un__o--x') : ''}${bt(OUTRO, 'Não está na lista', ' un__o--x')}</div></section>` : ''}
-      <div class="un__cp" data-unap hidden>${campo('unap', 'Número do apartamento', 'maxlength="8" autocomplete="off" enterkeyhint="done"', u.ap, 'Só o número. Ex.: 101')}</div>
-      <div class="un__cp" data-unout hidden>${campo('unout', un.muitas ? 'Complemento' : 'Escreva o complemento', 'maxlength="40" autocomplete="address-line2" enterkeyhint="done"', u.outro, 'Ex.: Casa 3, ou Bloco B, apartamento 204')}</div>
+      <section class="bl">${unHtml(false)}</section>
       <p class="nota">Isso ajuda o técnico a chegar no lugar certo. Se tiver dúvida, a equipe confere com você no WhatsApp.</p>`;
     },
     bt: () => 'Continuar', pode: unOk,
     ir() { st.end.comp = unComp(); mostra('servicos'); },
-    liga(el) {
-      const u = st.un, lst = $('[data-unl]', el), ap = $('[data-unap]', el), out = $('[data-unout]', el);
-      const mostraCampos = (foco) => {
-        const o = unOp(); ap.hidden = !(o && o.ap); out.hidden = u.v !== OUTRO;
-        if (foco) { const i = !ap.hidden ? $('#f-unap') : !out.hidden ? $('#f-unout') : null; if (i) { i.focus({ preventScroll: true }); rola(i); } }
-        botao();
-      };
-      if (lst) lst.addEventListener('click', (x) => {
-        const b = x.target.closest('[data-un]'); if (!b) return;
-        u.v = b.dataset.un; $$('[data-un]', lst).forEach((y) => y.setAttribute('aria-checked', y === b));
-        if (gs) gs.fromTo(b, { scale: .94 }, { scale: 1, duration: .4, ease: 'back.out(3)', clearProps: 'all' });
-        mostraCampos(true);
-      });
-      liga('unap', { masc: (v) => v.replace(/[^0-9a-z\- ]/gi, '').toUpperCase().slice(0, 8), val: (v) => (v.trim() ? '' : 'Escreva o número do apartamento.'), guarda: (v) => (u.ap = v) });
-      liga('unout', { val: (v) => (v.trim() || (st.unid.muitas && st.unid.sem) ? '' : 'Escreva o complemento.'), guarda: (v) => (u.outro = v) });
-      const busca = $('#f-unb');
-      if (busca) {
-        const filtra = () => {
-          u.busca = busca.value; const t = semAcento(busca.value).trim().split(/\s+/).filter(Boolean);
-          $$('[data-un]', lst).forEach((b) => { const n = semAcento(b.textContent).split(/[\s,]+/); b.hidden = !!t.length && !b.classList.contains('un__o--x') && !t.every((w) => n.some((p) => p.startsWith(w))); });
-        };
-        busca.addEventListener('input', filtra); filtra();
-      }
-      [$('#f-unap'), $('#f-unout')].forEach((i) => i && i.addEventListener('keydown', (x) => { if (x.key === 'Enter') { x.preventDefault(); acao(); } }));
-      mostraCampos(false);
-    },
+    liga(el) { unLiga(el); },
   };
 
   /* ========== 3. SERVIÇOS ========== */

@@ -242,3 +242,7 @@ h1 { font-weight: 400; font-size: var(--f-h2); line-height: 1.04; letter-spacing
 .un__busca { margin-bottom: 14px; }
 .un__cp { margin-top: 22px; max-width: 520px; }
 @media (max-width: 619px) { .un { grid-template-columns: 1fr 1fr; } .un__o--x { grid-column: 1 / -1; } }
+/* unidade dentro da tela de endereço */
+.un__w { display: grid; gap: 14px; margin-top: 6px; padding-top: 20px; border-top: 1px solid #eceae2; } .un__w[hidden] { display: none; }
+.un__t h2 { font-size: var(--f-h3, 22px); letter-spacing: -.02em; } .un__t p { margin-top: 4px; font-size: 16px; color: #39493f; }
+.un__w .un__cp { margin-top: 4px; } .un__ck { padding: 14px 18px; border-radius: 18px; background: #f1f0ea; font-size: 16px; color: #39493f; }
