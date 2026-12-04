@@ -331,15 +331,16 @@
      o cliente escolhe o seu na própria tela de endereço, logo depois do número: o bloco e o apartamento,
      ou a casa/sobrado/loja, sempre com "Não está na lista". O resultado vai em st.end.comp (pedido e painel).
      A tela "unidade" separada só aparece se a conferência não terminou antes do Continuar. */
-  const SEM = '__sem', OUTRO = '__outro';
+  const SEM = '__sem', OUTRO = '__outro', AP = '__ap';
   const chaveEnd = () => st.end.cep + '|' + String(st.end.numero || '').trim().toUpperCase();
   const unAqui = () => !!(st.cob && st.cob.k === chaveEnd() && st.cob.unid);
   const unOp = () => (st.unid ? st.unid.lista.find((o) => o.nome === st.un.v) : null);
-  const unPredio = () => !!st.unid && st.unid.lista.length > 0 && st.unid.lista.every((o) => o.ap);
+  const unPredio = () => !!st.unid && (st.unid.soAp || (st.unid.lista.length > 0 && st.unid.lista.every((o) => o.ap)));
   function unPrepara() {
     const k = chaveEnd(); if (st.un.k !== k) st.un = { v: '', ap: '', outro: '', busca: '', k };
     const u = st.un, l = st.unid.lista, c = semAcento(st.end.comp || '');
-    if (u.v && (u.v === SEM || u.v === OUTRO || l.some((o) => o.nome === u.v))) return;
+    if (u.v && (u.v === SEM || u.v === OUTRO || u.v === AP || l.some((o) => o.nome === u.v))) return;
+    if (st.unid.soAp) { u.v = AP; return; }
     const igual = c && l.find((o) => semAcento(o.nome) === c);
     if (igual) u.v = igual.nome;
     else if (l.length === 1 && l[0].ap && !st.unid.sem) u.v = l[0].nome;
@@ -349,6 +350,7 @@
     const u = st.un, o = unOp();
     if (u.v === SEM) return '';
     if (u.v === OUTRO) return u.outro.trim();
+    if (u.v === AP) return `Apartamento ${u.ap.trim()}`;
     if (!o) return st.end.comp || '';
     return o.ap ? `${o.nome}, Apartamento ${u.ap.trim()}` : o.nome;
   }
@@ -356,11 +358,13 @@
     const u = st.un, o = unOp();
     if (u.v === SEM) return true;
     if (u.v === OUTRO) return u.outro.trim().length >= 1 || (st.unid.muitas && st.unid.sem);
+    if (u.v === AP) return !!u.ap.trim();
     return !!o && (!o.ap || !!u.ap.trim());
   };
   const unFeito = () => !!st.unid && st.un.k === chaveEnd() && unOk();
-  const unTitulo = () => (unPredio() ? 'Em qual bloco você mora?' : st.unid.muitas ? 'Qual é o complemento?' : 'Qual é o seu imóvel?');
-  const unTexto = () => (unPredio() ? 'Esse endereço é um condomínio. Escolha o bloco e escreva o número do apartamento.'
+  const unTitulo = () => (st.unid.soAp ? 'Qual é o seu apartamento?' : unPredio() ? 'Em qual bloco você mora?' : st.unid.muitas ? 'Qual é o complemento?' : 'Qual é o seu imóvel?');
+  const unTexto = () => (st.unid.soAp ? 'Esse endereço é um prédio. Escreva o número do apartamento, para a instalação chegar no lugar certo.'
+    : unPredio() ? 'Esse endereço é um condomínio. Escolha o bloco e escreva o número do apartamento.'
     : st.unid.muitas ? 'Esse endereço tem muitos imóveis. Escreva o seu, do jeito que aparece na conta de luz.'
       : 'Nesse número tem mais de um imóvel. Escolha o seu, para a instalação chegar no lugar certo.');
   // os botões das unidades e os campos (apartamento ou complemento livre)
@@ -370,14 +374,15 @@
     const ex = l.length ? l[Math.min(1, l.length - 1)].nome : '';
     return `${cabeca ? `<div class="un__t"><h2>${unTitulo()}</h2><p>${unTexto()}</p></div>` : ''}
       ${l.length ? `${muitos ? `<div class="cp un__busca" data-cp="unb"><label class="cp__c"><input id="f-unb" placeholder=" " autocomplete="off" inputmode="search" value="${esc(u.busca)}"><span>Procurar (ex.: ${esc(ex)})</span></label></div>` : ''}
-        <div class="un" role="radiogroup" aria-label="${pr ? 'Bloco' : 'Imóvel'}" data-unl>${l.map((o) => bt(o.nome, o.nome)).join('')}${un.sem ? bt(SEM, 'Sem complemento', ' un__o--x') : ''}${bt(OUTRO, 'Não está na lista', ' un__o--x')}</div>` : ''}
+        <div class="un" role="radiogroup" aria-label="${pr ? 'Bloco' : 'Imóvel'}" data-unl>${l.map((o) => bt(o.nome, o.nome)).join('')}${un.sem ? bt(SEM, 'Sem complemento', ' un__o--x') : ''}${bt(OUTRO, 'Não está na lista', ' un__o--x')}</div>`
+      : un.soAp ? `<div class="un" role="radiogroup" aria-label="Tipo de imóvel" data-unl>${bt(AP, 'Apartamento')}${bt(SEM, 'Casa ou imóvel inteiro')}</div>` : ''}
       <div class="un__cp" data-unap hidden>${campo('unap', 'Número do apartamento', 'maxlength="8" autocomplete="off" enterkeyhint="done"', u.ap, 'Só o número. Ex.: 101')}</div>
       <div class="un__cp" data-unout hidden>${campo('unout', un.muitas ? 'Complemento' : 'Escreva o complemento', 'maxlength="40" autocomplete="address-line2" enterkeyhint="done"', u.outro, 'Ex.: Casa 3, ou Bloco B, apartamento 204')}</div>`;
   }
   function unLiga(el) {
     const u = st.un, lst = $('[data-unl]', el), ap = $('[data-unap]', el), out = $('[data-unout]', el);
     const mostraCampos = (foco) => {
-      const o = unOp(); ap.hidden = !(o && o.ap); out.hidden = u.v !== OUTRO;
+      const o = unOp(); ap.hidden = !((o && o.ap) || u.v === AP); out.hidden = u.v !== OUTRO;
       if (foco) { const i = !ap.hidden ? $('#f-unap') : !out.hidden ? $('#f-unout') : null; if (i) { i.focus({ preventScroll: true }); rola(i); } }
       botao();
     };

@@ -106,8 +106,9 @@
   const unidades = (u) => {
     if (!u || typeof u !== 'object') return null;
     const lista = (Array.isArray(u.u) ? u.u : []).filter((x) => Array.isArray(x) && typeof x[0] === 'string' && x[0].trim()).slice(0, 300).map((x) => ({ nome: x[0].trim().slice(0, 60), ap: x[1] === 1 }));
-    if (!lista.length && !u.m) return null;
-    return { sem: u.s === 1, muitas: !!u.m && !lista.length, lista };
+    if (!lista.length && !u.m && !u.a) return null;
+    // soAp: prédio com várias unidades sem nome na base → o cliente digita o apartamento
+    return { sem: u.s === 1, muitas: !!u.m && !lista.length, soAp: !!u.a && !u.m && !lista.length, lista };
   };
   DY.consultarCobertura = async function (cep, numero) {
     try {
