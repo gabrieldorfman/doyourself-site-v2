@@ -214,3 +214,16 @@ h1 { font-weight: 400; font-size: var(--f-h2); line-height: 1.04; letter-spacing
 .cort__pt { border-radius: 14px; } @media (max-width: 430px) { .rod .bt { font-size: 16px; padding: 8px 12px; } .rod__res b { font-size: 14px; } }
 .rs__tm .rs__ts { flex-wrap: nowrap; } .rs__tm .rs__ts span { white-space: normal; } .pn__cb span { white-space: nowrap; } .pn__cb b { display: inline !important; }
 @media (max-width: 380px) { .rod .bt svg { display: none; } }
+/* 03/12 (3): números um abaixo do outro; luz e telecom separados, com o total de cada um */
+.cx-n { grid-template-columns: minmax(0, 1fr) !important; max-width: 520px; }
+.nf__gt, .rs__gt { margin: 0 0 8px; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--cinza); }
+.nf__g--tel, .rs__g--tel { margin-top: 16px; padding-top: 14px; border-top: 2px dashed #dcdad0; }
+.nf__l li { background: var(--cf); } .nf__l .is-novo { box-shadow: inset 0 0 0 2px var(--c); }
+.nf__g .nf__nt { margin-top: 8px; }
+.nf__tot { margin-top: 12px; padding-top: 12px; border-top: 2px solid var(--tinta); }
+.rs__ls { display: grid; gap: 0; min-width: 0; } .rs__g .rs__tm { margin-top: 12px; }
+.rs__av { margin-top: 8px; padding: 0 4px; font-size: 15px; line-height: 1.45; color: #6b3a0c; }
+.rs__tot { margin-top: 0; } .rs__tot .rs__cb { margin-top: 14px; }
+.lado .rs__av { font-size: 14px; } .lado .rs__gt { font-size: 12px; } .lado .rs__g--tel { margin-top: 12px; padding-top: 10px; }
+@media (min-width: 1124px) { [data-t=resumo] .rs__tot { padding: 0; background: none; } [data-t=resumo] .rs__tot .rs__cb { margin-top: 0; } }
+@media (max-width: 619px) { .nf__tot span { font-size: 16px; } .nf__tot b { font-size: 22px; } }

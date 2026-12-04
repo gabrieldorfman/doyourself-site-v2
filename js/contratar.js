@@ -84,26 +84,30 @@
   // total como numa nota: a conta de luz separada dos serviços de telecom, e o total por mês
   const telNome = (t) => (t.length > 1 ? 'Internet e celular' : t[0].produto === 'internet' ? 'Internet' : 'Celular');
   const mesH = (v) => `${nb(brl(v))}&nbsp;<small>/mês</small>`;
-  function partes(l) { const luz = l.find((i) => i.produto === 'energia'), tel = l.filter((i) => i.produto !== 'energia'); return { luz, tel, sub: luz && tel.length ? [['Conta de luz <small>(estimativa)</small>', luz.mensal], [telNome(tel), soma(tel, mes)]] : [] }; }
-  function htmlTotal(l) {
-    const { luz, sub } = partes(l), net = l.some((i) => i.produto === 'internet');
-    const nt = [luz ? 'A conta de luz é uma estimativa e depende da sua fatura.' : '', net ? (boleto() ? 'Internet no boleto ou PIX.' : `Internet no débito em conta${st.pag.banco ? ` (${st.pag.banco})` : ''}.`) : ''].filter(Boolean).join(' ');
-    return `<div class="rs__tm">${sub.map(([t, v]) => `<p class="rs__ts"><span>${t}</span><b>${mesH(v)}</b></p>`).join('')}<p class="rs__tt"><span>Total por mês${luz ? ' <small>(estimativa)</small>' : ''}</span><b data-tm>${mesH(soma(l, mes))}</b></p>${nt ? `<small>${nt}</small>` : ''}</div>`;
+  function partes(l) { return { luz: l.find((i) => i.produto === 'energia'), tel: l.filter((i) => i.produto !== 'energia') }; }
+  const AVISO_LUZ = 'Essa vai ser a sua nova conta de luz, já com o desconto. É uma estimativa: a proposta com o valor certo chega pelo WhatsApp.';
+  const totTel = (luz, tel) => (luz ? `Total de ${telNome(tel).toLowerCase()}` : 'Total por mês');
+  function htmlTotal(tel, luz) {
+    const net = tel.some((i) => i.produto === 'internet'), nt = net ? (boleto() ? 'Internet no boleto ou PIX.' : `Internet no débito em conta${st.pag.banco ? ` (${st.pag.banco})` : ''}.`) : '';
+    return `<div class="rs__tm"><p class="rs__tt"><span>${totTel(luz, tel)}</span><b data-tm>${mesH(soma(tel, mes))}</b></p>${nt ? `<small>${nt}</small>` : ''}</div>`;
   }
+  // nota: a conta de luz em cima (com o aviso), um tracejado, e embaixo internet e celular com o total deles
   function htmlNota(l, novo) {
-    const { luz, sub } = partes(l);
-    return `<div class="nf"><ul class="nf__l">${l.map((i) => `<li data-s="${S[i.produto].k}"${i.produto === novo ? ' class="is-novo"' : ''}><img src="${S[i.produto].img}" alt=""><span>${nb(curto(i))}${i.produto === 'energia' ? '*' : ''}</span><b>${mesH(mes(i))}</b></li>`).join('')}</ul>
-      ${sub.length ? `<div class="nf__sub">${sub.map(([t, v]) => `<p><span>${t}</span><b>${mesH(v)}</b></p>`).join('')}</div>` : ''}
-      <p class="nf__tot"><span>Total por mês</span><b>${mesH(soma(l, mes))}</b></p>${luz ? '<p class="nf__nt">* A conta de luz é uma estimativa. A proposta com o valor certo chega pelo WhatsApp.</p>' : ''}
+    const { luz, tel } = partes(l), dois = luz && tel.length;
+    const li = (i) => `<li data-s="${S[i.produto].k}"${i.produto === novo ? ' class="is-novo"' : ''}><img src="${S[i.produto].img}" alt=""><span>${nb(curto(i))}${i.produto === 'energia' ? '*' : ''}</span><b>${mesH(mes(i))}</b></li>`;
+    return `<div class="nf">${luz ? `<div class="nf__g">${dois ? '<p class="nf__gt">Conta de luz</p>' : ''}<ul class="nf__l">${li(luz)}</ul><p class="nf__nt">* ${AVISO_LUZ}</p></div>` : ''}
+      ${tel.length ? `<div class="nf__g${dois ? ' nf__g--tel' : ''}">${dois ? `<p class="nf__gt">${telNome(tel)}</p>` : ''}<ul class="nf__l">${tel.map(li).join('')}</ul><p class="nf__tot"><span>${totTel(luz, tel)}</span><b>${mesH(soma(tel, mes))}</b></p></div>` : ''}
       <p class="nf__cb"><img src="/img/3d/cashback-p.webp" alt="">Cashback total de <b>${nb(brl(soma(l, (i) => i.cashback)))}</b>, uma vez, via PIX</p></div>`;
   }
   function htmlResumo({ editar = true } = {}) {
     const l = itens(); if (!l.length) return '<p class="rs__vazio">Escolha um serviço para começar.</p>';
-    return `<ul class="rs">${l.map((i) => `<li data-s="${S[i.produto].k}"><img src="${S[i.produto].img}" alt="" width="64" height="64"><div class="rs__tx"><b>${nb(i.titulo)}</b><small>${nb(i.sub)}</small></div>
+    const { luz, tel } = partes(l), dois = luz && tel.length;
+    const li = (i) => `<li data-s="${S[i.produto].k}"><img src="${S[i.produto].img}" alt="" width="64" height="64"><div class="rs__tx"><b>${nb(i.titulo)}</b><small>${nb(i.sub)}</small></div>
       <p class="rs__v">${i.antes ? `<s>${brl(i.antes)}</s>` : ''}<span><b>${brl(mes(i))}</b>&nbsp;<small>/mês</small></span></p>${cbMini(i.cashback)}
-      ${editar ? `<p class="rs__a"><button type="button" data-editar="${i.produto}">Alterar</button><button type="button" data-remover="${i.produto}">Remover</button></p>` : ''}</li>`).join('')}</ul>
-      <div class="rs__tot">${htmlTotal(l)}
-      <div class="rs__cb"><img src="/img/3d-g/cashback.webp" alt=""><p><span>E você ainda recebe de Cashback</span><b data-cbt>${brl(soma(l, (i) => i.cashback))}</b></p><small>Pago uma vez, via PIX na sua conta bancária, em até 7 dias depois que cada contrato é concluído. <button type="button" data-cb>Como funciona</button></small></div></div>`;
+      ${editar ? `<p class="rs__a"><button type="button" data-editar="${i.produto}">Alterar</button><button type="button" data-remover="${i.produto}">Remover</button></p>` : ''}</li>`;
+    return `<div class="rs__ls">${luz ? `<div class="rs__g" data-s="luz">${dois ? '<p class="rs__gt">Conta de luz</p>' : ''}<ul class="rs">${li(luz)}</ul><p class="rs__av">${AVISO_LUZ}</p></div>` : ''}
+      ${tel.length ? `<div class="rs__g${dois ? ' rs__g--tel' : ''}">${dois ? `<p class="rs__gt">${telNome(tel)}</p>` : ''}<ul class="rs">${tel.map(li).join('')}</ul>${htmlTotal(tel, luz)}</div>` : ''}</div>
+      <div class="rs__tot"><div class="rs__cb"><img src="/img/3d-g/cashback.webp" alt=""><p><span>E você ainda recebe de Cashback</span><b data-cbt>${brl(soma(l, (i) => i.cashback))}</b></p><small>Pago uma vez, via PIX na sua conta bancária, em até 7 dias depois que cada contrato é concluído. <button type="button" data-cb>Como funciona</button></small></div></div>`;
   }
   function atualiza() {
     const l = itens(), lado = $('[data-lado]'), semLado = ['endereco', 'consulta', 'servicos', 'resumo', 'gerando', 'fim'].includes(tela);
