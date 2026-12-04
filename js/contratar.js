@@ -26,7 +26,7 @@
     id: DY.novoIdPedido(), origem: ['internet', 'celular', 'energia', 'combo', 'home'].includes(q.get('origem')) ? q.get('origem') : 'home',
     pagina: (q.get('pagina') || (() => { try { const u = new URL(document.referrer); return u.host === location.host ? u.pathname : ''; } catch (e) { return ''; } })()).replace(/[^a-z0-9/-]/gi, '').replace(/^\/|\/$/g, '').slice(0, 60), botao: (q.get('botao') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 40),
     end: { cep: '', logradouro: '', bairro: '', cidade: '', uf: '', numero: '', comp: '' }, modo: location.hash === '#buscar-cep' ? 'rua' : 'cep', achou: false,
-    rua: { uf: DY.uf, cidade: '', nome: '', num: '' }, fibra: 'talvez', disp: {}, sel: [], idx: 0, editando: false, todosNet: false,
+    rua: { uf: DY.uf, cidade: '', nome: '', num: '' }, fibra: 'talvez', unid: null, un: { v: '', ap: '', outro: '', busca: '' }, disp: {}, sel: [], idx: 0, editando: false, todosNet: false,
     luz: { conta: 0, tit: '' }, net: { id: '', op: 0, para: '' }, cel: { id: '', n: 1, tipo: '', porta: null, np: null, nums: [] }, ok: {},
     nome: '', tel: '', email: '', cpf: '', cnpj: '', aceite: false, pag: { tipo: 'debito', banco: '' },
   };
@@ -110,7 +110,7 @@
       <div class="rs__tot"><div class="rs__cb"><img src="/img/3d-g/cashback.webp" alt=""><p><span>E você ainda recebe de Cashback</span><b data-cbt>${brl(soma(l, (i) => i.cashback))}</b></p><small>Pago uma vez, via PIX na sua conta bancária, em até 7 dias depois que cada contrato é concluído. <button type="button" data-cb>Como funciona</button></small></div></div>`;
   }
   function atualiza() {
-    const l = itens(), lado = $('[data-lado]'), semLado = ['endereco', 'consulta', 'servicos', 'resumo', 'gerando', 'fim'].includes(tela);
+    const l = itens(), lado = $('[data-lado]'), semLado = ['endereco', 'consulta', 'unidade', 'servicos', 'resumo', 'gerando', 'fim'].includes(tela);
     lado.hidden = semLado || tela === 'produto' || tela === 'numeros' || !l.length; document.body.classList.toggle('com-lado', !lado.hidden);
     if (!lado.hidden) lado.innerHTML = `<div class="lado__c"><h2>Seu pedido</h2><button class="link" type="button" data-alterar>Alterar</button></div>${htmlResumo({ editar: false })}<p class="lado__n">Nada é cobrado agora.</p>`;
     const r = $('[data-abrir-resumo]'); r.hidden = semLado || !l.length; const rv = $('[data-rod-v]'), nv = brl(soma(l, mes)) + '\u00a0/mês'; if (rv.textContent !== nv) { rv.textContent = nv; if (gs && !r.hidden) gs.fromTo(r, { scale: 1.08 }, { scale: 1, duration: .5, ease: 'back.out(3)', clearProps: 'all' }); }
@@ -120,9 +120,9 @@
   /* ---------- navegação ---------- */
   let tela = 'endereco', T = {};
   const etapas = () => ['Endereço', 'Serviços', 'Seus dados', ...(st.sel.length && !st.sel.includes('internet') ? [] : ['Pagamento'])];
-  const ETAPA = { endereco: 0, consulta: 0, servicos: 1, produto: 1, numeros: 1, resumo: 1, contato: 2, dados: 2, pagamento: 3, gerando: 9, fim: 9 };
+  const ETAPA = { endereco: 0, consulta: 0, unidade: 0, servicos: 1, produto: 1, numeros: 1, resumo: 1, contato: 2, dados: 2, pagamento: 3, gerando: 9, fim: 9 };
   function progresso() {
-    const e = etapas(), n = ETAPA[tela], parte = { endereco: .4, consulta: .85, servicos: .2, produto: .3 + .5 * (st.idx / Math.max(1, st.sel.length)), numeros: .3 + .5 * ((st.idx + .5) / Math.max(1, st.sel.length)), resumo: .9, contato: .35, dados: .75, pagamento: .6 }[tela] || 1;
+    const e = etapas(), n = ETAPA[tela], parte = { endereco: .4, consulta: .85, unidade: .95, servicos: .2, produto: .3 + .5 * (st.idx / Math.max(1, st.sel.length)), numeros: .3 + .5 * ((st.idx + .5) / Math.max(1, st.sel.length)), resumo: .9, contato: .35, dados: .75, pagamento: .6 }[tela] || 1;
     $('[data-etapas]').innerHTML = e.map((t, i) => `<li class="${i < n ? 'is-feita' : i === n ? 'is-atual' : ''}"${i === n ? ' aria-current="step"' : ''}><i>${i < n ? '' : i + 1}</i>${t}</li>`).join('');
     $('[data-etapas]').hidden = n === 9; $('[data-barra]').style.width = n === 9 ? '100%' : ((Math.min(n, e.length - 1) + parte) / e.length) * 100 + '%';
   }
@@ -150,6 +150,7 @@
     if (s.t === 'numeros' && !(st.sel[s.i] === 'celular' && st.cel.porta)) s.t = 'produto';
     if (s.t === 'produto' && !st.sel[s.i]) s.t = 'servicos';
     if (s.t === 'servicos' && !st.disp.celular) s.t = 'endereco';
+    if (s.t === 'unidade' && !st.unid) s.t = st.disp.celular ? 'servicos' : 'endereco';
     if (['resumo', 'contato', 'dados', 'pagamento', 'fim'].includes(s.t) && !itens().length) s.t = 'endereco';
     if (s.t === 'pagamento' && !tem('internet')) s.t = 'resumo';
     st.idx = s.i || 0; st.editando = false; mostra(s.t, { volta: true, empurra: false });
@@ -295,7 +296,7 @@
     async liga(el) {
       const li = $$('li', el), vale = () => tela === 'consulta' && li[0].isConnected, lupa = $('.cons__lupa', el), pino = $('.cons__pino', el);
       DY.definirPlanos({ uf: st.end.uf }); DY.salvarLocal(st.end.uf, st.end.cidade);
-      const f = DY.consultarViabilidade(st.end.cep, st.end.numero); let tl;
+      const f = DY.consultarCobertura(st.end.cep, st.end.numero); let tl;
       if (gs) {
         const w = $('.cons__m', el).offsetWidth, x = (p) => w * p;
         gs.set(pino, { autoAlpha: 0, y: -160 }); gs.set(lupa, { x: -x(.3), y: -30 });
@@ -303,14 +304,15 @@
           .to(lupa, { autoAlpha: 0, scale: 1.8, duration: .3 }).to(pino, { autoAlpha: 1, y: 0, duration: .55, ease: 'bounce.out' }, '<.05');
       } else lupa.style.display = 'none';
       const bate = (n) => { if (li[n]) li[n].className = 'is-ok'; };
-      li[0].className = 'is-ja'; await espera(1250); bate(0); li[1].className = 'is-ja'; st.fibra = await f; await espera(1000); bate(1); li[2].className = 'is-ja'; await espera(1000); bate(2);
+      li[0].className = 'is-ja'; await espera(1250); bate(0); li[1].className = 'is-ja'; const cob = await f; st.fibra = cob.r; st.unid = cob.unid; await espera(1000); bate(1); li[2].className = 'is-ja'; await espera(1000); bate(2);
       if (tl) await Promise.race([tl.then(), espera(1500)]); if (!vale()) return;
       $('.cons', el).classList.add('is-achou'); $('[data-ct]', el).textContent = 'Achamos o seu endereço!'; if (gs) { gs.to(pino, { y: -26, scale: .72, duration: .4 }); confete($('.cons__m', el)); }
       await espera(1500); if (!vale()) return;
       st.disp = { internet: st.fibra, celular: 'sim', energia: E.atende(st.end.uf) ? 'sim' : 'nao' };
       st.sel = ORDEM.filter((s) => st.sel.includes(s) && st.disp[s] !== 'nao');
       if (st.opcaoUrl) { const i = pNet().opcoes.findIndex((o) => o.nome === st.opcaoUrl); st.net.op = Math.max(0, i); st.opcaoUrl = ''; }
-      mostra('servicos');
+      if (st.unid) { const k = st.end.cep + '|' + st.end.numero; if (st.un.k !== k) st.un = { v: '', ap: '', outro: '', busca: '', k }; unPrepara(); }
+      mostra(st.unid ? 'unidade' : 'servicos');
     },
   };
   // papelzinho colorido: só no "Achamos" e no pedido pronto
@@ -320,6 +322,83 @@
     for (let i = 0; i < 26; i++) { const p = document.createElement('i'); p.style.background = cor[i % 5]; cx.appendChild(p); const a = Math.PI * 2 * Math.random(), d = 90 + Math.random() * 150; gs.fromTo(p, { x: 0, y: 0, scale: 0, rotate: 0 }, { x: Math.cos(a) * d * 1.3, y: Math.sin(a) * d - 30, scale: 1, rotate: 360 * Math.random(), duration: .8, ease: 'power3.out' }); gs.to(p, { y: '+=90', autoAlpha: 0, duration: .8, delay: .6, ease: 'power1.in' }); }
     setTimeout(() => cx.remove(), 1600);
   }
+
+  /* ========== 2b. UNIDADE (04/12) ==========
+     Quando a base conhece os complementos do endereço (condomínio, prédio, casas no mesmo número),
+     o cliente escolhe o seu: o bloco e depois digita o apartamento, ou a casa/sobrado/loja.
+     "Não está na lista" abre um campo livre. O resultado vai em st.end.comp (pedido e painel). */
+  const SEM = '__sem', OUTRO = '__outro';
+  const unOp = () => (st.unid ? st.unid.lista.find((o) => o.nome === st.un.v) : null);
+  const unPredio = () => !!st.unid && st.unid.lista.length > 0 && st.unid.lista.every((o) => o.ap);
+  function unPrepara() {
+    const u = st.un, l = st.unid.lista, c = semAcento(st.end.comp || '');
+    if (u.v && (u.v === SEM || u.v === OUTRO || l.some((o) => o.nome === u.v))) return;
+    Object.assign(u, { v: '', ap: '', outro: '', busca: '' });
+    const igual = c && l.find((o) => semAcento(o.nome) === c);
+    if (igual) u.v = igual.nome;
+    else if (l.length === 1 && l[0].ap && !st.unid.sem) u.v = l[0].nome;
+    else if (st.unid.muitas) { u.v = OUTRO; u.outro = st.end.comp || ''; }
+  }
+  function unComp() {
+    const u = st.un, o = unOp();
+    if (u.v === SEM) return '';
+    if (u.v === OUTRO) return u.outro.trim();
+    if (!o) return st.end.comp || '';
+    return o.ap ? `${o.nome}, Apartamento ${u.ap.trim()}` : o.nome;
+  }
+  const unOk = () => {
+    const u = st.un, o = unOp();
+    if (u.v === SEM) return true;
+    if (u.v === OUTRO) return u.outro.trim().length >= 1 || (st.unid.muitas && st.unid.sem);
+    return !!o && (!o.ap || !!u.ap.trim());
+  };
+  T.unidade = {
+    html() {
+      const un = st.unid, l = un.lista, pr = unPredio(), e = st.end, muitos = l.length > 24, u = st.un;
+      const t = pr ? 'Em qual bloco você mora?' : un.muitas ? 'Qual é o complemento?' : 'Qual é o seu imóvel?';
+      const s = pr ? 'Esse endereço é um condomínio. Escolha o bloco e escreva o número do apartamento.'
+        : un.muitas ? 'Esse endereço tem muitos imóveis. Escreva o seu, do jeito que aparece na conta de luz.'
+          : 'Nesse número tem mais de um imóvel. Escolha o seu, para a instalação chegar no lugar certo.';
+      const bt = (v, txt, cls = '') => `<button type="button" role="radio" class="un__o${cls}" aria-checked="${u.v === v}" data-un="${esc(v)}">${esc(txt)}</button>`;
+      const ex = l.length ? l[Math.min(1, l.length - 1)].nome : '';
+      return `${cab(t, s, { img: pr ? '/img/3d-g/predio.webp' : '/img/3d-g/casa.webp' })}
+      <p class="un__end"><b>${esc(e.logradouro)}, ${esc(e.numero)}</b><span>${esc([e.bairro, e.cidade && `${e.cidade}/${e.uf}`].filter(Boolean).join(' · '))}</span></p>
+      ${l.length ? `<section class="bl"><h2>${pr ? 'Escolha o bloco' : 'Escolha o seu'}</h2>
+        ${muitos ? `<div class="cp un__busca" data-cp="unb"><label class="cp__c"><input id="f-unb" placeholder=" " autocomplete="off" inputmode="search" value="${esc(u.busca)}"><span>Procurar (ex.: ${esc(ex)})</span></label></div>` : ''}
+        <div class="un" role="radiogroup" aria-label="${pr ? 'Bloco' : 'Imóvel'}" data-unl>${l.map((o) => bt(o.nome, o.nome)).join('')}${un.sem ? bt(SEM, 'Sem complemento', ' un__o--x') : ''}${bt(OUTRO, 'Não está na lista', ' un__o--x')}</div></section>` : ''}
+      <div class="un__cp" data-unap hidden>${campo('unap', 'Número do apartamento', 'maxlength="8" autocomplete="off" enterkeyhint="done"', u.ap, 'Só o número. Ex.: 101')}</div>
+      <div class="un__cp" data-unout hidden>${campo('unout', un.muitas ? 'Complemento' : 'Escreva o complemento', 'maxlength="40" autocomplete="address-line2" enterkeyhint="done"', u.outro, 'Ex.: Casa 3, ou Bloco B, apartamento 204')}</div>
+      <p class="nota">Isso ajuda o técnico a chegar no lugar certo. Se tiver dúvida, a equipe confere com você no WhatsApp.</p>`;
+    },
+    bt: () => 'Continuar', pode: unOk,
+    ir() { st.end.comp = unComp(); mostra('servicos'); },
+    liga(el) {
+      const u = st.un, lst = $('[data-unl]', el), ap = $('[data-unap]', el), out = $('[data-unout]', el);
+      const mostraCampos = (foco) => {
+        const o = unOp(); ap.hidden = !(o && o.ap); out.hidden = u.v !== OUTRO;
+        if (foco) { const i = !ap.hidden ? $('#f-unap') : !out.hidden ? $('#f-unout') : null; if (i) { i.focus({ preventScroll: true }); rola(i); } }
+        botao();
+      };
+      if (lst) lst.addEventListener('click', (x) => {
+        const b = x.target.closest('[data-un]'); if (!b) return;
+        u.v = b.dataset.un; $$('[data-un]', lst).forEach((y) => y.setAttribute('aria-checked', y === b));
+        if (gs) gs.fromTo(b, { scale: .94 }, { scale: 1, duration: .4, ease: 'back.out(3)', clearProps: 'all' });
+        mostraCampos(true);
+      });
+      liga('unap', { masc: (v) => v.replace(/[^0-9a-z\- ]/gi, '').toUpperCase().slice(0, 8), val: (v) => (v.trim() ? '' : 'Escreva o número do apartamento.'), guarda: (v) => (u.ap = v) });
+      liga('unout', { val: (v) => (v.trim() || (st.unid.muitas && st.unid.sem) ? '' : 'Escreva o complemento.'), guarda: (v) => (u.outro = v) });
+      const busca = $('#f-unb');
+      if (busca) {
+        const filtra = () => {
+          u.busca = busca.value; const t = semAcento(busca.value).trim().split(/\s+/).filter(Boolean);
+          $$('[data-un]', lst).forEach((b) => { const n = semAcento(b.textContent).split(/[\s,]+/); b.hidden = !!t.length && !b.classList.contains('un__o--x') && !t.every((w) => n.some((p) => p.startsWith(w))); });
+        };
+        busca.addEventListener('input', filtra); filtra();
+      }
+      [$('#f-unap'), $('#f-unout')].forEach((i) => i && i.addEventListener('keydown', (x) => { if (x.key === 'Enter') { x.preventDefault(); acao(); } }));
+      mostraCampos(false);
+    },
+  };
 
   /* ========== 3. SERVIÇOS ========== */
   T.servicos = {

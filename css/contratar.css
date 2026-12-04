@@ -231,3 +231,14 @@ h1 { font-weight: 400; font-size: var(--f-h2); line-height: 1.04; letter-spacing
 .rs__g .rs__tm { text-align: center; } .rs__g .rs__tm .rs__tt { flex-direction: column; align-items: center; justify-content: center; gap: 2px; } .rs__g .rs__tm .rs__tt span { white-space: normal; }
 .rs__a button { min-height: 44px; padding: 0 18px; border-radius: 99px; background: rgb(255 255 255 / .7); text-decoration: none; }
 
+
+/* ===== 04/12: unidade (bloco, casa, sobrado) quando a base conhece os complementos do endereço ===== */
+.un__end { display: grid; gap: 2px; margin: 0 0 22px; padding: 14px 18px; border-radius: 18px; background: #e3efe8; line-height: 1.35; } .un__end span { font-size: 16px; color: #39493f; }
+.un { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.un__o { min-height: 60px; padding: 10px 14px; border: 2.5px solid #e6e4db; border-radius: 18px; background: #fff; font-weight: 600; font-size: 17px; line-height: 1.2; transition: border-color .2s, background .2s; }
+.un__o[aria-checked=true] { border-color: var(--marca); background: #e8f2ec; }
+.un__o--x { grid-column: span 2; border-style: dashed; font-weight: 500; color: #39493f; }
+.un__o[hidden] { display: none; }
+.un__busca { margin-bottom: 14px; }
+.un__cp { margin-top: 22px; max-width: 520px; }
+@media (max-width: 619px) { .un { grid-template-columns: 1fr 1fr; } .un__o--x { grid-column: 1 / -1; } }

@@ -100,14 +100,27 @@
   };
 
   /* Viabilidade de fibra → 'sim' | 'nao' | 'talvez'. Supabase (quando ligado) ou a base da Hostinger (/api/cobertura) */
-  DY.consultarViabilidade = async function (cep, numero) {
-    try {
-      const r = DY.config.supabaseUrl
-        ? await sb('rpc/consultar_viabilidade_fibra', { p_cep: so(cep), p_numero: String(numero) })
-        : (await api('cobertura?cep=' + so(cep) + '&numero=' + encodeURIComponent(String(numero)))).r;
-      return r === 'sim' || r === 'nao' ? r : 'talvez';
-    } catch (e) { return 'talvez'; } // sem banco ou fora do ar: a fibra fica "a confirmar" no WhatsApp
+  /* DY.consultarCobertura → { r, unid }. unid (só quando a base conhece os complementos do endereço):
+     { sem: true se também existe o imóvel sem complemento, muitas: true se são muitas (campo livre),
+       lista: [{ nome: 'Bloco 1', ap: true (prédio: o cliente digita o apartamento) }, ...] } */
+  const unidades = (u) => {
+    if (!u || typeof u !== 'object') return null;
+    const lista = (Array.isArray(u.u) ? u.u : []).filter((x) => Array.isArray(x) && typeof x[0] === 'string' && x[0].trim()).slice(0, 300).map((x) => ({ nome: x[0].trim().slice(0, 60), ap: x[1] === 1 }));
+    if (!lista.length && !u.m) return null;
+    return { sem: u.s === 1, muitas: !!u.m && !lista.length, lista };
   };
+  DY.consultarCobertura = async function (cep, numero) {
+    try {
+      if (DY.config.supabaseUrl) {
+        const r = await sb('rpc/consultar_viabilidade_fibra', { p_cep: so(cep), p_numero: String(numero) });
+        return { r: r === 'sim' || r === 'nao' ? r : 'talvez', unid: null };
+      }
+      const j = await api('cobertura?cep=' + so(cep) + '&numero=' + encodeURIComponent(String(numero)));
+      const r = j && (j.r === 'sim' || j.r === 'nao') ? j.r : 'talvez';
+      return { r, unid: r === 'sim' ? unidades(j.u) : null };
+    } catch (e) { return { r: 'talvez', unid: null }; } // sem banco ou fora do ar: a fibra fica "a confirmar" no WhatsApp
+  };
+  DY.consultarViabilidade = async (cep, numero) => (await DY.consultarCobertura(cep, numero)).r;
 
   /* Pedido: grava e atualiza pelo id. Supabase (quando ligado) ou o banco da Hostinger (/api/pedido) */
   DY.salvarPedido = async function (pedido) {
