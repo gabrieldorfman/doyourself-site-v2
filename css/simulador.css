@@ -37,7 +37,7 @@
   .en-regua { grid-template-columns: 1fr; }
 }
 @media (max-width: 619px) {
-  .en-regua { padding: 26px 20px; margin-top: 28px; border-radius: 28px; } .en-contas { height: 220px; gap: 12px; } .en-conta i { left: 14px; top: 16px; } .en-res { gap: 10px; } .en-res div { padding: 14px 12px; } .en-res dd { font-size: 18px; } .en-conta { padding: 14px 12px; } .en-conta b { font-size: 17px; } .en-res .is-cb { grid-column: 1 / -1; } .en-res:has(> :nth-child(4)) > :nth-child(3) { grid-column: 1 / -1; } .en-regua__b { flex-direction: column; } .en-regua__b .bt { width: 100%; }
+  .en-regua { padding: 26px 20px; margin-top: 28px; border-radius: 28px; } .en-contas { height: 220px; gap: 12px; } .en-conta i { left: 14px; top: 16px; } .en-res { gap: 10px; } .en-res div { padding: 14px 12px; } .en-res dd { font-size: 18px; } .en-conta { padding: 14px 12px; } .en-conta b { font-size: 17px; } .en-res .is-cb { grid-column: 1 / -1; } .en-res:has(> :nth-child(4)) > :nth-child(3) { grid-column: 1 / -1; } .en-regua__b { flex-direction: column; } .en-regua__b .bt { width: 100%; flex: 0 0 auto; min-height: 54px; }
   .en-regua__v { padding: 4px 12px 4px 16px; border-radius: 18px; }
   .en-regua__v input { height: 58px; font-size: 40px; }
 }

@@ -44,7 +44,7 @@ main > section.dy > .cx { height: auto; display: block; }
 .bt--luz { background: var(--luz); color: #fff; } .bt--net { background: var(--net); color: #fff; } .bt--cel { background: var(--cel); color: #fff; }
 .bt--marca { background: var(--marca); color: #fff; } .bt--ouro { background: var(--ouro); color: #2b2005; }
 .bt--linha { background: transparent; color: var(--tinta); border-color: color-mix(in oklab, var(--tinta) 25%, transparent); }
-@media (max-width: 619px) { .botoes .bt { flex: 1 1 100%; } }
+@media (max-width: 619px) { .botoes .bt { flex: 1 0 100%; } }
 
 /* ---------- objetos 3D soltos (fundo transparente, podem sair da borda) ---------- */
 /* a sombra fica na imagem, e não no .obj que flutua: assim ela não é redesenhada a cada quadro */
