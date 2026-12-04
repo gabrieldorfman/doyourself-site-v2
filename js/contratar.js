@@ -370,7 +370,7 @@
     const acaba = () => { passa(); some(); const h = $('h1', m); if (h) h.focus({ preventScroll: true }); };
     const foca = (k) => { const b = $('.cort__bt', qs[k]); if (b) b.focus({ preventScroll: true }); };
     cortOn = some;
-    if (!gs) { let k = 0; const vez = () => { if (k >= qs.length) return acaba(); qs.forEach((e, j) => (e.hidden = j !== k)); const [, , , dur, pa] = l[k]; k++; if (pa) foca(k - 1); else tm = setTimeout(vez, dur * 1000); }; x.onclick = () => { clearTimeout(tm); vez(); }; return vez(); }
+    if (!gs) { let k = 0; const vez = () => { if (k >= qs.length) return acaba(); qs.forEach((e, j) => (e.hidden = j !== k)); const [, , , dur, pa] = l[k]; k++; if (pa) foca(k - 1); else tm = setTimeout(vez, dur * 1000); }; x.onclick = (e) => { if (l[k - 1] && l[k - 1][4] && !e.target.closest('.cort__bt')) return; clearTimeout(tm); vez(); }; return vez(); }
     gs.set(x, { clearProps: 'all' }); tl = gs.timeline({ onComplete: acaba }); let t = 0; const fx = [];
     qs.forEach((e, k) => {
       const [, , tipo, dur, pa] = l[k], o = $('.cort__o', e), ck = o && $('.ck', o);
@@ -394,10 +394,12 @@
       fx.push([t, pa ? t + pa : 0, t + dur]); t += dur;
     });
     tl.call(passa, null, t - .1).to(x, { yPercent: -100, duration: .5, ease: 'power3.inOut' }, t);
-    x.onclick = () => {
-      if (tl.paused()) return tl.play();
+    // nas telas com o botão "Continuar", só o botão passa adiante (um toque fora dele não faz nada)
+    x.onclick = (e) => {
+      const bt = e.target.closest('.cort__bt');
+      if (tl.paused()) return bt ? tl.play() : undefined;
       const now = tl.time(), k = fx.findIndex(([ini, , fim]) => now >= ini && now < fim); if (k < 0) return;
-      const [, pa, fim] = fx[k]; if (pa && now < pa) { tl.pause(pa + .002); return foca(k); }
+      const [, pa, fim] = fx[k]; if (pa && !bt) return; if (pa && now < pa) { tl.time(pa + .002, false); return tl.play(); }
       tl.time(Math.min(fim, t - .12), false);
     };
   }

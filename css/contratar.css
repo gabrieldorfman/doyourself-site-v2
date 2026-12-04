@@ -227,3 +227,7 @@ h1 { font-weight: 400; font-size: var(--f-h2); line-height: 1.04; letter-spacing
 .lado .rs__av { font-size: 14px; } .lado .rs__gt { font-size: 12px; } .lado .rs__g--tel { margin-top: 12px; padding-top: 10px; }
 @media (min-width: 1124px) { [data-t=resumo] .rs__tot { padding: 0; background: none; } [data-t=resumo] .rs__tot .rs__cb { margin-top: 0; } }
 @media (max-width: 619px) { .nf__tot span { font-size: 16px; } .nf__tot b { font-size: 22px; } }
+/* 03/12 (4): total de internet e celular centralizado; Alterar e Remover com fundo, como no celular */
+.rs__g .rs__tm { text-align: center; } .rs__g .rs__tm .rs__tt { flex-direction: column; align-items: center; justify-content: center; gap: 2px; } .rs__g .rs__tm .rs__tt span { white-space: normal; }
+.rs__a button { min-height: 44px; padding: 0 18px; border-radius: 99px; background: rgb(255 255 255 / .7); text-decoration: none; }
+
