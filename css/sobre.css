@@ -60,3 +60,24 @@
 /* revisão 02/12 */
 .so-sv__b { text-wrap: balance; line-height: 1.3; }
 @media (max-width: 619px) { .so-sv__b { font-size: 14.5px; padding: 7px 13px; } }
+
+/* contato e redes (04/12) */
+.so-ct { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.so-ct a { --c: var(--marca); display: flex; flex-direction: column; gap: 18px; height: 100%; padding: 26px 24px; border-radius: var(--raio); background: #fff; border: 1px solid #ebe9e0; color: var(--tinta); text-decoration: none; transition: transform .25s, box-shadow .25s; }
+.so-ct a:hover { transform: translateY(-3px); box-shadow: 0 22px 44px -26px rgb(20 30 25 / .45); }
+.so-ct i { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 18px; background: var(--c); color: #fff; }
+.so-ct svg { width: 28px; height: 28px; } .so-ct .l { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; } .so-ct .f { fill: currentColor; }
+.so-ct span { display: grid; gap: 4px; min-width: 0; }
+.so-ct small { font: 600 var(--f-nota)/1.2 var(--font-text); color: var(--cinza); }
+.so-ct b { font-size: var(--f-h3); line-height: 1.2; overflow-wrap: anywhere; }
+.so-ct em { font-style: normal; font-size: var(--f-txt); color: var(--cinza); }
+.so-ct__zap { --c: #1fa855 !important; } .so-ct__fb { --c: #1877f2 !important; } .so-ct__mail { --c: var(--marca) !important; }
+.so-ct__ig i { background: linear-gradient(45deg, #f6b13b, #e1306c 50%, #833ab4); }
+@media (min-width: 1280px) { .so-ct { grid-template-columns: 1fr 1fr 1fr 1.3fr; } .so-ct__mail b { font-size: 19px; overflow-wrap: normal; } }
+@media (max-width: 1279px) { .so-ct { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 619px) {
+  .so-ct { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .so-ct a { flex-direction: row; align-items: center; gap: 16px; padding: 18px; }
+  .so-ct i { width: 52px; height: 52px; border-radius: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .so-ct a { transition: none; } .so-ct a:hover { transform: none; } }
