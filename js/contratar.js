@@ -783,7 +783,10 @@
         <section class="fim__s"><h2>Pedido feito. E agora?</h2><ol class="fim__p">${passo.map(([t, s, im], i) => `<li><i aria-hidden="true">${i + 1}</i><div><b>${t}</b><span>${s}</span>${i ? '' : bt}</div><img src="/img/3d-g/${im}.webp" alt=""></li>`).join('')}</ol></section></div><p class="fim__h"><a class="link" href="/">Voltar para o início</a></p>`;
     },
     liga(el) {
-      $('[data-copia]', el).addEventListener('click', async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(T.fim.msg); b.textContent = 'Mensagem copiada'; } catch (x) { b.textContent = 'Não deu para copiar. Use o botão verde.'; } });
+      // 04/12: avisa o painel que o cliente tocou em enviar (ou copiou a mensagem), para a equipe saber quem já mandou
+      const avisa = (etapa) => { if (st.salvo && st.zap !== 'whatsapp') { st.zap = etapa; DY.salvarPedido({ ...montaPedido(), etapa }); } };
+      $$('.bt--zap', el).forEach((b) => b.addEventListener('click', () => avisa('whatsapp')));
+      $('[data-copia]', el).addEventListener('click', async (e) => { const b = e.currentTarget; avisa('copiou'); try { await navigator.clipboard.writeText(T.fim.msg); b.textContent = 'Mensagem copiada'; } catch (x) { b.textContent = 'Não deu para copiar. Use o botão verde.'; } });
       contaAte($('[data-cbt]', el), soma(itens(), (i) => i.cashback));
       const li = $$('.fim__p li', el); if (gs && 'IntersectionObserver' in window) { gs.set(li, { x: 40, autoAlpha: 0 }); const ob = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { ob.unobserve(e.target); gs.to(e.target, { x: 0, autoAlpha: 1, duration: .5, ease: 'power3.out', clearProps: 'all' }); } }), { threshold: .2 }); li.forEach((x) => ob.observe(x)); }
     },
