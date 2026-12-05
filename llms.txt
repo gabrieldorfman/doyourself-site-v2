@@ -1,0 +1,89 @@
+# Do Yourself
+
+> A Do Yourself é uma marca digital que vende, pelo site e com atendimento por pessoas no WhatsApp, três serviços: desconto na conta de luz (energia solar por assinatura), internet fibra e planos de celular para empresas. O diferencial é o Cashback: parte do valor volta para o cliente uma vez, via PIX na sua conta bancária, depois que o contrato é concluído.
+
+- Sede: Curitiba – PR, Brasil. Atendemos o Brasil inteiro: energia e celular em todos os estados, e internet fibra em 301 cidades de 27 estados (lista em https://doyourself.digital/cobertura).
+- WhatsApp oficial: (41) 99502-2321 (https://wa.me/5541995022321). E-mail: contato@doyourself.digital.
+- Instagram e Facebook: @doyourself.digital.
+- Como contratar: consulte o CEP no site (ou chame no WhatsApp), escolha os serviços e envie o pedido. A equipe confere a viabilidade e o crédito, agenda a instalação e o cliente faz a biometria por um link. Nada é cobrado na hora; a primeira fatura vem cerca de 30 dias depois.
+- Cashback (pago uma vez, em até 7 dias depois que o contrato é concluído): internet fibra e internet sem fio 4G = 50% de uma mensalidade; celular = 100% de uma mensalidade por linha; energia = 10% da nova conta de luz. No combo, os valores se somam.
+- Energia: até 30% de desconto na conta de luz (contas a partir de R$ 500), sem instalar placas no imóvel.
+- Internet fibra: planos de 500 a 2.000 Mega para casa e empresa, instalação gratuita em até 48 horas. Preços e ofertas mudam por estado e ficam nas páginas de cada plano.
+- Celular: só para CNPJ e MEI, com portabilidade gratuita.
+
+## Páginas principais
+
+- [Início](https://doyourself.digital/): Conta de luz até 30% menor, internet fibra de até 1.000 Mega e planos de celular para empresas. Contrate pelo site e receba parte do valor de volta via PIX!
+
+## Energia (desconto na conta de luz)
+
+- [Energia solar por assinatura](https://doyourself.digital/energia): Você recebe créditos de energia solar de uma usina parceira e paga menos na conta, sem instalar nada no imóvel. E ainda recebe 10% de Cashback.
+- [Energia por assinatura para comércios](https://doyourself.digital/energia/comercio): Para lojas, restaurantes, clínicas e escritórios: créditos de energia solar com desconto, sem instalar nada no imóvel.
+- [Energia por assinatura para condomínios](https://doyourself.digital/energia/condominio): Energia solar por assinatura para elevadores, iluminação e bombas do condomínio, sem obra e sem investimento.
+- [Energia por assinatura para empresas](https://doyourself.digital/energia/empresas): Para empresas com conta de luz alta: desconto na energia sem investimento, sem obra e sem mudar de distribuidora.
+- [Simulador de economia na conta de luz](https://doyourself.digital/energia/simulador): Informe o valor médio da sua conta e veja a economia por mês, por ano e o Cashback via PIX.
+
+## Internet fibra e internet sem fio
+
+- [Internet fibra para casa e empresa](https://doyourself.digital/internet): Planos para CPF e CNPJ com a fibra até dentro do imóvel, instalação grátis e Cashback via PIX. Onde a fibra ainda não chega, tem o WTTx.
+- [Internet fibra para casa com Cashback via PIX](https://doyourself.digital/internet/casa): Planos de internet fibra para casa de 500 a 1.000 Mega, com fibra até dentro de casa, modem Wi-Fi sem custo, instalação grátis em até 48 horas e metade de uma mensalidade de volta via PIX.
+- [Internet fibra 1.000 Mega](https://doyourself.digital/internet/casa/1000-mega): Upload de 500 Mega e modem Wi-Fi 6 incluso. Se quiser, junte o Paramount+ ou a HBO Max ao plano.
+- [Internet fibra 2.000 Mega](https://doyourself.digital/internet/casa/2000-mega): HBO Max, Paramount+, Globoplay e Looke inclusos, com upload de 1.000 Mega e Wi-Fi 7 para até 200 dispositivos.
+- [Internet fibra 500 Mega](https://doyourself.digital/internet/casa/500-mega): Só internet, sem franquia, com upload de 250 Mega, Wi-Fi 5 e a fibra até dentro de casa.
+- [Internet fibra 600 Mega](https://doyourself.digital/internet/casa/600-mega): Escolha um streaming incluso, com upload de 300 Mega, Wi-Fi 5 e sem franquia.
+- [Internet fibra 800 Mega](https://doyourself.digital/internet/casa/800-mega): Vídeos sem anúncio e música em segundo plano, com upload de 400 Mega, Wi-Fi 5 e sem franquia.
+- [Internet fibra para empresa](https://doyourself.digital/internet/empresa): Fibra até dentro da empresa, instalação grátis, atendimento humano 24 horas e metade de uma mensalidade de volta via PIX.
+- [Internet fibra 1.000 Mega para empresa](https://doyourself.digital/internet/empresa/1000-mega): Fibra no CNPJ com 500 Mega de upload, Wi-Fi 6, gestão de equipe externa e antivírus inclusos.
+- [Internet fibra 500 Mega para empresa](https://doyourself.digital/internet/empresa/500-mega): Fibra no CNPJ com 250 Mega de upload e Wi-Fi 5, para pequenos negócios e MEI.
+- [Internet fibra 600 Mega para empresa](https://doyourself.digital/internet/empresa/600-mega): Fibra no CNPJ com 300 Mega de upload, Wi-Fi 5 e antivírus incluso, para lojas e escritórios.
+- [Internet fibra para jogar](https://doyourself.digital/internet/gamer): Internet fibra para jogar: 1.000 Mega com Wi-Fi 6, 500 Mega de upload e Cashback via PIX na sua conta bancária.
+- [Internet fibra para home office](https://doyourself.digital/internet/home-office): Fibra até dentro de casa, upload de 50% da velocidade para videochamadas e a VPN da empresa funcionando normalmente.
+- [Internet fibra com streaming](https://doyourself.digital/internet/streaming): No 600 Mega, você escolhe Paramount+ ou Globoplay. No 800 Mega, vem o YouTube Premium. No 1.000 Mega, Paramount+ ou HBO Max.
+- [Wi-Fi 5, Wi-Fi 6 e Wi-Fi 7](https://doyourself.digital/internet/wi-fi): Entenda o que muda em cada tecnologia, qual modem vem em cada plano e como deixar o sinal mais forte em casa.
+- [WTTx: internet sem fio para empresas](https://doyourself.digital/internet/wttx): Internet sem fio com modem próprio e franquias de 40 a 500 GB, para empresas fora da área de fibra, eventos ou como internet de reserva.
+
+## Celular para empresas (CNPJ e MEI)
+
+- [Planos de celular para CNPJ](https://doyourself.digital/celular): Ligações ilimitadas para todo o Brasil, de 1 a 5.000 linhas, com 100% de uma mensalidade de volta via PIX por linha.
+- [Celular para MEI](https://doyourself.digital/celular/mei): Planos de até R$ 100 por linha, com ligações ilimitadas e 100% de uma mensalidade de volta via PIX por linha.
+- [Portabilidade de celular para empresas](https://doyourself.digital/celular/portabilidade): Mantenha os números que os seus clientes já conhecem e passe a ter Cashback via PIX em cada linha.
+
+## Combo e Cashback
+
+- [Como funciona o Cashback](https://doyourself.digital/cashback): Receba parte do que você paga, via PIX: 10% na energia, 50% na internet e 100% no celular. Pago uma vez, em até 7 dias.
+- [Combo de luz, internet e celular](https://doyourself.digital/combo): Contrate mais de um serviço com a Do Yourself e receba o Cashback de cada um via PIX, com um único atendimento para tudo.
+
+## Aplicativos de streaming nos planos
+
+- [Aplicativos inclusos nos planos](https://doyourself.digital/aplicativos): Paramount+, Globoplay, YouTube Premium e HBO Max, além de audiolivros, cursos online e revistas digitais.
+- [Como entrar nos aplicativos](https://doyourself.digital/aplicativos/como-entrar): Escolha o aplicativo e veja o passo a passo para ativar com o seu CPF, depois do e-mail de boas-vindas.
+- [Globoplay incluso na internet](https://doyourself.digital/aplicativos/globoplay): Novelas, séries, filmes e a TV Globo ao vivo, com o Globoplay incluso no plano de 600 Mega.
+- [HBO Max inclusa na internet](https://doyourself.digital/aplicativos/hbo-max): Séries, filmes e produções originais: a HBO Max é uma das opções do plano de 1.000 Mega.
+- [Paramount+ incluso na internet](https://doyourself.digital/aplicativos/paramount): Filmes, séries e esportes ao vivo: o Paramount+ é uma das opções dos planos de 600 e 1.000 Mega.
+- [YouTube Premium incluso na internet](https://doyourself.digital/aplicativos/youtube): Vídeos sem anúncio e música com a tela bloqueada: o YouTube Premium vem no plano de 800 Mega.
+
+## Ajuda
+
+- [Central de ajuda](https://doyourself.digital/ajuda): Escreva a sua dúvida e veja a resposta na hora. Se preferir, fale com uma pessoa no WhatsApp, 24 horas.
+- [Como fazer a biometria](https://doyourself.digital/ajuda/biometria): A biometria confirma que é você mesmo quem está contratando a internet ou a energia. Leva poucos minutos e é feita pelo celular.
+- [A câmera não abre na biometria? Veja como liberar](https://doyourself.digital/ajuda/biometria/camera): Passo a passo para liberar a câmera no Chrome, no Android e no iPhone, e terminar a biometria.
+- [Ajuda com o celular empresarial](https://doyourself.digital/ajuda/celular): O chip chegou, ficou sem sinal ou quer usar o 5G? Veja o passo a passo da linha da sua empresa.
+- [Ajuda com a energia por assinatura](https://doyourself.digital/ajuda/energia): Como ler a conta, quando o desconto começa e como funciona o Cashback da energia.
+- [Ajuda com a internet fibra](https://doyourself.digital/ajuda/internet): Sem internet, lenta ou com o Wi-Fi fraco? Siga os passos e resolva, quase sempre, em poucos minutos.
+- [Suporte 24 horas](https://doyourself.digital/ajuda/suporte): Problema na internet, dúvida na conta ou ajuda com um aplicativo: uma pessoa atende você no WhatsApp, a qualquer hora.
+
+## Empresa, contato e cobertura
+
+- [Cobertura: internet fibra em 301 cidades, energia e celular no Brasil](https://doyourself.digital/cobertura): Veja onde a Do Yourself atende: internet fibra em 301 cidades, em todos os estados e no Distrito Federal, como Curitiba, São Paulo e Rio de Janeiro, e energia e celular no Brasil todo.
+- [Contato da Do Yourself: WhatsApp 24 horas](https://doyourself.digital/contato): Fale com a Do Yourself no WhatsApp (41) 9 9502-2321, 24 horas, ou pelo e-mail contato@doyourself.digital. Atendimento por pessoas para energia, internet e celular.
+- [Sobre a Do Yourself](https://doyourself.digital/sobre): A Do Yourself ajuda você a contratar energia, internet e celular com atendimento de gente, 24 horas, e Cashback via PIX na sua conta bancária.
+
+## Termos e privacidade
+
+- [Política de privacidade](https://doyourself.digital/privacidade): Como a Do Yourself coleta, usa e protege os seus dados. O texto completo desta página está sendo preparado.
+- [Termos de uso](https://doyourself.digital/termos): As regras de uso do site da Do Yourself. O texto completo desta página está sendo preparado.
+
+## Opcional
+
+- [Cidades com internet fibra](https://doyourself.digital/cobertura): 301 cidades em 27 estados, com páginas por cidade em https://doyourself.digital/cobertura/<uf>/<cidade>.
+- [Mapa do site (sitemap)](https://doyourself.digital/sitemap.xml)

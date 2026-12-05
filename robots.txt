@@ -1,4 +1,7 @@
+# Content Signals (contentsignals.org): o site pode aparecer em buscas e em respostas de IA
+# e pode ser usado para treinar IAs (ajuda a marca a ser conhecida pelos assistentes).
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Disallow: /contratar
 
