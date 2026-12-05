@@ -845,9 +845,29 @@
       const cep = String(st.end.cep || '').replace(/^(\d{5})(\d{3})$/, '$1-$2');
       const end = [st.end.cidade ? `Cidade: ${st.end.cidade} – ${st.end.uf}` : '', cep ? `CEP: ${cep}` : '', st.end.numero ? `Número do imóvel: ${sn() ? 'sem número' : st.end.numero}` : '', st.end.comp ? `Complemento: ${st.end.comp}` : ''].filter(Boolean);
       const sv = ORDEM.filter((s) => st.sel.includes(s) || st.ok[s]); // sempre energia, internet, celular
+      // cada serviço com o que a pessoa já marcou, mesmo que ainda não tenha clicado em adicionar
+      const linha = (s) => {
+        const d = [];
+        if (s === 'energia') {
+          if (st.luz.conta >= E.minimo) d.push(`conta de ${brl(st.luz.conta)}`);
+          if (st.luz.tit) d.push(st.luz.tit.toUpperCase());
+          return S[s].t + (d.length ? ', ' + d.join(', ') : '');
+        }
+        if (s === 'internet') {
+          let t = S[s].t;
+          if (st.net.id) { const p = pNet(), o = p.opcoes[opNet(p)]; t = `Internet fibra de ${mil(p.num)} Mega${o && o.nome !== 'Somente Internet' ? ' com ' + nomeOp(o) : ''}`; }
+          if (st.net.para) d.push(st.net.para === 'empresa' ? 'CNPJ' : 'CPF');
+          return t + (d.length ? ', ' + d.join(', ') : '');
+        }
+        let t = S[s].t;
+        if (st.cel.id) { t = `Plano de celular de ${pCel().gb} GB`; d.push(`${st.cel.n} ${st.cel.n > 1 ? 'linhas' : 'linha'}`); }
+        if (st.cel.tipo) d.push(st.cel.tipo === 'mei' ? 'MEI' : 'CNPJ');
+        if (st.cel.porta === true) d.push('com portabilidade'); else if (st.cel.porta === false) d.push('número novo');
+        return t + (d.length ? ', ' + d.join(', ') : '');
+      };
       return 'Olá!\nComecei um pedido no site da Do Yourself e quero terminar pelo WhatsApp.'
         + (end.length ? '\n\nMeu endereço:\n\n' + end.join('\n') : '')
-        + (sv.length ? '\n\nO que eu escolhi:\n\n' + (sv.length > 1 ? 'Combo\n' : '') + sv.map((s) => '- ' + S[s].t).join('\n') : '');
+        + (sv.length ? '\n\nO que eu escolhi:\n\n' + (sv.length > 1 ? 'Combo\n' : '') + sv.map((s) => '- ' + linha(s)).join('\n') : '');
     };
     const oferece = (motivo) => {
       if (!pode()) return false;
