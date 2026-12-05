@@ -41,7 +41,7 @@
      id (opcional): o número do pedido, usado como eventID no Meta para casar com o mesmo evento
      mandado pelo servidor (API de Conversões, em api/pedido.php) e não contar duas vezes. */
   var META = { whatsapp: 'Contact', inicio_contratacao: 'InitiateCheckout', pedido: 'Lead', cep: 'FindLocation' };
-  var META_PROPRIO = { etapa: 'EtapaContratar', saida_oferta: 'SaidaOferta', saida_whatsapp: 'SaidaWhatsApp' };
+  var META_PROPRIO = { etapa: 'EtapaContratar', saida_oferta: 'SaidaOferta', saida_whatsapp: 'SaidaWhatsApp', interesse: 'Interesse' };
   window.dyEvento = function (nome, dados, id) {
     if (!oficial || !aceitou()) return;
     liga();
@@ -58,6 +58,54 @@
     var a = e.target.closest && e.target.closest('a[href*="wa.me/"], a[href*="api.whatsapp.com"]');
     if (a) window.dyEvento('whatsapp', { pagina: location.pathname });
   }, true);
+
+  /* Interesse por serviço (05/12): dy_interesse { servico, acao: 'viu' | 'clicou' }, uma vez de cada por página.
+     - Na home: 'viu' quando a pessoa fica 3 s parada numa seção do serviço (não conta quem só passa rolando);
+       'clicou' quando aperta qualquer botão ou link dentro dela.
+     - Em todas as páginas: clique num link para a /cobertura conta como servico 'cobertura'. */
+  var SECOES = [
+    ['.svc--luz, .ata--luz', 'energia'],
+    ['.svc--net, .net-planos, .porque--net, .ata--net', 'internet'],
+    ['.svc--emp, .emp-planos, .porque--emp, .ata--emp', 'internet_empresa'],
+    ['.svc--wtx, .wtx-planos, .porque--wtx', 'wttx'],
+    ['.svc--cel, .cel-planos, .porque--cel, .ata--cel', 'celular'],
+    ['.combo, .ata--combo', 'combo']
+  ];
+  var feito = {};
+  function interesse(servico, acao) {
+    var k = servico + ':' + acao;
+    if (feito[k] || !window.dyEvento) return;
+    feito[k] = 1;
+    window.dyEvento('interesse', { servico: servico, acao: acao, pagina: location.pathname });
+  }
+  function secoes() {
+    var home = location.pathname === '/' || /^\/index(\.html)?$/.test(location.pathname);
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a, button');
+      if (!a) return;
+      if (/^\/cobertura(\/|\.html|$)/.test(a.getAttribute('href') || '')) interesse('cobertura', 'clicou');
+      if (!home) return;
+      for (var i = 0; i < SECOES.length; i++) if (a.closest(SECOES[i][0])) { interesse(SECOES[i][1], 'clicou'); break; }
+    }, true);
+    if (!home || !('IntersectionObserver' in window)) return;
+    // Conta só a seção que está no meio da tela (faixa central), parada por 3 s.
+    var tempo = [];
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        var el = en.target, i = +el.dataset.dyN;
+        clearTimeout(tempo[i]);
+        if (en.isIntersecting) tempo[i] = setTimeout(function () { interesse(el.dataset.dyServ, 'viu'); }, 3000);
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    var n = 0;
+    SECOES.forEach(function (p) {
+      [].forEach.call(document.querySelectorAll(p[0]), function (el) {
+        if (el.classList.contains('ata')) return; // cartão de atalho: só conta o clique
+        el.dataset.dyServ = p[1]; el.dataset.dyN = n++; io.observe(el);
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', secoes); else secoes();
 
   // O aviso de cookies avisa quando a pessoa aceita
   window.addEventListener('dy:cookies', function () { marca(); liga(); });
