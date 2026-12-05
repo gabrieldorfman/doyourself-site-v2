@@ -830,19 +830,24 @@
     const b = e.target.closest('[role=radio]'), d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!b || !d) return; e.preventDefault();
     const g = b.closest('[role=radiogroup]'), l = $$('[role=radio]', g).filter((x) => x.closest('[role=radiogroup]') === g); const n = l[(l.indexOf(b) + d + l.length) % l.length]; n.focus({ preventScroll: true }); n.click();
   });
-  /* Desistência (05/12): depois que o CEP foi consultado, se a pessoa parece estar saindo, o site oferece
-     terminar o pedido pelo WhatsApp, com o que ela já escolheu (sem nome, CPF, número da casa ou telefones).
-     Aparece no máximo uma vez por visita, só quando a pessoa vai embora: mouse saindo pelo alto para fechar a aba
-     (computador) ou o voltar do navegador que sairia do /contratar. O voltar entre as telas (ex.: corrigir o
-     endereço) não mostra nada. Nunca no "gerando" e no pedido pronto. (Decisão de 05/12; melhorar depois.) */
+  /* Desistência: depois que o CEP foi consultado, o site oferece terminar o pedido pelo WhatsApp, com o
+     endereço que a pessoa digitou (cidade/UF do CEP, CEP, número e complemento) e os serviços escolhidos.
+     Nunca nome, CPF/CNPJ, e-mail ou telefones. Aparece no máximo uma vez por visita, nunca no "gerando" e no
+     pedido pronto. Quando aparece (decisão do Gabriel, 05/12 à noite; antes era o mouse saindo pelo alto):
+     - ao fechar a aba ou o navegador: o navegador pergunta "Sair do site?" e, se a pessoa ficar, a janela aparece;
+     - parado 90 s na mesma tela (sem mexer o mouse, tocar, rolar ou digitar), em qualquer aparelho;
+     - o voltar do navegador que sairia do /contratar (o voltar entre as telas não mostra nada). */
   {
     const js = jan('sair');
     let visto = false; try { visto = sessionStorage.getItem('dy_sair') === '1'; } catch (e) { /* */ }
     const pode = () => !visto && !!st.cob && !['gerando', 'fim'].includes(tela) && !$$('dialog[open]').length && !cortOn;
     const texto = () => {
-      const l = itens(), esc1 = l.length ? l.map((i) => '- ' + i.titulo).join('\n') : st.sel.map((x) => '- ' + S[x].t).join('\n');
-      const onde = st.end.cidade ? `${st.end.cidade} – ${st.end.uf}` : (st.end.cep || '');
-      return 'Olá! Comecei um pedido no site da Do Yourself e quero terminar pelo WhatsApp.' + (onde ? `\nCidade: ${onde}` + (st.end.cep ? ` (CEP ${String(st.end.cep).replace(/^(\d{5})(\d{3})$/, '$1-$2')})` : '') : '') + (esc1 ? `\nO que eu escolhi:\n${esc1}` : '');
+      const cep = String(st.end.cep || '').replace(/^(\d{5})(\d{3})$/, '$1-$2');
+      const end = [st.end.cidade ? `Cidade: ${st.end.cidade} – ${st.end.uf}` : '', cep ? `CEP: ${cep}` : '', st.end.numero ? `Número do imóvel: ${sn() ? 'sem número' : st.end.numero}` : '', st.end.comp ? `Complemento: ${st.end.comp}` : ''].filter(Boolean);
+      const sv = ORDEM.filter((s) => st.sel.includes(s) || st.ok[s]); // sempre energia, internet, celular
+      return 'Olá!\nComecei um pedido no site da Do Yourself e quero terminar pelo WhatsApp.'
+        + (end.length ? '\n\nMeu endereço:\n\n' + end.join('\n') : '')
+        + (sv.length ? '\n\nO que eu escolhi:\n\n' + (sv.length > 1 ? 'Combo\n' : '') + sv.map((s) => '- ' + S[s].t).join('\n') : '');
     };
     const oferece = (motivo) => {
       if (!pode()) return false;
@@ -854,7 +859,17 @@
     };
     ofereceSair = oferece;
     $('[data-sair-zap]', js).addEventListener('click', () => { if (window.dyEvento) dyEvento('saida_whatsapp', { etapa: tela }); js.close(); });
-    document.addEventListener('mouseout', (e) => { if (!e.relatedTarget && e.clientY <= 0 && matchMedia('(hover: hover)').matches) oferece('mouse'); });
+    // fechar a aba/navegador: o navegador não deixa mostrar a nossa janela na saída, só o "Sair do site?" dele.
+    // Se a pessoa escolher ficar, a página continua viva e o timer mostra a janela do WhatsApp.
+    window.addEventListener('beforeunload', (e) => {
+      if (!pode()) return;
+      e.preventDefault(); e.returnValue = '';
+      setTimeout(() => oferece('fechar'), 300);
+    });
+    // parado 90 s na mesma tela (só conta com a página à vista)
+    let mexeu = Date.now();
+    ['pointermove', 'pointerdown', 'keydown', 'scroll', 'wheel', 'touchstart', 'input'].forEach((ev) => addEventListener(ev, () => { mexeu = Date.now(); }, { passive: true, capture: true }));
+    setInterval(() => { if (!document.hidden && Date.now() - mexeu >= 90000) { mexeu = Date.now(); oferece('parado'); } }, 5000);
   }
   $('[data-zap]').href = DY.linkWhatsApp('Olá! Estou contratando pelo site da Do Yourself e fiquei com uma dúvida.');
   mostra('endereco', { empurra: false });
