@@ -763,9 +763,12 @@
 
   /* ========== 9. PEDIDO ========== */
   function montaPedido() {
-    const l = itens(), utm = {}; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'gclid', 'fbclid'].forEach((k) => q.get(k) && (utm[k] = q.get(k)));
+    const l = itens(), utm = {}, og = (window.dyOrigem && window.dyOrigem()) || {};
+    // origem da visita (js/rastreio.js), e o que vier na própria URL do /contratar por cima
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'].forEach((k) => { const v = q.get(k) ? (/clid$/.test(k) ? 'sim' : q.get(k).slice(0, 100)) : og[k]; if (v) utm[k] = v; });
+    const visita = { entrada: og.entrada || '', ref: og.ref || '', chegou_em: og.t ? new Date(og.t).toISOString() : '', primeira_em: og.primeira ? new Date(og.primeira).toISOString() : '' };
     const { travado, ...end } = st.end;
-    return { id: st.id, etapa: 'pedido_criado', origem: st.origem, pagina: st.pagina, botao: st.botao, atualizado_em: new Date().toISOString(), endereco: end, fibra_viabilidade: st.fibra, itens: l.map(({ linhaZap, antes, ...r }) => r), cashback_total_centavos: soma(l, (i) => i.cashback), nome: st.nome, telefone: so(st.tel), email: st.email, cpf: st.cpf, cnpj: precisaCnpj() ? st.cnpj : '', portabilidade_numeros: tem('celular') && st.cel.porta ? st.cel.nums.slice(0, nPorta()).map(so) : [], consentimento: st.aceite, pagamento: tem('internet') ? { tipo: st.pag.tipo, banco: st.pag.tipo === 'debito' ? st.pag.banco : '', mensal_centavos: mes(l.find((i) => i.produto === 'internet')) } : null, utm };
+    return { id: st.id, etapa: 'pedido_criado', origem: st.origem, pagina: st.pagina, botao: st.botao, atualizado_em: new Date().toISOString(), endereco: end, fibra_viabilidade: st.fibra, itens: l.map(({ linhaZap, antes, ...r }) => r), cashback_total_centavos: soma(l, (i) => i.cashback), nome: st.nome, telefone: so(st.tel), email: st.email, cpf: st.cpf, cnpj: precisaCnpj() ? st.cnpj : '', portabilidade_numeros: tem('celular') && st.cel.porta ? st.cel.nums.slice(0, nPorta()).map(so) : [], consentimento: st.aceite, pagamento: tem('internet') ? { tipo: st.pag.tipo, banco: st.pag.tipo === 'debito' ? st.pag.banco : '', mensal_centavos: mes(l.find((i) => i.produto === 'internet')) } : null, utm, visita };
   }
   // carregando → confirmação
   T.gerando = {

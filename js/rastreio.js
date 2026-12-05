@@ -10,6 +10,29 @@
 
   function aceitou() { try { return localStorage.getItem('dy_cookies') === 'sim'; } catch (e) { return false; } }
 
+  /* Origem da visita (05/12): de onde a pessoa chegou (UTMs do anúncio, se veio com gclid/fbclid — só "sim",
+     nunca o código —, o site que mandou para cá e a página de entrada). Fica só neste navegador
+     (localStorage dy_origem, 30 dias) e vai para o nosso banco apenas junto com o pedido (js/contratar.js).
+     Vale a última origem que não foi "direto": quem veio do anúncio e voltou depois digitando o endereço continua do anúncio. */
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search), o = {}, agora = Date.now();
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+        var v = q.get(k); if (v) o[k] = v.slice(0, 100);
+      });
+      if (q.get('gclid')) o.gclid = 'sim';
+      if (q.get('fbclid')) o.fbclid = 'sim';
+      try { var r = new URL(document.referrer); if (r.host && r.host.replace(/^www\./, '') !== location.host.replace(/^www\./, '')) o.ref = r.host.slice(0, 80); } catch (e) { /* sem referrer */ }
+      var velho = JSON.parse(localStorage.getItem('dy_origem') || 'null');
+      if (velho && agora - velho.t > 30 * 864e5) velho = null;
+      if (Object.keys(o).length || !velho) {
+        o.entrada = location.pathname.slice(0, 80); o.t = agora; o.primeira = velho ? velho.primeira : agora;
+        localStorage.setItem('dy_origem', JSON.stringify(o));
+      }
+    } catch (e) { /* navegador sem armazenamento */ }
+  })();
+  window.dyOrigem = function () { try { return JSON.parse(localStorage.getItem('dy_origem') || 'null'); } catch (e) { return null; } };
+
   /* Avisa o servidor que a pessoa aceitou (cookie dy_ck, 05/12). O api/pedido.php só manda o Lead para o
      Meta (API de Conversões) com esse aceite, mesmo quando um bloqueador de anúncios barra o pixel. */
   function marca() {
