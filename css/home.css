@@ -1566,7 +1566,7 @@ main > section.porque--wtx { background: linear-gradient(180deg, var(--creme) 0%
 .mil--emp { margin-top: 64px; background: radial-gradient(60% 90% at 100% 0%, #44698f 0%, transparent 65%), radial-gradient(40% 60% at 0% 100%, #24405c 0%, transparent 70%), linear-gradient(135deg, #1f3447 0%, #121f2b 100%); }
 .mil--emp .obj { width: 160px; right: -14px; top: -100px; }
 .mil--emp .obj img, .mil--cel .obj img { width: 100%; }
-.mil--emp .mil__nome { color: #cfe0f5; }
+.mil--emp .mil__nome { color: #f0d488; } /* empresa: o subtítulo em amarelo (05/12) */
 .mil--emp .mil__info li { color: #c3d1df; }
 .mil--emp .pc__mais { border-radius: inherit; background: linear-gradient(160deg, #34587a, #15232f); color: #fff; padding: 36px 40px; }
 .mil--emp .pc__mais-t { color: var(--ouro); }
@@ -1970,3 +1970,6 @@ main > section.atalhos-sec--veja { padding: 64px 0 80px; }
 @media (max-width: 619px) { .ck-aviso { flex-wrap: wrap; } .ck-aviso__bts { width: 100%; } .ck-aviso__bts button { flex: 1; height: 44px; } }
 
 .ck-aviso { flex-wrap: wrap; } .ck-aviso__bts { margin-left: auto; }
+
+/* selo de oferta especial do estado (05/12): vermelho com letra branca */
+.pc .pc__selo.pc__selo--esp { background: #d62c2c; color: #fff; }

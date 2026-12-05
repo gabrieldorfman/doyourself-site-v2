@@ -549,7 +549,7 @@
     const apps = (p.apps || []).filter((k) => APP[k]);
     const det = (p.detalhes || []).map((d) => `<li><span>${d[1]}</span><b>${d[2]}</b></li>`).join('');
     return `<article class="pc pc--cel${dest ? ' is-dest' : ''}" data-id="${p.id}">
-      <span class="pc__selo">${p.selo}</span>
+      <span class="pc__selo${SELO_ESP.has(p.selo) ? ' pc__selo--esp' : ''}">${p.selo}</span>
       <p class="pc__vel"><b>${p.gb}</b><span>GB</span></p>
       <p class="pc__sub">${p.plano} GB do plano + ${p.bonus} GB de bônus</p>
       <div class="pc__op"><p class="pc__op-t">Sem gastar a internet</p><ul class="apps apps--${apps.length}">${apps.map((k) => `<li title="${APP[k]}"><img src="/img/apps/${k}.svg" alt="${APP[k]}"></li>`).join('')}</ul></div>
@@ -696,7 +696,7 @@
     const o = p.opcoes[opIdx(p)];
     const up = (p.detalhes.find((d) => d[1] === 'Upload') || [])[2];
     return `<article class="pc" data-id="${p.id}">
-      <span class="pc__selo">${p.selo}</span>
+      <span class="pc__selo${SELO_ESP.has(p.selo) ? ' pc__selo--esp' : ''}">${p.selo}</span>
       <p class="pc__vel"><b>${milhar(p.num)}</b><span>Mega</span></p>
       <p class="pc__sub">Upload de ${up}</p>
       ${areaOpcoes(p)}
@@ -741,11 +741,13 @@
     e400: ['Antivírus incluso', 'Instalação em até 48 horas', 'Modem Wi-Fi 5'],
     e300: ['Antivírus incluso', 'Instalação em até 48 horas', 'Modem Wi-Fi 5'],
   };
+  // selo de oferta especial do estado (preço que só existe lá): vermelho com letra branca
+  const SELO_ESP = new Set(['PREÇO ESPECIAL', 'SÓ EM SÃO PAULO', 'SÓ NO CEARÁ']);
   function cardEmp(p) {
     const o = p.opcoes[0]; const up = (p.detalhes.find((d) => d[1] === 'Upload') || [])[2];
     const dest = p.selo === 'OFERTA DO MÊS';
     return `<article class="pc pc--emp${dest ? ' is-dest' : ''}" data-id="${p.id}">
-      <span class="pc__selo">${p.selo}</span>
+      <span class="pc__selo${SELO_ESP.has(p.selo) ? ' pc__selo--esp' : ''}">${p.selo}</span>
       <p class="pc__vel"><b>${milhar(p.num)}</b><span>Mega</span></p>
       <p class="pc__sub">Upload de ${up}</p>
       <div class="pc__op"><p class="pc__op-t">O plano inclui</p><ul class="pc__inc">${(INCLUI[p.id] || []).map((t) => `<li>${t}</li>`).join('')}</ul></div>
@@ -937,7 +939,7 @@
   const zapWtx = (p) => DY.linkWhatsApp(`Olá! Quero o WTTx ${p.gb}GB (internet sem fio) para a minha empresa.`);
   function cardWtx(p) {
     return `<article class="pc pc--wtx" data-id="${p.id}">
-      <span class="pc__selo">${p.selo}</span>
+      <span class="pc__selo${SELO_ESP.has(p.selo) ? ' pc__selo--esp' : ''}">${p.selo}</span>
       <p class="pc__vel"><b>${p.gb}</b><span>GB</span></p>
       <p class="pc__sub">Franquia mensal · ${p.mbps} Mbps de velocidade</p>
       <div class="pc__op"><p class="pc__op-t">O plano inclui</p><ul class="pc__inc"><li>Modem Wi-Fi com chip</li><li>Sem instalação: é só ligar na tomada</li><li>7 dias para testar a cobertura</li></ul></div>

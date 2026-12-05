@@ -150,3 +150,4 @@
 }
 @media (max-width: 380px) { .pg-cid .topo h1 .cb-h1__cid { white-space: normal; } }
 .cb-bai .cb-sel__cep .bt { flex: none; }
+.cb-sel__res .bt { flex: none; } /* celular: os botões em coluna não podem encolher */
