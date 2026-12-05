@@ -121,3 +121,32 @@
 .cb-viz a:not(.cb-viz__todas) { background: var(--net-a); border-color: transparent; color: var(--net-ink); font-weight: 600; }
 .cb-viz a:not(.cb-viz__todas):hover { background: var(--net-ink); color: #fff; }
 @media (max-width: 619px) { .cb-sel__sub { margin-left: 0; } }
+
+/* 05/12 (3): páginas de cidade com ofertas do estado, abas Casa/Empresa e todos os bairros */
+.pg-cid .topo h1 .cb-h1 { display: block; }
+.pg-cid .topo h1 .cb-h1__cid { display: block; white-space: nowrap; }
+.cb-h2 span { display: block; color: var(--net-ink); }
+.cb-tabs { display: flex; justify-content: center; gap: 6px; width: max-content; max-width: 100%; margin: 28px auto 0; padding: 6px; border-radius: 99px; background: #fff; box-shadow: 0 10px 30px -22px rgb(20 40 30 / .4); }
+.cb-tabs button { padding: 12px 22px; border: 0; border-radius: 99px; background: none; font: 600 17px/1.2 var(--font-text); color: #4d4d4a; cursor: pointer; transition: background .2s, color .2s; }
+.cb-tabs button[aria-selected="true"] { background: var(--net-ink); color: #fff; }
+.cb-tabs button:focus-visible { outline: 3px solid var(--marca); outline-offset: 2px; }
+.cb-of .sub { margin-top: 28px; }
+.cb-of__nota { margin: 26px auto 0; max-width: 62ch; text-align: center; font-size: var(--f-nota); line-height: 1.5; color: #4d4d4a; }
+.cb-bai__busca { max-width: 520px; margin: 0 0 22px; }
+.cb-bai__nada { margin: -8px 0 18px; padding: 14px 18px; border-radius: var(--raio-p); background: #fff4e6; font-size: var(--f-txt); line-height: 1.45; } .cb-bai__nada a { color: var(--marca-esc); font-weight: 600; }
+.cb-bai li[hidden] { display: none; }
+.cb-bai.is-busca ul { columns: 2; }
+.cb-bai__todos { margin-top: 14px; }
+.cb-bai__todos summary { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 99px; background: var(--net-a); color: var(--net-ink); font-weight: 600; font-size: 17px; cursor: pointer; list-style: none; } .cb-bai__todos summary::-webkit-details-marker { display: none; }
+.cb-bai__todos summary i { position: relative; width: 14px; height: 14px; } .cb-bai__todos summary i::before, .cb-bai__todos summary i::after { content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s; } .cb-bai__todos summary i::after { transform: rotate(90deg); } .cb-bai__todos[open] summary i::after { transform: rotate(0); }
+.cb-bai__todos summary:focus-visible { outline: 3px solid var(--marca); outline-offset: 2px; }
+.cb-bai__todos ul { margin-top: 14px; }
+.cb-bai.is-busca .cb-bai__todos summary { display: none; }
+.cb-bai .cb-sel__cep .botoes { margin: 0; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 619px) {
+  .cb-tabs { width: 100%; } .cb-tabs button { flex: 1; padding: 12px 10px; font-size: 16px; }
+  .cb-bai.is-busca ul { columns: 1; }
+  .cb-bai .cb-sel__cep .botoes { flex-direction: column; align-items: stretch; width: 100%; } .cb-bai .cb-sel__cep .bt { justify-content: center; width: 100%; }
+}
+@media (max-width: 380px) { .pg-cid .topo h1 .cb-h1__cid { white-space: normal; } }
+.cb-bai .cb-sel__cep .bt { flex: none; }

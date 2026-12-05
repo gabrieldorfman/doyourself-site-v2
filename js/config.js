@@ -151,16 +151,16 @@ DY.catalogo = {
   // Internet para a sua casa (CPF)
   casa: {
     tbr: [netSimples('500', 89.99, 129.99, '250 Mega', W56, 'BÁSICO', 'branco'), net600, net800, net1000, net2000],
-    norte: [netSimples('500', 79.99, 129.99, '250 Mega', W56, 'BÁSICO', 'branco'), net600, net800, net1000, net2000],
+    norte: [netSimples('500', 79.99, 129.99, '250 Mega', W56, 'PREÇO ESPECIAL', 'branco'), net600, net800, net1000, net2000],
     ce: [netSimples('300', 49.99, 99.99, '150 Mega', W56, 'SÓ NO CEARÁ', 'branco'), netSimples('500', 79.99, 129.99, '250 Mega', W56, 'BÁSICO', 'branco'), net600, net800, net1000, net2000],
-    sp: [netSimples('400', 79.99, 119.99, '200 Mega', W56, 'BÁSICO', 'branco'), netSimples('500', 99.99, 129.99, '250 Mega', W56, 'BÁSICO', 'branco'), net600, net800, net1000, net2000],
+    sp: [netSimples('400', 79.99, 119.99, '200 Mega', W56, 'SÓ EM SÃO PAULO', 'branco'), netSimples('500', 99.99, 129.99, '250 Mega', W56, 'BÁSICO', 'branco'), net600, net800, net1000, net2000],
   },
   // Internet para a sua empresa (CNPJ) — sem streaming e sem bônus no celular
   empresa: {
     tbr: [netSimples('e500', 89.99, 129.99, '250 Mega', W56, 'BÁSICO', 'branco'), netSimples('e600', 109.99, 149.99, '300 Mega', W56, 'ESSENCIAL', 'tint'), netSimples('e1000', 99.99, 149.99, '500 Mega', W67, 'OFERTA DO MÊS', 'premium')],
-    norte: [netSimples('e500', 79.99, 129.99, '250 Mega', W56, 'BÁSICO', 'branco'), netSimples('e600', 109.99, 149.99, '300 Mega', W56, 'ESSENCIAL', 'tint'), netSimples('e1000', 99.99, 149.99, '500 Mega', W67, 'OFERTA DO MÊS', 'premium')],
+    norte: [netSimples('e500', 79.99, 129.99, '250 Mega', W56, 'PREÇO ESPECIAL', 'branco'), netSimples('e600', 109.99, 149.99, '300 Mega', W56, 'ESSENCIAL', 'tint'), netSimples('e1000', 99.99, 149.99, '500 Mega', W67, 'OFERTA DO MÊS', 'premium')],
     ce: [netSimples('e300', 49.99, 99.99, '150 Mega', W56, 'SÓ NO CEARÁ', 'branco'), netSimples('e500', 79.99, 129.99, '250 Mega', W56, 'BÁSICO', 'branco'), netSimples('e600', 109.99, 149.99, '300 Mega', W56, 'ESSENCIAL', 'tint'), netSimples('e1000', 99.99, 149.99, '500 Mega', W67, 'OFERTA DO MÊS', 'premium')],
-    sp: [netSimples('e400', 79.99, 119.99, '200 Mega', W56, 'BÁSICO', 'branco'), netSimples('e500', 99.99, 129.99, '250 Mega', W56, 'BÁSICO', 'branco'), netSimples('e600', 109.99, 149.99, '300 Mega', W56, 'ESSENCIAL', 'tint'), netSimples('e1000', 99.99, 149.99, '500 Mega', W67, 'OFERTA DO MÊS', 'premium')],
+    sp: [netSimples('e400', 79.99, 119.99, '200 Mega', W56, 'SÓ EM SÃO PAULO', 'branco'), netSimples('e500', 99.99, 129.99, '250 Mega', W56, 'BÁSICO', 'branco'), netSimples('e600', 109.99, 149.99, '300 Mega', W56, 'ESSENCIAL', 'tint'), netSimples('e1000', 99.99, 149.99, '500 Mega', W67, 'OFERTA DO MÊS', 'premium')],
   },
 };
 // Plano que abre em destaque em cada lista (a oferta foco)
@@ -257,6 +257,8 @@ DY.definirPlanos = ({ uf, tipo, celular } = {}) => {
 DY.uf = 'PR'; DY.cidade = ''; DY.tipoInternet = 'casa'; DY.tipoCelular = 'cnpj';
 /* Onde o cliente está: 1) o endereço que ele já consultou na contratação; 2) a conexão (/api/uf); 3) Paraná */
 try { const l = JSON.parse(localStorage.getItem('dy_local') || 'null'); if (l && DY.UFS[l.uf]) { DY.uf = l.uf; DY.cidade = l.cidade || ''; DY.localDoCep = true; } } catch (e) { /* sem storage */ }
+/* Página de cidade (/cobertura/<uf>/<cidade>): os preços são sempre os do estado da página (<html data-uf-fixo>) */
+{ const fx = typeof document !== 'undefined' && document.documentElement; if (fx && DY.UFS[fx.dataset.ufFixo]) { DY.uf = fx.dataset.ufFixo; DY.cidade = fx.dataset.cidade || ''; DY.localDoCep = true; } }
 DY.definirPlanos({});
 DY.detectarUF = async () => {
   if (DY.localDoCep) return;
