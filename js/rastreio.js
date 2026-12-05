@@ -23,17 +23,25 @@
     /* eslint-enable */
     window.fbq('init', PIXEL);
     window.fbq('track', 'PageView');
+    // Página de produto ou de plano (05/12): ViewContent com o serviço, para públicos e anúncios no Meta
+    var cat = (location.pathname.match(/^\/(energia|internet|celular|combo|cashback)(\/|\.html|$)/) || [])[1];
+    if (cat) window.fbq('track', 'ViewContent', { content_category: cat, content_name: location.pathname });
   }
 
-  /* Evento do site: vai para o Google (dataLayer) e, quando existir, para o Meta (fbq).
-     nome: 'whatsapp' | 'inicio_contratacao' | 'pedido' */
-  var META = { whatsapp: 'Contact', inicio_contratacao: 'InitiateCheckout', pedido: 'Lead' };
-  window.dyEvento = function (nome, dados) {
+  /* Evento do site: vai para o Google (dataLayer) e para o Meta (fbq). Nunca dado pessoal.
+     id (opcional): o número do pedido, usado como eventID no Meta para casar com o mesmo evento
+     mandado pelo servidor (API de Conversões, em api/pedido.php) e não contar duas vezes. */
+  var META = { whatsapp: 'Contact', inicio_contratacao: 'InitiateCheckout', pedido: 'Lead', cep: 'FindLocation' };
+  var META_PROPRIO = { etapa: 'EtapaContratar', saida_oferta: 'SaidaOferta', saida_whatsapp: 'SaidaWhatsApp' };
+  window.dyEvento = function (nome, dados, id) {
     if (!oficial || !aceitou()) return;
     liga();
     var d = dados || {};
     window.dataLayer.push(Object.assign({ event: 'dy_' + nome }, d));
-    if (window.fbq && META[nome]) window.fbq('track', META[nome], d);
+    if (!window.fbq) return;
+    var op = id ? { eventID: String(id) } : undefined;
+    if (META[nome]) window.fbq('track', META[nome], d, op);
+    else if (META_PROPRIO[nome]) window.fbq('trackCustom', META_PROPRIO[nome], d, op);
   };
 
   // Clique em qualquer botão de WhatsApp

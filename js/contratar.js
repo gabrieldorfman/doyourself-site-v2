@@ -775,7 +775,7 @@
       const salva = DY.salvarPedido(montaPedido());
       for (let k = 0; k < 3; k++) { p.style.strokeDashoffset = 440 * (1 - fases[k][0] / 100); t.textContent = fases[k][1]; im.forEach((x, j) => x.classList.toggle('on', j === k % im.length)); await espera(850); }
       st.salvo = (await Promise.race([salva, espera(6000).then(() => false)])) === true; if (tela !== 'gerando') return;
-      w.classList.add('is-ok'); t.textContent = 'Pedido gerado!'; if (window.dyEvento) dyEvento('pedido', { servicos: itens().map((i) => i.produto).join(','), quantidade: itens().length }); $('p', w).textContent = 'Pedido ' + st.id; confete($('.ger__a', el));
+      w.classList.add('is-ok'); t.textContent = 'Pedido gerado!'; if (window.dyEvento) dyEvento('pedido', { servicos: itens().map((i) => i.produto).join(','), quantidade: itens().length }, st.id); $('p', w).textContent = 'Pedido ' + st.id; confete($('.ger__a', el));
       await espera(1500); if (tela !== 'gerando') return;
       try { sessionStorage.removeItem('dy_endereco'); } catch (e) { /* */ }
       mostra('fim');
