@@ -618,7 +618,7 @@
       ${duvida('Dúvidas sobre o celular?', st.cel.tipo === 'mei' ? '/celular/mei' : '/celular', 'Veja como os planos funcionam.')}`;
     },
   };
-  const falta = () => ({ energia: st.luz.tit ? 'Digite o valor da conta' : 'Escolha CPF ou CNPJ', internet: st.net.para ? 'Escolha um plano' : 'Escolha CPF ou CNPJ', celular: !st.cel.tipo ? 'Escolha Empresa ou MEI' : st.cel.porta === null ? 'Escolha o número' : 'Escolha um plano' }[sAtual()]);
+  const falta = () => ({ energia: st.luz.tit ? 'Digite o valor da conta' : 'Escolha CPF ou CNPJ', internet: st.net.para ? 'Escolha um plano' : 'Escolha CPF ou CNPJ', celular: !st.cel.tipo ? 'Escolha Empresa ou MEI' : st.cel.porta === null ? 'Responda sobre a portabilidade' : 'Escolha um plano' }[sAtual()]);
   T.produto = {
     html: () => P[sAtual()]() + `<button class="link link--c pular-s" type="button" data-pular>${st.ok[sAtual()] ? 'Tirar ' + S[sAtual()].art + ' do pedido' : 'Continuar sem ' + S[sAtual()].art}</button>`,
     bt: () => (pronto[sAtual()]() ? (st.editando ? 'Salvar' : 'Adicionar e continuar') : falta()), pode: () => pronto[sAtual()](),
