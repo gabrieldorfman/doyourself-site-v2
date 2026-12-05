@@ -1,6 +1,7 @@
 /* Do Yourself — Google Tag Manager e Meta Pixel (desde 04/12/2026)
-   - Só no domínio oficial (doyourself.digital): no Vercel e na cópia local nada é carregado.
-   - Só depois que a pessoa aceita os cookies (aviso em js/home.js; escolha guardada em dy_cookies = 'sim' | 'nao').
+   - Só no domínio oficial (doyourself.digital): no Vercel e na cópia local nada é carregado nem contado.
+   - Contagem anônima própria (/api/evento, painel › Monitoramento) sempre; Google e Meta só depois do aceite.
+   - Google e Meta: só depois que a pessoa aceita os cookies (aviso em js/home.js; escolha guardada em dy_cookies = 'sim' | 'nao').
    - Eventos sem dado pessoal: nunca nome, telefone, e-mail, CPF, CNPJ ou endereço. */
 (function () {
   var GTM = 'GTM-NTK9F5CT', PIXEL = '1887731419091642';
@@ -60,12 +61,56 @@
     if (cat) window.fbq('track', 'ViewContent', { content_category: cat, content_name: location.pathname });
   }
 
+  /* Contagem anônima para o painel (Monitoramento, 05/12/2026): página aberta, primeiro clique e os mesmos
+     acontecimentos do dyEvento vão para o nosso servidor (/api/evento), com ou sem aceite dos cookies.
+     Sem dado pessoal e sem IP: só um código aleatório da visita (sessionStorage, some ao fechar a aba),
+     se é a primeira visita neste navegador, o tipo de aparelho e de onde a pessoa chegou (dy_origem). */
+  var fila = [], timer = 0, visita = '', nova = 0;
+  try {
+    visita = sessionStorage.getItem('dy_visita') || '';
+    if (!visita) {
+      visita = (Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 12);
+      sessionStorage.setItem('dy_visita', visita);
+      if (!localStorage.getItem('dy_ja_veio')) { nova = 1; localStorage.setItem('dy_ja_veio', '1'); }
+      sessionStorage.setItem('dy_visita_nova', String(nova));
+    } else nova = +(sessionStorage.getItem('dy_visita_nova') || 0);
+  } catch (e) { visita = ''; }
+  function aparelho() { var w = window.innerWidth || 1200; return w < 620 ? 'celular' : w < 1124 ? 'tablet' : 'computador'; }
+  function envia() {
+    clearTimeout(timer); timer = 0;
+    if (!fila.length || !visita) return;
+    var o = window.dyOrigem() || {}, lote = fila.splice(0, 25);
+    var corpo = JSON.stringify({ v: visita, n: nova, a: aparelho(), o: { utm_source: o.utm_source, utm_medium: o.utm_medium, utm_campaign: o.utm_campaign, utm_term: o.utm_term, utm_content: o.utm_content, gclid: o.gclid, fbclid: o.fbclid, ref: o.ref }, e: lote });
+    try {
+      if (!(navigator.sendBeacon && navigator.sendBeacon('/api/evento', corpo)))
+        fetch('/api/evento', { method: 'POST', body: corpo, keepalive: true, headers: { 'Content-Type': 'application/json' } }).catch(function () {});
+    } catch (e) { /* sem rede */ }
+    if (fila.length) envia();
+  }
+  function conta(nome, dados, id) {
+    if (!oficial || !visita) return;
+    var d = {}, x = dados || {};
+    ['servico', 'acao', 'etapa', 'servicos', 'fibra', 'motivo', 'uf', 'cidade', 'bairro'].forEach(function (k) { if (x[k] != null && x[k] !== '') d[k] = String(x[k]); });
+    fila.push({ t: nome, p: location.pathname, d: d, id: id ? String(id) : undefined });
+    if (nome === 'pedido' || nome === 'whatsapp' || nome.indexOf('saida') === 0) envia();
+    else if (!timer) timer = setTimeout(envia, 2000);
+  }
+  conta('pagina');
+  var clicou = false;
+  document.addEventListener('click', function (e) {
+    if (clicou || !(e.target.closest && e.target.closest('a, button, [role="button"], input, select, label'))) return;
+    clicou = true; conta('clique');
+  }, true);
+  window.addEventListener('pagehide', envia);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') envia(); });
+
   /* Evento do site: vai para o Google (dataLayer) e para o Meta (fbq). Nunca dado pessoal.
      id (opcional): o número do pedido, usado como eventID no Meta para casar com o mesmo evento
      mandado pelo servidor (API de Conversões, em api/pedido.php) e não contar duas vezes. */
   var META = { whatsapp: 'Contact', inicio_contratacao: 'InitiateCheckout', pedido: 'Lead', cep: 'FindLocation' };
   var META_PROPRIO = { etapa: 'EtapaContratar', saida_oferta: 'SaidaOferta', saida_whatsapp: 'SaidaWhatsApp', interesse: 'Interesse' };
   window.dyEvento = function (nome, dados, id) {
+    conta(nome, dados, id);
     if (!oficial || !aceitou()) return;
     liga();
     var d = dados || {};
