@@ -165,7 +165,7 @@ DY.catalogo = {
 };
 // Plano que abre em destaque em cada lista (a oferta foco)
 /* Página de cada plano de internet para casa (id do catálogo → endereço) */
-DY.paginaPlano = { 500: '/internet/casa/500-mega', 600: '/internet/casa/600-mega', 800: '/internet/casa/800-mega', 1000: '/internet/casa/1000-mega', 2000: '/internet/casa/2000-mega' };
+DY.paginaPlano = { 500: '/internet/casa/500-mega', 600: '/internet/casa/600-mega', 800: '/internet/casa/800-mega', 1000: '/internet/casa/1000-mega', 2000: '/internet/casa/2000-mega', e500: '/internet/empresa/500-mega', e600: '/internet/empresa/600-mega', e1000: '/internet/empresa/1000-mega' };
 DY.validadeOferta = '05/01/2027'; // internet fibra: ofertas de dezembro/2026 (celular e WTTx valem até 04/01/2027)
 DY.boletoPix = 10; // boleto ou PIX: R$ 10,00 a mais por mês
 DY.padraoInternet = (lista) => Math.max(0, lista.findIndex((p) => p.selo === 'OFERTA DO MÊS'));
@@ -323,6 +323,7 @@ DY.lerReais = (v) => Number(String(v || '').replace(/\./g, '').replace(',', '.')
 DY.servicoDaPagina = function () {
   const p = location.pathname.replace(/\.html$/, '').replace(/^\/|\/$/g, ''), m = p.match(/^internet\/casa\/(\d+)-mega/);
   if (m) return { origem: 'internet', para: 'casa', plano: m[1] };
+  const e = p.match(/^internet\/empresa\/(\d+)-mega/); if (e) return { origem: 'internet', para: 'empresa', plano: 'e' + e[1] };
   if (p === 'internet/empresa') return { origem: 'internet', para: 'empresa' };
   if (p === 'internet') return { origem: 'internet' };
   if (p === 'internet/wttx') return {};

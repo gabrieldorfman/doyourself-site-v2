@@ -6,7 +6,7 @@
   const box = document.querySelector('[data-pn]'); if (!window.DY || !box) return;
   const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
   const c = DY.centavos, uf = () => DY.uf || 'PR', id = box.dataset.pn, mega = (n) => Number(n).toLocaleString('pt-BR') + ' Mega';
-  const lista = () => DY.catalogo.casa[DY.blocoInternet(uf())] || [];
+  const emp = id[0] === 'e', lista = () => DY.catalogo[emp ? 'empresa' : 'casa'][DY.blocoInternet(uf())] || []; // e500, e600, e1000: páginas de empresa
   const LOGO = { 'Paramount+': ['paramount', 'paramount-44.svg'], GloboPlay: ['globoplay', 'globoplay.png'], 'HBO Max': ['hbo', 'hbo-max.png'], 'YouTube Premium': ['youtube', 'youtube-premium-logo.svg'] };
   let op = id === '600' ? 1 : 0, bol = false; // no 600, o Paramount+ custa o mesmo que só internet
   const nome = (o) => (o.nome === 'Somente Internet' ? 'Só internet' : o.nome === 'GloboPlay' ? 'Globoplay' : o.nome);
@@ -18,7 +18,7 @@
     if (!p.opcoes[op]) op = 0;
     const g = $('[data-pn-op]', box);
     if (p.opcoes.length > 1) g.innerHTML = p.opcoes.map((o, i) => `<button type="button" role="radio" aria-checked="${i === op}" tabindex="${i === op ? 0 : -1}" data-i="${i}">${lg(o)}<b>${nome(o)}</b><small>${DY.brl(c(o.preco))}</small></button>`).join('');
-    else { g.removeAttribute('role'); g.removeAttribute('aria-label'); g.innerHTML = id === '500' ? '' : id === '2000' ? [['Paramount+'], ['GloboPlay'], ['HBO Max']].map(([n]) => lg({ nome: n })).join('') : `<div>${lg(p.opcoes[0])}${nome(p.opcoes[0])} incluso</div>`; if (id === '2000') g.innerHTML = `<div class="pn__qt">${g.innerHTML}<span>e Looke</span></div>`; }
+    else { g.removeAttribute('role'); g.removeAttribute('aria-label'); g.innerHTML = id === '500' || emp ? '' : id === '2000' ? [['Paramount+'], ['GloboPlay'], ['HBO Max']].map(([n]) => lg({ nome: n })).join('') : `<div>${lg(p.opcoes[0])}${nome(p.opcoes[0])} incluso</div>`; if (id === '2000') g.innerHTML = `<div class="pn__qt">${g.innerHTML}<span>e Looke</span></div>`; }
     pinta(p);
   };
   const pinta = (p) => {
@@ -27,7 +27,7 @@
     $('[data-pn-o]', box).textContent = bol ? `${DY.brl(mais)} a mais por mês no boleto ou PIX` : 'no débito em conta';
     $('[data-pn-cb]', box).textContent = DY.brl(DY.cashbackCentavos(v, 50));
     $('[data-pn-uf]', box).textContent = DY.UFS[uf()] || uf();
-    $('[data-pn-ir]', box).href = `/contratar?origem=internet&para=casa&plano=${id}&opcao=${encodeURIComponent(o.nome)}`;
+    $('[data-pn-ir]', box).href = emp ? `/contratar?origem=internet&para=empresa&plano=${id}` : `/contratar?origem=internet&para=casa&plano=${id}&opcao=${encodeURIComponent(o.nome)}`;
     if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) gsap.fromTo(t, { scale: .94 }, { scale: 1, duration: .4, ease: 'back.out(2.4)' });
   };
   box.addEventListener('click', (e) => {

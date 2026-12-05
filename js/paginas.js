@@ -5,7 +5,7 @@
   const precos = () => {
     if (!window.DY || !DY.catalogo) return;
     const lista = DY.catalogo.casa[DY.blocoInternet(DY.uf)] || [];
-    const menor = (id) => { const p = lista.find((x) => x.id === id); return p ? Math.min(...p.opcoes.map((o) => o.preco)) : null; };
+    const menor = (id) => { const p = (id[0] === 'e' ? DY.catalogo.empresa[DY.blocoInternet(DY.uf)] || [] : lista).find((x) => x.id === id); return p ? Math.min(...p.opcoes.map((o) => o.preco)) : null; };
     document.querySelectorAll('[data-preco-plano]').forEach((el) => {
       const v = menor(el.dataset.precoPlano);
       const tag = el.closest('.tag'); if (tag) tag.hidden = v === null;

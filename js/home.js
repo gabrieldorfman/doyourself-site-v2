@@ -752,7 +752,7 @@
       <div class="pc__pe"><p class="pc__de">De ${brl(o.de || p.de)}</p>${precoHtml(o.preco, p.id)}
       <div class="cbw">${cbNet(p, o, 'emp')}</div>
       <a class="pc__btn" href="${linkContratar(p, 'empresa')}">Quero este plano</a>
-      ${btDet}</div>${painelDet(`${milhar(p.num)} Mega`, [['Download', val(p, 'Download')], ['Upload', val(p, 'Upload')], ['Modem', val(p, 'Modem')], ['O plano inclui', (INCLUI[p.id] || []).filter((t) => !t.startsWith('Modem')).join(' · ')], ['Fidelidade', '24 meses']], '')}</article>`;
+      ${btDet}</div>${painelDet(`${milhar(p.num)} Mega`, [['Download', val(p, 'Download')], ['Upload', val(p, 'Upload')], ['Modem', val(p, 'Modem')], ['O plano inclui', (INCLUI[p.id] || []).filter((t) => !t.startsWith('Modem')).join(' · ')], ['Fidelidade', '24 meses']], DET[p.id] || '')}</article>`;
   }
   // oferta do mês para empresa: o mesmo card do 1.000 Mega da casa, no azul-acinzentado da empresa
   const INCLUI_DEST = {
@@ -778,7 +778,7 @@
         <div class="cbw">${cbNet(p, o, 'emp')}</div></div>
         <div class="mil__bts"><a class="bt bt--ouro" href="${linkContratar(p, 'empresa')}">Quero este plano</a><button type="button" class="bt-mini bt-mini--claro mil__det pc__det" data-det aria-expanded="false">Ver detalhes do plano</button></div>
       </div>
-      ${painelDet(`${n} Mega para empresa`, [['Download', val(p, 'Download')], ['Upload', up], ['Modem', val(p, 'Modem')], ['Instalação', 'Grátis, em até 48 horas'], ['O plano inclui', (INCLUI[p.id] || []).filter((t) => !t.startsWith('Modem')).join(' · ')], ['Fidelidade', '24 meses'], ['No boleto ou PIX', 'R$ 10 a mais por mês']], '')}`;
+      ${painelDet(`${n} Mega para empresa`, [['Download', val(p, 'Download')], ['Upload', up], ['Modem', val(p, 'Modem')], ['Instalação', 'Grátis, em até 48 horas'], ['O plano inclui', (INCLUI[p.id] || []).filter((t) => !t.startsWith('Modem')).join(' · ')], ['Fidelidade', '24 meses'], ['No boleto ou PIX', 'R$ 10 a mais por mês']], DET[p.id] || '')}`;
   }
   function blocoEmp() {
     const todos = emp(); const dest = todos.find((p) => p.selo === 'OFERTA DO MÊS');
