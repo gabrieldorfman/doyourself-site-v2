@@ -151,3 +151,7 @@
 @media (max-width: 380px) { .pg-cid .topo h1 .cb-h1__cid { white-space: normal; } }
 .cb-bai .cb-sel__cep .bt { flex: none; }
 .cb-sel__res .bt { flex: none; } /* celular: os botões em coluna não podem encolher */
+/* abas com a casinha e o prédio (05/12) */
+.cb-tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding-left: 14px; }
+.cb-tabs img { width: 30px; height: 30px; margin: -6px 0; object-fit: contain; }
+@media (max-width: 619px) { .cb-tabs img { width: 26px; height: 26px; } .cb-tabs button { gap: 6px; padding-left: 8px; } }
