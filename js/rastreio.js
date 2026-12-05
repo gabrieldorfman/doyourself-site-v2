@@ -10,6 +10,15 @@
 
   function aceitou() { try { return localStorage.getItem('dy_cookies') === 'sim'; } catch (e) { return false; } }
 
+  /* Avisa o servidor que a pessoa aceitou (cookie dy_ck, 05/12). O api/pedido.php só manda o Lead para o
+     Meta (API de Conversões) com esse aceite, mesmo quando um bloqueador de anúncios barra o pixel. */
+  function marca() {
+    document.cookie = aceitou()
+      ? 'dy_ck=sim; path=/; max-age=31536000; SameSite=Lax; Secure'
+      : 'dy_ck=; path=/; max-age=0; SameSite=Lax; Secure';
+  }
+  marca();
+
   function liga() {
     if (ligado || !oficial || !aceitou()) return;
     ligado = true;
@@ -51,6 +60,6 @@
   }, true);
 
   // O aviso de cookies avisa quando a pessoa aceita
-  window.addEventListener('dy:cookies', liga);
+  window.addEventListener('dy:cookies', function () { marca(); liga(); });
   liga();
 })();
