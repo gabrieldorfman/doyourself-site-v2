@@ -159,6 +159,7 @@
   $('[data-ir]').addEventListener('click', acao);
   addEventListener('popstate', (e) => {
     if (cortOn) cortOn();
+    if (e.state && e.state.t === 'sair') { if (ofereceSair && ofereceSair('voltar')) history.pushState({ t: tela, i: st.idx }, '', location.pathname + location.search); else history.back(); return; }
     const s = e.state || { t: 'endereco' };
     if (tela === 'fim' || tela === 'gerando') { history.pushState({ t: 'fim' }, ''); return; }
     if (s.t === 'numeros' && !(st.sel[s.i] === 'celular' && st.cel.porta)) s.t = 'produto';
@@ -169,7 +170,9 @@
     if (s.t === 'pagamento' && !tem('internet')) s.t = 'resumo';
     st.idx = s.i || 0; st.editando = false; mostra(s.t, { volta: true, empurra: false });
   });
-  history.replaceState({ t: 'endereco' }, '', location.pathname + location.search);
+  let ofereceSair = null;
+  history.replaceState({ t: 'sair' }, '', location.pathname + location.search); // marca a saída: o voltar do navegador na 1ª tela cai aqui
+  history.pushState({ t: 'endereco' }, '', location.pathname + location.search);
   const cab = (t, s, { volta = true, img = '', s: k = 'marca', extra = '' } = {}) => `${volta ? '<button class="volta" type="button" data-volta><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>Voltar</button>' : ''}<header class="hd${img ? ' hd--o' : ''}" data-s="${k}"><div><h1>${t}</h1>${s ? `<p>${s}</p>` : ''}${extra}</div>${img ? `<img class="hd__o" src="${img}" alt="">` : ''}</header>`;
   const rola = (el, bloco = 'center') => { if (el) setTimeout(() => el.scrollIntoView({ block: bloco, behavior: calmo ? 'auto' : 'smooth' }), 120); };
 
@@ -826,8 +829,9 @@
   });
   /* Desistência (05/12): depois que o CEP foi consultado, se a pessoa parece estar saindo, o site oferece
      terminar o pedido pelo WhatsApp, com o que ela já escolheu (sem nome, CPF, número da casa ou telefones).
-     Aparece no máximo uma vez por visita: mouse saindo pelo alto (computador), volta depois de 15 s fora
-     da aba (celular) ou 75 s parada na mesma tela. Nunca no "gerando" e no pedido pronto. */
+     Aparece no máximo uma vez por visita, só quando a pessoa vai embora: mouse saindo pelo alto para fechar a aba
+     (computador) ou o voltar do navegador que sairia do /contratar. O voltar entre as telas (ex.: corrigir o
+     endereço) não mostra nada. Nunca no "gerando" e no pedido pronto. (Decisão de 05/12; melhorar depois.) */
   {
     const js = jan('sair');
     let visto = false; try { visto = sessionStorage.getItem('dy_sair') === '1'; } catch (e) { /* */ }
@@ -838,20 +842,16 @@
       return 'Olá! Comecei um pedido no site da Do Yourself e quero terminar pelo WhatsApp.' + (onde ? `\nCidade: ${onde}` + (st.end.cep ? ` (CEP ${String(st.end.cep).replace(/^(\d{5})(\d{3})$/, '$1-$2')})` : '') : '') + (esc1 ? `\nO que eu escolhi:\n${esc1}` : '');
     };
     const oferece = (motivo) => {
-      if (!pode()) return;
+      if (!pode()) return false;
       visto = true; try { sessionStorage.setItem('dy_sair', '1'); } catch (e) { /* */ }
       $('[data-sair-zap]', js).href = DY.linkWhatsApp(texto());
       js.showModal();
       if (window.dyEvento) dyEvento('saida_oferta', { etapa: tela, motivo });
+      return true;
     };
+    ofereceSair = oferece;
     $('[data-sair-zap]', js).addEventListener('click', () => { if (window.dyEvento) dyEvento('saida_whatsapp', { etapa: tela }); js.close(); });
     document.addEventListener('mouseout', (e) => { if (!e.relatedTarget && e.clientY <= 0 && matchMedia('(hover: hover)').matches) oferece('mouse'); });
-    let fora = 0;
-    document.addEventListener('visibilitychange', () => { if (document.hidden) fora = Date.now(); else if (fora && Date.now() - fora > 15000) oferece('voltou'); });
-    let parado;
-    const zera = () => { clearTimeout(parado); parado = setTimeout(() => oferece('parado'), 75000); };
-    ['pointerdown', 'keydown', 'input', 'scroll', 'touchstart'].forEach((ev) => addEventListener(ev, zera, { passive: true }));
-    zera();
   }
   $('[data-zap]').href = DY.linkWhatsApp('Olá! Estou contratando pelo site da Do Yourself e fiquei com uma dúvida.');
   mostra('endereco', { empurra: false });
