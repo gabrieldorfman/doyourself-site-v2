@@ -128,6 +128,17 @@
     $('[data-etapas]').innerHTML = e.map((t, i) => `<li class="${i < n ? 'is-feita' : i === n ? 'is-atual' : ''}"${i === n ? ' aria-current="step"' : ''}><i>${i < n ? '' : i + 1}</i>${t}</li>`).join('');
     $('[data-etapas]').hidden = n === 9; $('[data-barra]').style.width = n === 9 ? '100%' : ((Math.min(n, e.length - 1) + parte) / e.length) * 100 + '%';
   }
+  /* Funil (05/12): cada tela manda o evento dy_etapa uma vez por visita, sem dado pessoal.
+     etapa = endereco, consulta, unidade, servicos, produto_energia/internet/celular, numeros, resumo, contato, dados, pagamento, fim;
+     passo = a ordem no funil (1 a 9), para o relatório do GA4. */
+  const PASSO = { endereco: 1, consulta: 2, unidade: 2, servicos: 3, produto: 4, numeros: 4, resumo: 5, contato: 6, dados: 7, pagamento: 8, fim: 9 };
+  const vistas = new Set();
+  function funil(nome) {
+    if (!PASSO[nome]) return;
+    const etapa = nome === 'produto' ? 'produto_' + st.sel[st.idx] : nome;
+    if (vistas.has(etapa)) return; vistas.add(etapa);
+    if (window.dyEvento) dyEvento('etapa', { etapa, passo: PASSO[nome], servicos: st.sel.join(',') || '-', uf: st.end.uf || DY.uf || '' });
+  }
   function mostra(nome, { volta = false, empurra = true } = {}) {
     $$('dialog[open]').forEach((d) => d.close());
     if (nome === 'endereco' && volta) { st.ok = {}; st.idx = 0; st.editando = false; }
@@ -135,6 +146,7 @@
     const el = $('[data-tela]'); el.innerHTML = T[nome].html(); if (T[nome].liga) T[nome].liga(el);
     botao(); atualiza(); progresso();
     if (empurra) history.pushState({ t: nome, i: st.idx }, '', location.pathname + location.search);
+    funil(nome);
     scrollTo({ top: 0, behavior: 'instant' });
     if (gs) { gs.fromTo([...el.children], { x: volta ? -60 : 60, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: .55, stagger: .07, ease: 'power3.out', clearProps: 'all' }); const ob = $('.hd__o', el); if (ob) gs.from(ob, { scale: .3, rotate: 20, y: 40, duration: .8, delay: .2, ease: 'back.out(1.8)', clearProps: 'all' }); }
     const h = $('h1', el); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
@@ -314,6 +326,7 @@
       $('.cons', el).classList.add('is-achou'); $('[data-ct]', el).textContent = 'Achamos o seu endereço!'; if (gs) { gs.to(pino, { y: -26, scale: .72, duration: .4 }); confete($('.cons__m', el)); }
       await espera(1500); if (!vale()) return;
       st.disp = { internet: st.fibra, celular: 'sim', energia: E.atende(st.end.uf) ? 'sim' : 'nao' };
+      if (window.dyEvento && !vistas.has('cep')) { vistas.add('cep'); dyEvento('cep', { fibra: st.fibra, uf: st.end.uf || '' }); }
       st.sel = ORDEM.filter((s) => st.sel.includes(s) && st.disp[s] !== 'nao');
       if (st.opcaoUrl) { const i = pNet().opcoes.findIndex((o) => o.nome === st.opcaoUrl); st.net.op = Math.max(0, i); st.opcaoUrl = ''; }
       if (st.unid) unPrepara();
@@ -811,6 +824,35 @@
     const b = e.target.closest('[role=radio]'), d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!b || !d) return; e.preventDefault();
     const g = b.closest('[role=radiogroup]'), l = $$('[role=radio]', g).filter((x) => x.closest('[role=radiogroup]') === g); const n = l[(l.indexOf(b) + d + l.length) % l.length]; n.focus({ preventScroll: true }); n.click();
   });
+  /* Desistência (05/12): depois que o CEP foi consultado, se a pessoa parece estar saindo, o site oferece
+     terminar o pedido pelo WhatsApp, com o que ela já escolheu (sem nome, CPF, número da casa ou telefones).
+     Aparece no máximo uma vez por visita: mouse saindo pelo alto (computador), volta depois de 15 s fora
+     da aba (celular) ou 75 s parada na mesma tela. Nunca no "gerando" e no pedido pronto. */
+  {
+    const js = jan('sair');
+    let visto = false; try { visto = sessionStorage.getItem('dy_sair') === '1'; } catch (e) { /* */ }
+    const pode = () => !visto && !!st.cob && !['gerando', 'fim'].includes(tela) && !$$('dialog[open]').length && !cortOn;
+    const texto = () => {
+      const l = itens(), esc1 = l.length ? l.map((i) => '- ' + i.titulo).join('\n') : st.sel.map((x) => '- ' + S[x].t).join('\n');
+      const onde = st.end.cidade ? `${st.end.cidade} – ${st.end.uf}` : (st.end.cep || '');
+      return 'Olá! Comecei um pedido no site da Do Yourself e quero terminar pelo WhatsApp.' + (onde ? `\nCidade: ${onde}` + (st.end.cep ? ` (CEP ${String(st.end.cep).replace(/^(\d{5})(\d{3})$/, '$1-$2')})` : '') : '') + (esc1 ? `\nO que eu escolhi:\n${esc1}` : '');
+    };
+    const oferece = (motivo) => {
+      if (!pode()) return;
+      visto = true; try { sessionStorage.setItem('dy_sair', '1'); } catch (e) { /* */ }
+      $('[data-sair-zap]', js).href = DY.linkWhatsApp(texto());
+      js.showModal();
+      if (window.dyEvento) dyEvento('saida_oferta', { etapa: tela, motivo });
+    };
+    $('[data-sair-zap]', js).addEventListener('click', () => { if (window.dyEvento) dyEvento('saida_whatsapp', { etapa: tela }); js.close(); });
+    document.addEventListener('mouseout', (e) => { if (!e.relatedTarget && e.clientY <= 0 && matchMedia('(hover: hover)').matches) oferece('mouse'); });
+    let fora = 0;
+    document.addEventListener('visibilitychange', () => { if (document.hidden) fora = Date.now(); else if (fora && Date.now() - fora > 15000) oferece('voltou'); });
+    let parado;
+    const zera = () => { clearTimeout(parado); parado = setTimeout(() => oferece('parado'), 75000); };
+    ['pointerdown', 'keydown', 'input', 'scroll', 'touchstart'].forEach((ev) => addEventListener(ev, zera, { passive: true }));
+    zera();
+  }
   $('[data-zap]').href = DY.linkWhatsApp('Olá! Estou contratando pelo site da Do Yourself e fiquei com uma dúvida.');
   mostra('endereco', { empurra: false });
 })();
