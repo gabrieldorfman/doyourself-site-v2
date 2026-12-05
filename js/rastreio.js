@@ -3,7 +3,7 @@
    - Só depois que a pessoa aceita os cookies (aviso em js/home.js; escolha guardada em dy_cookies = 'sim' | 'nao').
    - Eventos sem dado pessoal: nunca nome, telefone, e-mail, CPF, CNPJ ou endereço. */
 (function () {
-  var GTM = 'GTM-KV563NG3', PIXEL = '1887731419091642';
+  var GTM = 'GTM-NTK9F5CT', PIXEL = '1887731419091642';
   var oficial = /(^|\.)doyourself\.digital$/.test(location.hostname);
   var ligado = false;
   window.dataLayer = window.dataLayer || [];
