@@ -18,7 +18,7 @@
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/kit/system.css">
 <link rel="stylesheet" href="/kit/ui/cards.css">
 <link rel="stylesheet" href="/kit/motion/motion.css">
@@ -47,10 +47,10 @@
 <script src="/js/config.js"></script>
 <script src="/js/rastreio.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "url": "https://doyourself.digital/sobre", "name": "Sobre a Do Yourself", "mainEntity": {"@type": "Organization", "@id": "https://doyourself.digital/#org", "name": "Do Yourself", "url": "https://doyourself.digital/", "logo": "https://doyourself.digital/icon-512.png", "slogan": "Aqui você ganha em dobro", "email": "contato@doyourself.digital", "sameAs": ["https://www.instagram.com/doyourself.digital/", "https://www.facebook.com/doyourself.digital/"], "contactPoint": {"@type": "ContactPoint", "telephone": "+55-41-99502-2321", "contactType": "customer service", "areaServed": "BR", "availableLanguage": "Portuguese", "hoursAvailable": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}}, "telephone": "+55-41-99502-2321", "address": {"@type": "PostalAddress", "addressLocality": "Curitiba", "addressRegion": "PR", "addressCountry": "BR"}, "areaServed": {"@type": "Country", "name": "Brasil"}}}</script>
-<script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://doyourself.digital/sobre", "mainEntity": [{"@type": "Question", "name": "A Do Yourself é uma operadora?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Somos uma marca digital que vende os serviços de empresas parceiras e cuida do seu atendimento."}}, {"@type": "Question", "name": "O plano fica mais caro por causa do Cashback?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O Cashback não tem custo para você."}}, {"@type": "Question", "name": "Vocês atendem a minha cidade?", "acceptedAnswer": {"@type": "Answer", "text": "Na fibra, depende do endereço: consulte o seu CEP. Na energia, atendemos o Brasil todo e confirmamos no WhatsApp. O chip do celular também é enviado para todo o Brasil."}}, {"@type": "Question", "name": "Preciso ter empresa para contratar?", "acceptedAnswer": {"@type": "Answer", "text": "Para energia e internet fibra, não: vale CPF ou CNPJ. Os planos de celular e o WTTx são só para CNPJ e MEI."}}, {"@type": "Question", "name": "Como falo com a Do Yourself?", "acceptedAnswer": {"@type": "Answer", "text": "Pelo WhatsApp (41) 9 9502-2321, 24 horas, ou pelo e-mail contato@doyourself.digital. Siga a gente no Instagram e no Facebook: @doyourself.digital."}}, {"@type": "Question", "name": "Vou falar com um robô?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Quem atende você no WhatsApp é uma pessoa."}}, {"@type": "Question", "name": "Quando recebo o Cashback?", "acceptedAnswer": {"@type": "Answer", "text": "Em até 7 dias depois que o contrato é concluído, via PIX na sua conta bancária. Veja como funciona ."}}]}</script>
 <link rel="privacy-policy" href="/privacidade">
 <link rel="terms-of-service" href="/termos">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumo do site para IAs">
+<script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://doyourself.digital/sobre", "mainEntity": [{"@type": "Question", "name": "A Do Yourself é uma operadora?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Somos uma marca digital que vende os serviços de empresas parceiras e cuida do seu atendimento."}}, {"@type": "Question", "name": "O plano fica mais caro por causa do Cashback?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O Cashback não tem custo para você."}}, {"@type": "Question", "name": "Vocês atendem a minha cidade?", "acceptedAnswer": {"@type": "Answer", "text": "Na fibra, depende do endereço: consulte o seu CEP. Na energia, atendemos o Brasil todo e confirmamos no WhatsApp. O chip do celular também é enviado para todo o Brasil."}}, {"@type": "Question", "name": "Preciso ter empresa para contratar?", "acceptedAnswer": {"@type": "Answer", "text": "Para energia e internet fibra, não: vale CPF ou CNPJ. Os planos de celular e o WTTx são só para CNPJ e MEI."}}, {"@type": "Question", "name": "Como falo com a Do Yourself?", "acceptedAnswer": {"@type": "Answer", "text": "Pelo WhatsApp (41) 9 9502-2321, 24 horas, ou pelo e-mail contato@doyourself.digital. Siga a gente no Instagram e no Facebook: @doyourself.digital."}}, {"@type": "Question", "name": "Vou falar com um robô?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Quem atende você no WhatsApp é uma pessoa."}}, {"@type": "Question", "name": "Quando recebo o Cashback?", "acceptedAnswer": {"@type": "Answer", "text": "Em até 7 dias depois que o contrato é concluído, via PIX na sua conta bancária. Veja como funciona ."}}]}</script>
 </head>
 <body>
 <!-- Do Yourself v2 · Sobre a Do Yourself (/sobre): por enquanto só o topo; as próximas seções entram depois -->
@@ -93,11 +93,26 @@
     <div class="nav__actions">
       <a class="btn btn--primary" href="/contratar">Ver ofertas do meu CEP</a>
     </div>
+    <button class="nav__busca" type="button" aria-label="Buscar no site" aria-haspopup="dialog" data-bsk-abre><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Buscar</span></button>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Abrir o menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Menu</span>
     </button>
   </div>
 </header>
+<div class="bsk" role="dialog" aria-modal="true" aria-label="Buscar no site" hidden data-bsk>
+  <div class="bsk__fundo" data-bsk-fecha></div>
+  <div class="bsk__caixa">
+    <div class="bsk__topo"><p class="bsk__t">O que você procura?</p><button class="bsk__x" type="button" aria-label="Fechar a busca" data-bsk-fecha><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <form class="busca__f" role="search" data-busca>
+      <label class="busca__l" for="bsk-q">Buscar no site</label>
+      <span class="busca__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+      <input id="bsk-q" type="search" placeholder="Ex.: como contratar, Wi-Fi 6, Cashback" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="bsk-res">
+      <button class="busca__x" type="button" aria-label="Limpar a busca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <ul class="busca__res" id="bsk-res" role="listbox" aria-label="Resultados da busca" hidden></ul>
+    </form>
+    <p class="bsk__dica">Energia, internet, celular, Cashback, dúvidas… Não achou? <a data-zap="Olá! Tenho uma dúvida." href="https://wa.me/5541995022321">Pergunte no WhatsApp</a></p>
+  </div>
+</div>
 <!--/menu-->
 
 <main id="top" class="pg-so">

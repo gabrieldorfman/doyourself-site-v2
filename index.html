@@ -20,7 +20,8 @@
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="image" href="/img/3d-g/wifi.webp" imagesrcset="/img/v/160/3d-g/wifi.webp 160w, /img/v/320/3d-g/wifi.webp 320w, /img/v/480/3d-g/wifi.webp 480w, /img/3d-g/wifi.webp 720w" imagesizes="(max-width: 619px) 239px, (max-width: 1123px) 343px, 352px" fetchpriority="high">
 <link rel="stylesheet" href="/kit/system.css">
 <link rel="stylesheet" href="/kit/ui/cards.css">
 <link rel="stylesheet" href="/kit/motion/motion.css">
@@ -47,10 +48,10 @@
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('gs');setTimeout(()=>{if(!window.gsap)document.documentElement.classList.remove('gs')},2500)}</script>
 <script src="/js/config.js"></script>
 <script src="/js/rastreio.js" defer></script>
-<script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://doyourself.digital/", "mainEntity": [{"@type": "Question", "name": "Quando recebo o Cashback?", "acceptedAnswer": {"@type": "Answer", "text": "Em até 7 dias depois que o contrato é concluído, via PIX na sua conta bancária. É pago uma vez: 10% da nova conta de luz, 50% de uma mensalidade da internet fibra ou do WTTx e 100% de uma mensalidade do celular, por linha."}}, {"@type": "Question", "name": "Preciso instalar placas para ter o desconto na luz?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A energia vem de uma usina solar parceira e os créditos abatem a sua conta. Nada é instalado no imóvel."}}, {"@type": "Question", "name": "A instalação da internet tem custo?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A instalação e o modem Wi-Fi são grátis, e o técnico instala em até 48 horas."}}, {"@type": "Question", "name": "Tem fidelidade na internet?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. No CPF são 12 meses e no CNPJ, 24 meses."}}, {"@type": "Question", "name": "Posso usar o plano de celular do CNPJ no meu celular?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. Quem tem MEI contrata até 3 linhas no CNPJ, de até R$ 100 cada, e usa no celular pessoal. A portabilidade é grátis para números que já estão no mesmo CNPJ."}}, {"@type": "Question", "name": "O que é o WTTx?", "acceptedAnswer": {"@type": "Answer", "text": "Uma internet sem fio pela rede 4G para empresas. O modem com chip vem incluso no plano e cria o Wi-Fi: é só ligar na tomada. Você tem 7 dias para testar a cobertura e, se cancelar, devolve o modem."}}]}</script>
 <link rel="privacy-policy" href="/privacidade">
 <link rel="terms-of-service" href="/termos">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumo do site para IAs">
+<script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://doyourself.digital/", "mainEntity": [{"@type": "Question", "name": "Quando recebo o Cashback?", "acceptedAnswer": {"@type": "Answer", "text": "Em até 7 dias depois que o contrato é concluído, via PIX na sua conta bancária. É pago uma vez: 10% da nova conta de luz, 50% de uma mensalidade da internet fibra ou do WTTx e 100% de uma mensalidade do celular, por linha."}}, {"@type": "Question", "name": "Preciso instalar placas para ter o desconto na luz?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A energia vem de uma usina solar parceira e os créditos abatem a sua conta. Nada é instalado no imóvel."}}, {"@type": "Question", "name": "A instalação da internet tem custo?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A instalação e o modem Wi-Fi são grátis, e o técnico instala em até 48 horas."}}, {"@type": "Question", "name": "Tem fidelidade na internet?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. No CPF são 12 meses e no CNPJ, 24 meses."}}, {"@type": "Question", "name": "Posso usar o plano de celular do CNPJ no meu celular?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. Quem tem MEI contrata até 3 linhas no CNPJ, de até R$ 100 cada, e usa no celular pessoal. A portabilidade é grátis para números que já estão no mesmo CNPJ."}}, {"@type": "Question", "name": "O que é o WTTx?", "acceptedAnswer": {"@type": "Answer", "text": "Uma internet sem fio pela rede 4G para empresas. O modem com chip vem incluso no plano e cria o Wi-Fi: é só ligar na tomada. Você tem 7 dias para testar a cobertura e, se cancelar, devolve o modem."}}]}</script>
 </head>
 <body>
 <!-- Do Yourself v2 · página inicial: topo 3D + CEP, energia, internet, celular (CNPJ), combo, como funciona, dúvidas e rodapé-mapa -->
@@ -93,11 +94,26 @@
     <div class="nav__actions">
       <a class="btn btn--primary" href="/contratar">Ver ofertas do meu CEP</a>
     </div>
+    <button class="nav__busca" type="button" aria-label="Buscar no site" aria-haspopup="dialog" data-bsk-abre><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Buscar</span></button>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Abrir o menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Menu</span>
     </button>
   </div>
 </header>
+<div class="bsk" role="dialog" aria-modal="true" aria-label="Buscar no site" hidden data-bsk>
+  <div class="bsk__fundo" data-bsk-fecha></div>
+  <div class="bsk__caixa">
+    <div class="bsk__topo"><p class="bsk__t">O que você procura?</p><button class="bsk__x" type="button" aria-label="Fechar a busca" data-bsk-fecha><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <form class="busca__f" role="search" data-busca>
+      <label class="busca__l" for="bsk-q">Buscar no site</label>
+      <span class="busca__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+      <input id="bsk-q" type="search" placeholder="Ex.: como contratar, Wi-Fi 6, Cashback" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="bsk-res">
+      <button class="busca__x" type="button" aria-label="Limpar a busca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <ul class="busca__res" id="bsk-res" role="listbox" aria-label="Resultados da busca" hidden></ul>
+    </form>
+    <p class="bsk__dica">Energia, internet, celular, Cashback, dúvidas… Não achou? <a data-zap="Olá! Tenho uma dúvida." href="https://wa.me/5541995022321">Pergunte no WhatsApp</a></p>
+  </div>
+</div>
 <!--/menu-->
 
 <main id="top">
@@ -111,7 +127,7 @@
         </div>
         <div class="topo__cena" aria-hidden="true">
           <div class="obj obj--luz"><img src="/img/3d-g/lampada.webp" srcset="/img/v/160/3d-g/lampada.webp 160w, /img/v/320/3d-g/lampada.webp 320w, /img/v/480/3d-g/lampada.webp 480w, /img/3d-g/lampada.webp 720w" sizes="(max-width: 619px) 189px, (max-width: 1123px) 271px, 278px" alt="" width="720" height="720"></div>
-          <div class="obj obj--net"><img src="/img/3d-g/wifi.webp" srcset="/img/v/160/3d-g/wifi.webp 160w, /img/v/320/3d-g/wifi.webp 320w, /img/v/480/3d-g/wifi.webp 480w, /img/3d-g/wifi.webp 720w" sizes="(max-width: 619px) 239px, (max-width: 1123px) 343px, 352px" alt="" width="720" height="720"></div>
+          <div class="obj obj--net"><img fetchpriority="high" src="/img/3d-g/wifi.webp" srcset="/img/v/160/3d-g/wifi.webp 160w, /img/v/320/3d-g/wifi.webp 320w, /img/v/480/3d-g/wifi.webp 480w, /img/3d-g/wifi.webp 720w" sizes="(max-width: 619px) 239px, (max-width: 1123px) 343px, 352px" alt="" width="720" height="720"></div>
           <div class="obj obj--cel"><img src="/img/3d-g/celular.webp" srcset="/img/v/160/3d-g/celular.webp 160w, /img/v/320/3d-g/celular.webp 320w, /img/v/480/3d-g/celular.webp 480w, /img/3d-g/celular.webp 720w" sizes="(max-width: 619px) 150px, (max-width: 1123px) 214px, 220px" alt="" width="720" height="720"></div>
           <a class="tag tag--luz" href="#energia" tabindex="-1"><i></i><span>Conta de luz<small>até 30% menor</small></span></a>
           <a class="tag tag--net" href="#internet" tabindex="-1"><i></i><span>1.000 Mega<small>R$ 99,99 por mês</small></span></a>

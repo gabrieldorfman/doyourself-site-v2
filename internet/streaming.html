@@ -18,7 +18,7 @@
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/kit/system.css">
 <link rel="stylesheet" href="/kit/ui/cards.css">
 <link rel="stylesheet" href="/kit/motion/motion.css">
@@ -47,10 +47,10 @@
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('gs');setTimeout(()=>{if(!window.gsap)document.documentElement.classList.remove('gs')},2500)}</script>
 <script src="/js/config.js"></script>
 <script src="/js/rastreio.js" defer></script>
-<script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://doyourself.digital/internet/streaming", "mainEntity": [{"@type": "Question", "name": "O streaming já vem no preço?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O valor do plano já inclui a internet, o modem Wi-Fi, a instalação e o aplicativo."}}, {"@type": "Question", "name": "Posso ter dois streamings no mesmo plano?", "acceptedAnswer": {"@type": "Answer", "text": "Cada plano vem com um aplicativo, que você escolhe na contratação. O 2.000 Mega é o único que vem com quatro."}}, {"@type": "Question", "name": "Já assino um deles. E agora?", "acceptedAnswer": {"@type": "Answer", "text": "No Paramount+ e no Globoplay, dá para entrar com a sua conta. Na HBO Max, crie outra, com outro e-mail. No YouTube Premium, cancele antes a assinatura paga."}}, {"@type": "Question", "name": "Tem anúncio?", "acceptedAnswer": {"@type": "Answer", "text": "O Globoplay e a HBO Max são as versões com anúncios. O YouTube Premium é sem anúncios."}}, {"@type": "Question", "name": "Como eu ativo?", "acceptedAnswer": {"@type": "Answer", "text": "Pelo celular, em poucos passos, depois da instalação. Veja como entrar ."}}, {"@type": "Question", "name": "Posso tirar o streaming do plano?", "acceptedAnswer": {"@type": "Answer", "text": "No 600 Mega dá para escolher só internet. No 800 Mega o YouTube Premium já faz parte. Veja todos os planos ."}}, {"@type": "Question", "name": "Funciona em qualquer TV?", "acceptedAnswer": {"@type": "Answer", "text": "Precisa ser uma Smart TV ou ter um aparelho com o aplicativo. Também dá para assistir no celular e no computador."}}, {"@type": "Question", "name": "Empresa também recebe?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O streaming vem só nos planos no CPF."}}]}</script>
 <link rel="privacy-policy" href="/privacidade">
 <link rel="terms-of-service" href="/termos">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumo do site para IAs">
+<script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://doyourself.digital/internet/streaming", "mainEntity": [{"@type": "Question", "name": "O streaming já vem no preço?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O valor do plano já inclui a internet, o modem Wi-Fi, a instalação e o aplicativo."}}, {"@type": "Question", "name": "Posso ter dois streamings no mesmo plano?", "acceptedAnswer": {"@type": "Answer", "text": "Cada plano vem com um aplicativo, que você escolhe na contratação. O 2.000 Mega é o único que vem com quatro."}}, {"@type": "Question", "name": "Já assino um deles. E agora?", "acceptedAnswer": {"@type": "Answer", "text": "No Paramount+ e no Globoplay, dá para entrar com a sua conta. Na HBO Max, crie outra, com outro e-mail. No YouTube Premium, cancele antes a assinatura paga."}}, {"@type": "Question", "name": "Tem anúncio?", "acceptedAnswer": {"@type": "Answer", "text": "O Globoplay e a HBO Max são as versões com anúncios. O YouTube Premium é sem anúncios."}}, {"@type": "Question", "name": "Como eu ativo?", "acceptedAnswer": {"@type": "Answer", "text": "Pelo celular, em poucos passos, depois da instalação. Veja como entrar ."}}, {"@type": "Question", "name": "Posso tirar o streaming do plano?", "acceptedAnswer": {"@type": "Answer", "text": "No 600 Mega dá para escolher só internet. No 800 Mega o YouTube Premium já faz parte. Veja todos os planos ."}}, {"@type": "Question", "name": "Funciona em qualquer TV?", "acceptedAnswer": {"@type": "Answer", "text": "Precisa ser uma Smart TV ou ter um aparelho com o aplicativo. Também dá para assistir no celular e no computador."}}, {"@type": "Question", "name": "Empresa também recebe?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O streaming vem só nos planos no CPF."}}]}</script>
 </head>
 <body>
 <!-- Do Yourself v2 · Internet com streaming (/internet/streaming) -->
@@ -93,11 +93,26 @@
     <div class="nav__actions">
       <a class="btn btn--primary" href="/contratar">Ver ofertas do meu CEP</a>
     </div>
+    <button class="nav__busca" type="button" aria-label="Buscar no site" aria-haspopup="dialog" data-bsk-abre><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Buscar</span></button>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Abrir o menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Menu</span>
     </button>
   </div>
 </header>
+<div class="bsk" role="dialog" aria-modal="true" aria-label="Buscar no site" hidden data-bsk>
+  <div class="bsk__fundo" data-bsk-fecha></div>
+  <div class="bsk__caixa">
+    <div class="bsk__topo"><p class="bsk__t">O que você procura?</p><button class="bsk__x" type="button" aria-label="Fechar a busca" data-bsk-fecha><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <form class="busca__f" role="search" data-busca>
+      <label class="busca__l" for="bsk-q">Buscar no site</label>
+      <span class="busca__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+      <input id="bsk-q" type="search" placeholder="Ex.: como contratar, Wi-Fi 6, Cashback" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="bsk-res">
+      <button class="busca__x" type="button" aria-label="Limpar a busca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <ul class="busca__res" id="bsk-res" role="listbox" aria-label="Resultados da busca" hidden></ul>
+    </form>
+    <p class="bsk__dica">Energia, internet, celular, Cashback, dúvidas… Não achou? <a data-zap="Olá! Tenho uma dúvida." href="https://wa.me/5541995022321">Pergunte no WhatsApp</a></p>
+  </div>
+</div>
 <!--/menu-->
 <main id="top" class="pg-gm pg-st">
   <section class="topo topo--pg topo--so topo--net" aria-labelledby="hero-h" data-bar-hero>

@@ -18,7 +18,7 @@
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/kit/system.css">
 <link rel="stylesheet" href="/kit/ui/cards.css">
 <link rel="stylesheet" href="/kit/motion/motion.css">
@@ -48,10 +48,10 @@
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('gs');setTimeout(()=>{if(!window.gsap)document.documentElement.classList.remove('gs')},2500)}</script>
 <script src="/js/config.js"></script>
 <script src="/js/rastreio.js" defer></script>
-<script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://doyourself.digital/energia/comercio", "mainEntity": [{"@type": "Question", "name": "Sou MEI. Posso contratar?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. A contratação segue o nome que está na conta de luz, CPF ou CNPJ."}}, {"@type": "Question", "name": "O ponto é alugado. Tem problema?", "acceptedAnswer": {"@type": "Answer", "text": "Não, se a conta de luz estiver no seu nome ou no da empresa. Não há obra no imóvel."}}, {"@type": "Question", "name": "Preciso parar o negócio para instalar?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Não há instalação e a luz não é desligada."}}, {"@type": "Question", "name": "E se faltar luz?", "acceptedAnswer": {"@type": "Answer", "text": "Você liga para a distribuidora da sua cidade, como hoje. Os fios e o atendimento continuam com ela."}}, {"@type": "Question", "name": "A conta de luz zera?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O desconto vale para a energia que você consome. O custo mínimo da ligação e a iluminação pública continuam."}}, {"@type": "Question", "name": "Quando vem a primeira conta com desconto?", "acceptedAnswer": {"@type": "Answer", "text": "Pode levar até 90 dias depois da assinatura, que é o tempo de ligar os créditos à sua conta."}}, {"@type": "Question", "name": "Vou receber uma ou duas contas?", "acceptedAnswer": {"@type": "Answer", "text": "Depende da empresa parceira que atende a sua região. Se forem duas, a soma delas é a que fica menor. O atendente explica antes de você assinar."}}, {"@type": "Question", "name": "A conta precisa estar no meu nome?", "acceptedAnswer": {"@type": "Answer", "text": "Para assinar, quem contrata precisa ser o responsável pela conta. Se ela estiver em outro nome, a gente orienta a troca."}}, {"@type": "Question", "name": "Como recebo o Cashback?", "acceptedAnswer": {"@type": "Answer", "text": "Você recebe 10% da nova conta, uma única vez, via PIX na sua conta bancária, em até 7 dias depois da biometria do contrato."}}]}</script>
 <link rel="privacy-policy" href="/privacidade">
 <link rel="terms-of-service" href="/termos">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumo do site para IAs">
+<script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://doyourself.digital/energia/comercio", "mainEntity": [{"@type": "Question", "name": "Sou MEI. Posso contratar?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. A contratação segue o nome que está na conta de luz, CPF ou CNPJ."}}, {"@type": "Question", "name": "O ponto é alugado. Tem problema?", "acceptedAnswer": {"@type": "Answer", "text": "Não, se a conta de luz estiver no seu nome ou no da empresa. Não há obra no imóvel."}}, {"@type": "Question", "name": "Preciso parar o negócio para instalar?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Não há instalação e a luz não é desligada."}}, {"@type": "Question", "name": "E se faltar luz?", "acceptedAnswer": {"@type": "Answer", "text": "Você liga para a distribuidora da sua cidade, como hoje. Os fios e o atendimento continuam com ela."}}, {"@type": "Question", "name": "A conta de luz zera?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O desconto vale para a energia que você consome. O custo mínimo da ligação e a iluminação pública continuam."}}, {"@type": "Question", "name": "Quando vem a primeira conta com desconto?", "acceptedAnswer": {"@type": "Answer", "text": "Pode levar até 90 dias depois da assinatura, que é o tempo de ligar os créditos à sua conta."}}, {"@type": "Question", "name": "Vou receber uma ou duas contas?", "acceptedAnswer": {"@type": "Answer", "text": "Depende da empresa parceira que atende a sua região. Se forem duas, a soma delas é a que fica menor. O atendente explica antes de você assinar."}}, {"@type": "Question", "name": "A conta precisa estar no meu nome?", "acceptedAnswer": {"@type": "Answer", "text": "Para assinar, quem contrata precisa ser o responsável pela conta. Se ela estiver em outro nome, a gente orienta a troca."}}, {"@type": "Question", "name": "Como recebo o Cashback?", "acceptedAnswer": {"@type": "Answer", "text": "Você recebe 10% da nova conta, uma única vez, via PIX na sua conta bancária, em até 7 dias depois da biometria do contrato."}}]}</script>
 </head>
 <body>
 <!-- Do Yourself v2 · Energia para comércios (/energia/comercio) -->
@@ -94,11 +94,26 @@
     <div class="nav__actions">
       <a class="btn btn--primary" href="/contratar">Ver ofertas do meu CEP</a>
     </div>
+    <button class="nav__busca" type="button" aria-label="Buscar no site" aria-haspopup="dialog" data-bsk-abre><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Buscar</span></button>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Abrir o menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Menu</span>
     </button>
   </div>
 </header>
+<div class="bsk" role="dialog" aria-modal="true" aria-label="Buscar no site" hidden data-bsk>
+  <div class="bsk__fundo" data-bsk-fecha></div>
+  <div class="bsk__caixa">
+    <div class="bsk__topo"><p class="bsk__t">O que você procura?</p><button class="bsk__x" type="button" aria-label="Fechar a busca" data-bsk-fecha><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <form class="busca__f" role="search" data-busca>
+      <label class="busca__l" for="bsk-q">Buscar no site</label>
+      <span class="busca__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+      <input id="bsk-q" type="search" placeholder="Ex.: como contratar, Wi-Fi 6, Cashback" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="bsk-res">
+      <button class="busca__x" type="button" aria-label="Limpar a busca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <ul class="busca__res" id="bsk-res" role="listbox" aria-label="Resultados da busca" hidden></ul>
+    </form>
+    <p class="bsk__dica">Energia, internet, celular, Cashback, dúvidas… Não achou? <a data-zap="Olá! Tenho uma dúvida." href="https://wa.me/5541995022321">Pergunte no WhatsApp</a></p>
+  </div>
+</div>
 <!--/menu-->
 
 <main id="top" class="pg-luz">

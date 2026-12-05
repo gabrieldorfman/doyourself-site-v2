@@ -18,7 +18,7 @@
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/kit/system.css">
 <link rel="stylesheet" href="/kit/ui/cards.css">
 <link rel="stylesheet" href="/kit/motion/motion.css">
@@ -46,10 +46,10 @@
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('gs');setTimeout(()=>{if(!window.gsap)document.documentElement.classList.remove('gs')},2500)}</script>
 <script src="/js/config.js"></script>
 <script src="/js/rastreio.js" defer></script>
-<script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://doyourself.digital/internet/empresa", "mainEntity": [{"@type": "Question", "name": "MEI pode contratar?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. O MEI tem CNPJ e contrata os mesmos planos, com os mesmos preços."}}, {"@type": "Question", "name": "A internet pode ser instalada em outro endereço?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. A instalação não precisa ser no endereço do cadastro do CNPJ. Cada CNPJ pode ter até 2 contratos, inclusive matriz e filial."}}, {"@type": "Question", "name": "A VPN e os sistemas da empresa funcionam?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Os planos usam IP dinâmico, e a VPN funciona normalmente: é só seguir as orientações da sua área de TI."}}, {"@type": "Question", "name": "A internet tem limite de dados?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Os planos não têm franquia: a empresa usa à vontade."}}, {"@type": "Question", "name": "Os planos para empresa têm streaming?", "acceptedAnswer": {"@type": "Answer", "text": "Não. No lugar do streaming vêm ferramentas para o negócio, que mudam conforme o plano."}}, {"@type": "Question", "name": "Quais as formas de pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Débito em conta, com os preços que aparecem no site, nos bancos Banco do Brasil, Bradesco, C6 Bank, Inter, Itaú, Nubank e Santander. No boleto ou no PIX, a mensalidade fica R$ 10 mais cara."}}, {"@type": "Question", "name": "Tem fidelidade?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Os planos no CNPJ têm fidelidade de 24 meses."}}, {"@type": "Question", "name": "E se a fibra não chegar na minha empresa?", "acceptedAnswer": {"@type": "Answer", "text": "Existe o WTTx , a internet sem fio pela rede 4G para CNPJ. Chame no WhatsApp e a gente consulta a cobertura."}}, {"@type": "Question", "name": "Quando recebo o Cashback?", "acceptedAnswer": {"@type": "Answer", "text": "Em até 7 dias depois que o contrato é concluído, via PIX na sua conta bancária. É pago uma vez: 50% de uma mensalidade do plano."}}]}</script>
 <link rel="privacy-policy" href="/privacidade">
 <link rel="terms-of-service" href="/termos">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumo do site para IAs">
+<script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://doyourself.digital/internet/empresa", "mainEntity": [{"@type": "Question", "name": "MEI pode contratar?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. O MEI tem CNPJ e contrata os mesmos planos, com os mesmos preços."}}, {"@type": "Question", "name": "A internet pode ser instalada em outro endereço?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. A instalação não precisa ser no endereço do cadastro do CNPJ. Cada CNPJ pode ter até 2 contratos, inclusive matriz e filial."}}, {"@type": "Question", "name": "A VPN e os sistemas da empresa funcionam?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Os planos usam IP dinâmico, e a VPN funciona normalmente: é só seguir as orientações da sua área de TI."}}, {"@type": "Question", "name": "A internet tem limite de dados?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Os planos não têm franquia: a empresa usa à vontade."}}, {"@type": "Question", "name": "Os planos para empresa têm streaming?", "acceptedAnswer": {"@type": "Answer", "text": "Não. No lugar do streaming vêm ferramentas para o negócio, que mudam conforme o plano."}}, {"@type": "Question", "name": "Quais as formas de pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Débito em conta, com os preços que aparecem no site, nos bancos Banco do Brasil, Bradesco, C6 Bank, Inter, Itaú, Nubank e Santander. No boleto ou no PIX, a mensalidade fica R$ 10 mais cara."}}, {"@type": "Question", "name": "Tem fidelidade?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Os planos no CNPJ têm fidelidade de 24 meses."}}, {"@type": "Question", "name": "E se a fibra não chegar na minha empresa?", "acceptedAnswer": {"@type": "Answer", "text": "Existe o WTTx , a internet sem fio pela rede 4G para CNPJ. Chame no WhatsApp e a gente consulta a cobertura."}}, {"@type": "Question", "name": "Quando recebo o Cashback?", "acceptedAnswer": {"@type": "Answer", "text": "Em até 7 dias depois que o contrato é concluído, via PIX na sua conta bancária. É pago uma vez: 50% de uma mensalidade do plano."}}]}</script>
 </head>
 <body>
 <!-- Do Yourself v2 · Internet fibra para empresa (/internet/empresa) -->
@@ -92,11 +92,26 @@
     <div class="nav__actions">
       <a class="btn btn--primary" href="/contratar">Ver ofertas do meu CEP</a>
     </div>
+    <button class="nav__busca" type="button" aria-label="Buscar no site" aria-haspopup="dialog" data-bsk-abre><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Buscar</span></button>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Abrir o menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Menu</span>
     </button>
   </div>
 </header>
+<div class="bsk" role="dialog" aria-modal="true" aria-label="Buscar no site" hidden data-bsk>
+  <div class="bsk__fundo" data-bsk-fecha></div>
+  <div class="bsk__caixa">
+    <div class="bsk__topo"><p class="bsk__t">O que você procura?</p><button class="bsk__x" type="button" aria-label="Fechar a busca" data-bsk-fecha><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <form class="busca__f" role="search" data-busca>
+      <label class="busca__l" for="bsk-q">Buscar no site</label>
+      <span class="busca__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+      <input id="bsk-q" type="search" placeholder="Ex.: como contratar, Wi-Fi 6, Cashback" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="bsk-res">
+      <button class="busca__x" type="button" aria-label="Limpar a busca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <ul class="busca__res" id="bsk-res" role="listbox" aria-label="Resultados da busca" hidden></ul>
+    </form>
+    <p class="bsk__dica">Energia, internet, celular, Cashback, dúvidas… Não achou? <a data-zap="Olá! Tenho uma dúvida." href="https://wa.me/5541995022321">Pergunte no WhatsApp</a></p>
+  </div>
+</div>
 <!--/menu-->
 
 <main id="top" class="pg-emp">

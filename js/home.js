@@ -344,6 +344,30 @@
      só é baixado quando o cliente toca na caixa. Regras: na home, os resultados levam sempre a outras páginas;
      nas outras páginas, o que é da página aparece primeiro e depois o resto do site. Se a busca cita outro
      serviço (ex.: "como contratar energia" na página do combo), vale o serviço citado. Enter vai para o primeiro. */
+  /* Busca no menu (05/12): a lupa do menu abre a mesma busca numa janela (.bsk, em _partes/menu.html). */
+  const bsk = $('[data-bsk]');
+  if (bsk) {
+    let volta = null;
+    const abreB = () => {
+      volta = document.activeElement; bsk.hidden = false; document.body.classList.add('bsk-aberta');
+      if (nav && nav.classList.contains('is-open') && tg) tg.click();
+      requestAnimationFrame(() => { bsk.classList.add('is-on'); $('input', bsk).focus(); });
+    };
+    const fechaB = () => {
+      bsk.classList.remove('is-on'); document.body.classList.remove('bsk-aberta');
+      setTimeout(() => { bsk.hidden = true; }, reduz ? 0 : 200);
+      if (volta && volta.focus) volta.focus();
+    };
+    $$('[data-bsk-abre]').forEach((b) => b.addEventListener('click', abreB));
+    $$('[data-bsk-fecha]', bsk).forEach((b) => b.addEventListener('click', fechaB));
+    bsk.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented) fechaB(); });
+    bsk.addEventListener('click', (e) => { const l = e.target.closest('.busca__res a'); if (l && l.getAttribute('href').startsWith('#')) fechaB(); });
+    addEventListener('keydown', (e) => { // "/" abre a busca no computador
+      const el = document.activeElement;
+      if (e.key === '/' && bsk.hidden && !/input|textarea|select/i.test(el.tagName) && !el.isContentEditable) { e.preventDefault(); abreB(); }
+    });
+  }
+
   $$('[data-busca]').forEach((f) => {
     const q = $('input', f), lista = document.getElementById(q.getAttribute('aria-controls')), limpa = $('.busca__x', f);
     const aqui = location.pathname.replace(/\.html$/, '').replace(/\/(index)?$/, '') || '/';
@@ -449,7 +473,7 @@
       // no celular, sobe a caixa para o alto da tela, para os resultados caberem acima do teclado
       // no computador, só sobe se faltar espaço embaixo para os resultados
       const y = f.getBoundingClientRect().top, cel = matchMedia('(max-width: 767px)').matches;
-      if (cel ? y > 110 : innerHeight - y < 420) scrollBy({ top: y - (cel ? 84 : 110), behavior: 'smooth' });
+      if (!f.closest('.bsk') && (cel ? y > 110 : innerHeight - y < 420)) scrollBy({ top: y - (cel ? 84 : 110), behavior: 'smooth' });
       if (q.value.trim()) roda();
     });
     q.addEventListener('input', roda);
@@ -457,7 +481,7 @@
       const n = $$('[role=option]', lista).length;
       if (e.key === 'ArrowDown' && n) { e.preventDefault(); if (lista.hidden) { mostra(q.value); } marca((ativo + 1) % n); }
       else if (e.key === 'ArrowUp' && n) { e.preventDefault(); marca((ativo - 1 + n) % n); }
-      else if (e.key === 'Escape') { if (!lista.hidden) { e.stopPropagation(); fecha(); } else if (q.value) { q.value = ''; limpa.hidden = true; } }
+      else if (e.key === 'Escape') { if (!lista.hidden) { e.stopPropagation(); fecha(); } else if (q.value) { e.preventDefault(); q.value = ''; limpa.hidden = true; } }
     });
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
