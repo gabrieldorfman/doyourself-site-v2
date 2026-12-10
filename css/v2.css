@@ -2,8 +2,8 @@
    Cores por serviço: internet = azul, celular = verde, energia = laranja; marca = verde Do Yourself */
 :root {
   --net: #2f6fad; --net-ink: #1d4f82; --net-tint: #eaf2fb; --net-soft: #cfe2f6; --net-noite: #0f2238;
-  --cel: #188752; --cel-ink: #12643d; --cel-tint: #e7f4ec;
-  --luz: #d9670f; --luz-ink: #a1490c; --luz-tint: #fdf0e2;
+  --cel: #188752; --cel-ink: #0f5f39; --cel-tint: #e7f4ec;
+  --luz: #e2700f; --luz-ink: #9a4508; --luz-tint: #fdf0e2;
   --marca: #40745c; --marca-viva: #16c172; --marca-tint: #e3f2ea;
 }
 .nav__logo img { display: block; height: 34px; width: auto; }
@@ -31,7 +31,7 @@
 .hero-dy .cta-pill { margin-top: var(--s-7); }
 .oferta { position: absolute; left: 24px; bottom: 24px; width: min(330px, calc(100% - 48px)); padding: 20px 22px; border-radius: 22px; background: var(--net-noite); color: #fff;
   box-shadow: 0 24px 60px -20px rgb(15 34 56 / .6); }
-.oferta__selo { display: inline-block; padding: 5px 10px; border-radius: 999px; background: #e7c66b; color: #3b2c06; font: 600 11px/1 var(--font-text); letter-spacing: .04em; }
+.oferta__selo { display: inline-block; padding: 5px 10px; border-radius: 999px; background: var(--ouro); color: #3b2c06; font: 600 11px/1 var(--font-text); letter-spacing: .04em; }
 .oferta__num { margin: 10px 0 0; font: 400 46px/1 var(--font-display); letter-spacing: -0.04em; }
 .oferta__num small { font-size: 18px; margin-left: 4px; letter-spacing: 0; }
 .oferta__det { margin: 6px 0 0; font-size: 14px; color: #c9d6e6; }
@@ -91,11 +91,11 @@ a:hover .ic3d img, .bnf:hover .ic3d img { transform: translateY(-4px) rotate(-3d
 .lq-card.is-on { flex: 1 1 auto; cursor: default; background: var(--net-tint); border-color: var(--net); box-shadow: 0 30px 70px -30px rgb(29 79 130 / .45); }
 .lq--tint:not(.is-on) { background: #f6faff; }
 .lq--premium { background: var(--net-noite) !important; color: #fff; border-color: #24405f; }
-.lq--premium.is-on { border-color: #e7c66b; }
+.lq--premium.is-on { border-color: var(--ouro); }
 .lq-selo { display: inline-block; align-self: start; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--net); color: var(--net-ink); font: 700 11px/1 var(--font-text); letter-spacing: .05em; white-space: nowrap; }
 .lq-tarja .lq-selo { white-space: normal; max-width: 112px; text-align: center; font-size: 10px; line-height: 1.25; padding: 5px 8px; }
 .is-on .lq-selo { background: var(--net); color: #fff; }
-.lq--premium .lq-selo { background: #e7c66b; border-color: #e7c66b; color: #3b2c06; }
+.lq--premium .lq-selo { background: var(--ouro); border-color: var(--ouro); color: #3b2c06; }
 .lq-num { margin: 14px 0 0; font: 400 22px/1 var(--font-display); letter-spacing: -0.02em; color: var(--net-ink); }
 .lq-num b { font-weight: 400; font-size: 92px; letter-spacing: -0.05em; margin-right: 6px; }
 .lq--premium .lq-num { color: #fff; }
@@ -117,7 +117,7 @@ a:hover .ic3d img, .bnf:hover .ic3d img { transform: translateY(-4px) rotate(-3d
 .lq-det { list-style: none; margin: 24px 0 0; padding: 18px 0; border-block: 1px solid color-mix(in oklab, currentColor 18%, transparent); display: grid; gap: 14px; }
 .lq-det li { display: grid; grid-template-columns: 22px 92px 1fr; align-items: center; gap: 10px; font-size: 15px; }
 .lq-det svg { width: 22px; height: 22px; fill: none; stroke: var(--net); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.lq--premium .lq-det svg { stroke: #e7c66b; }
+.lq--premium .lq-det svg { stroke: var(--ouro); }
 .lq-det span { color: color-mix(in oklab, currentColor 70%, transparent); }
 .lq-det b { font-weight: 600; }
 .lq-rot { margin: 22px 0 10px; font-size: 13px; font-weight: 600; color: color-mix(in oklab, currentColor 65%, transparent); }
@@ -132,11 +132,11 @@ a:hover .ic3d img, .bnf:hover .ic3d img { transform: translateY(-4px) rotate(-3d
 .lq-op__dot { width: 34px; height: 34px; border-radius: 8px; background: var(--net-tint); }
 .lq-op.is-on { border-color: var(--net); box-shadow: inset 0 0 0 1px var(--net); }
 .lq--premium .lq-op { background: #16304d; border-color: #2c4a6c; color: #fff; }
-.lq--premium .lq-op.is-on { border-color: #e7c66b; box-shadow: inset 0 0 0 1px #e7c66b; }
+.lq--premium .lq-op.is-on { border-color: var(--ouro); box-shadow: inset 0 0 0 1px var(--ouro); }
 .lq-inclui { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 8px 16px; border-radius: 14px; border: 1.5px solid var(--net); background: #fff; font-weight: 500; }
 .lq-inclui span { display: flex; align-items: center; gap: 10px; } .lq-inclui img { height: 26px; }
 .lq-inclui b { color: var(--net); font-weight: 600; font-size: 14px; }
-.lq--premium .lq-inclui { background: #16304d; border-color: #e7c66b; } .lq--premium .lq-inclui b { color: #e7c66b; }
+.lq--premium .lq-inclui { background: #16304d; border-color: var(--ouro); } .lq--premium .lq-inclui b { color: var(--ouro); }
 .lq-resumo { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid color-mix(in oklab, currentColor 18%, transparent); font-size: 15px; }
 .lq-de { margin: 12px 0 0; font-size: 14px; text-decoration: line-through; color: color-mix(in oklab, currentColor 55%, transparent); }
 .lq-preco { margin: 2px 0 0; display: flex; align-items: baseline; font-family: var(--font-display); letter-spacing: -0.03em; color: var(--net-ink); border-radius: 10px; }
@@ -153,7 +153,7 @@ a:hover .ic3d img, .bnf:hover .ic3d img { transform: translateY(-4px) rotate(-3d
 .lq-cb b { font-size: 16px; }
 .lq-btn { display: flex; align-items: center; justify-content: center; height: 56px; margin-top: 14px; border-radius: 999px; background: var(--net); color: #fff; text-decoration: none; font: 600 17px/1 var(--font-text); transition: background .2s, transform .2s; }
 .lq-btn:hover { background: var(--net-ink); transform: translateY(-1px); }
-.lq--premium .lq-btn { background: #e7c66b; color: #2b2005; } .lq--premium .lq-btn:hover { background: #f0d585; }
+.lq--premium .lq-btn { background: var(--ouro); color: #2b2005; } .lq--premium .lq-btn:hover { background: #f0d585; }
 .lq-pontos { display: none; }
 /* troca de estado ou de aba: os cartões saem e voltam em sequência */
 .lq-palco.is-saindo .lq-card { opacity: 0; transform: translateY(10px) scale(.98); transition: opacity .2s, transform .2s; }

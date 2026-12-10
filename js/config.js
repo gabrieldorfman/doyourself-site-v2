@@ -86,7 +86,7 @@ DY.rotas = {
   'app-paramount':   { r: 'Paramount+', href: '/aplicativos/paramount', pronta: true },
   'app-youtube':     { r: 'YouTube Premium', href: '/aplicativos/youtube', pronta: true },
   ajuda:             { r: 'Central de ajuda', href: '/ajuda', pronta: true },
-  suporte:           { r: 'Suporte 24 horas', href: '/ajuda/suporte', pronta: true },
+  suporte:           { r: 'Suporte no WhatsApp', href: '/ajuda/suporte', pronta: true },
   biometria:         { r: 'Como fazer a biometria', href: '/ajuda/biometria', pronta: true },
   'ajuda-internet':  { r: 'Ajuda com a internet', href: '/ajuda/internet', pronta: true },
   'ajuda-celular':   { r: 'Ajuda com o celular', href: '/ajuda/celular', pronta: true },
@@ -133,10 +133,10 @@ const detNet = (down, up, wifi, premium) => {
 };
 const SO = (preco, de, resumo) => ({ nome: 'Somente Internet', preco, de, resumo });
 const PARA = (preco, de, resumo, logo = 'paramount') => ({ nome: 'Paramount+', logo, preco, de, resumo });
-const GLOBO = (preco, de, resumo) => ({ nome: 'GloboPlay', logo: 'globoplay', preco, de, resumo });
+const GLOBO = (preco, de, resumo) => ({ nome: 'Globoplay', logo: 'globoplay', preco, de, resumo });
 const HBO = (preco, de, resumo) => ({ nome: 'HBO Max', logo: 'hbo-max', preco, de, resumo });
 
-// Peças reaproveitadas entre os blocos de estados (base: ofertas de NOVEMBRO/2026, válidas até 01/12/2026)
+// Peças reaproveitadas entre os blocos de estados (base: books de DEZEMBRO/2026; fibra válida até 05/01/2027)
 // Valores no débito em conta; no boleto ou PIX, R$ 10,00 a mais por mês.
 const W56 = '5', W67 = '6'; // 300 a 800 Mega: Wi-Fi 5 · 1.000 Mega: Wi-Fi 6 · 2.000 Mega: Wi-Fi 7
 const net800 = { id: '800', variante: 'soft', selo: 'COM YOUTUBE PREMIUM', num: '800', unidade: 'MEGA',
@@ -147,10 +147,10 @@ const net1000 = { id: '1000', variante: 'premium', selo: 'OFERTA DO MÊS', num: 
   opcoes: [SO(99.99, 189.99, '1.000 Mega'), PARA(149.99, 199.99, '1.000 Mega + Paramount+', 'paramount-44'), HBO(159.99, 219.99, '1.000 Mega + HBO Max')], opcaoPadrao: 0, de: 189.99, tarja: { streaming: ['paramount', 'hbo-max'] } };
 const net600 = { id: '600', variante: 'tint', selo: 'ESSENCIAL', num: '600', unidade: 'MEGA',
   detalhes: detNet('600 Mega', '300 Mega', W56), apps: ['aya-books', 'aya-bancah', 'paramount'], tituloAcao: 'Personalize o seu plano',
-  opcoes: [SO(109.99, 149.99, '600 Mega'), PARA(109.99, 159.99, '600 Mega + Paramount+'), GLOBO(119.99, 159.99, '600 Mega + GloboPlay')], opcaoPadrao: 0, de: 149.99, tarja: { streaming: ['paramount', 'globoplay'] } };
+  opcoes: [SO(109.99, 149.99, '600 Mega'), PARA(109.99, 159.99, '600 Mega + Paramount+'), GLOBO(119.99, 159.99, '600 Mega + Globoplay')], opcaoPadrao: 0, de: 149.99, tarja: { streaming: ['paramount', 'globoplay'] } };
 const net2000 = { id: '2000', variante: 'premium', selo: 'WI-FI 7', num: '2000', unidade: 'MEGA',
   detalhes: detNet('2.000 Mega', '1.000 Mega', 7, true), apps: ['aya-books', 'aya-bancah', 'hbo-max', 'paramount', 'globoplay'], tituloAcao: 'Já vem incluso no seu plano',
-  opcoes: [{ nome: 'HBO Max, Paramount+, GloboPlay e Looke', logo: 'hbo-max', preco: 369.99, de: 419.99, incluso: 'quatro streamings', resumo: '2.000 Mega + 4 streamings' }], opcaoPadrao: 0, de: 419.99, tarja: { streaming: ['hbo-max', 'paramount', 'globoplay'] } };
+  opcoes: [{ nome: 'HBO Max, Paramount+, Globoplay e Looke', logo: 'hbo-max', preco: 369.99, de: 419.99, incluso: 'quatro streamings', resumo: '2.000 Mega + 4 streamings' }], opcaoPadrao: 0, de: 419.99, tarja: { streaming: ['hbo-max', 'paramount', 'globoplay'] } };
 // velocidade escrita com ponto de milhar: 1.000 Mega, 2.000 Mega
 const mega = (n) => String(n).replace(/^(\d)(\d{3})$/, '$1.$2') + ' Mega';
 const netSimples = (id, preco, de, up, wifi, selo, variante, extra) => ({ id, variante, selo, num: id.replace(/^e/, ''), unidade: 'MEGA',
@@ -177,7 +177,8 @@ DY.catalogo = {
 // Plano que abre em destaque em cada lista (a oferta foco)
 /* Página de cada plano de internet para casa (id do catálogo → endereço) */
 DY.paginaPlano = { 500: '/internet/casa/500-mega', 600: '/internet/casa/600-mega', 800: '/internet/casa/800-mega', 1000: '/internet/casa/1000-mega', 2000: '/internet/casa/2000-mega', e500: '/internet/empresa/500-mega', e600: '/internet/empresa/600-mega', e1000: '/internet/empresa/1000-mega' };
-DY.validadeOferta = '05/01/2027'; // internet fibra: ofertas de dezembro/2026 (celular e WTTx valem até 04/01/2027)
+DY.validadeOferta = '05/01/2027';
+DY.validadeMovel = '04/01/2027'; // celular e WTTx (books de dezembro/2026) // internet fibra: ofertas de dezembro/2026 (celular e WTTx valem até 04/01/2027)
 DY.boletoPix = 10; // boleto ou PIX: R$ 10,00 a mais por mês
 DY.padraoInternet = (lista) => Math.max(0, lista.findIndex((p) => p.selo === 'OFERTA DO MÊS'));
 
@@ -302,7 +303,7 @@ DY.logos = {
   'aya-bancah': { src: 'apps/aya-bancah.png', alt: 'AYA Bancah' },
   'paramount': { src: 'apps/paramount-tile.svg', alt: 'Paramount+' },
   'paramount-44': { src: 'apps/paramount-44.svg', alt: 'Paramount+' },
-  'globoplay': { src: 'apps/globoplay.webp', alt: 'GloboPlay' },
+  'globoplay': { src: 'apps/globoplay.webp', alt: 'Globoplay' },
   'hbo-max': { src: 'apps/hbo-max.webp', alt: 'HBO Max' },
   'youtube-premium': { src: 'apps/youtube-premium-logo.svg', alt: 'YouTube Premium' },
   'whatsapp': { src: 'apps/whatsapp.svg', alt: 'WhatsApp' },

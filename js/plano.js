@@ -7,9 +7,9 @@
   const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
   const c = DY.centavos, uf = () => DY.uf || 'PR', id = box.dataset.pn, mega = (n) => Number(n).toLocaleString('pt-BR') + ' Mega';
   const emp = id[0] === 'e', lista = () => DY.catalogo[emp ? 'empresa' : 'casa'][DY.blocoInternet(uf())] || []; // e500, e600, e1000: páginas de empresa
-  const LOGO = { 'Paramount+': ['paramount', 'paramount-44.svg'], GloboPlay: ['globoplay', 'globoplay.png'], 'HBO Max': ['hbo', 'hbo-max.png'], 'YouTube Premium': ['youtube', 'youtube-premium-logo.svg'] };
+  const LOGO = { 'Paramount+': ['paramount', 'paramount-44.svg'], Globoplay: ['globoplay', 'globoplay.png'], 'HBO Max': ['hbo', 'hbo-max.png'], 'YouTube Premium': ['youtube', 'youtube-premium-logo.svg'] };
   let op = id === '600' ? 1 : 0, bol = false; // no 600, o Paramount+ custa o mesmo que só internet
-  const nome = (o) => (o.nome === 'Somente Internet' ? 'Só internet' : o.nome === 'GloboPlay' ? 'Globoplay' : o.nome);
+  const nome = (o) => (o.nome === 'Somente Internet' ? 'Só internet' : o.nome === 'Globoplay' ? 'Globoplay' : o.nome);
   const lg = (o) => { const l = o.nome === 'Somente Internet' ? null : LOGO[o.nome]; return l ? `<span class="pn-lg pn-lg--${l[0]}"><img src="/img/apps/${l[1]}" alt=""></span>` : '<span class="pn-lg pn-lg--net"><img src="/img/icones/download.svg" alt=""></span>'; };
   const marca = (b) => $$('[role=radio]', b.parentElement).forEach((x) => { x.setAttribute('aria-checked', x === b); x.tabIndex = x === b ? 0 : -1; });
 
@@ -18,7 +18,7 @@
     if (!p.opcoes[op]) op = 0;
     const g = $('[data-pn-op]', box);
     if (p.opcoes.length > 1) g.innerHTML = p.opcoes.map((o, i) => `<button type="button" role="radio" aria-checked="${i === op}" tabindex="${i === op ? 0 : -1}" data-i="${i}">${lg(o)}<b>${nome(o)}</b><small>${DY.brl(c(o.preco))}</small></button>`).join('');
-    else { g.removeAttribute('role'); g.removeAttribute('aria-label'); g.innerHTML = id === '500' || emp ? '' : id === '2000' ? [['Paramount+'], ['GloboPlay'], ['HBO Max']].map(([n]) => lg({ nome: n })).join('') : `<div>${lg(p.opcoes[0])}${nome(p.opcoes[0])} incluso</div>`; if (id === '2000') g.innerHTML = `<div class="pn__qt">${g.innerHTML}<span>e Looke</span></div>`; }
+    else { g.removeAttribute('role'); g.removeAttribute('aria-label'); g.innerHTML = id === '500' || emp ? '' : id === '2000' ? [['Paramount+'], ['Globoplay'], ['HBO Max']].map(([n]) => lg({ nome: n })).join('') : `<div>${lg(p.opcoes[0])}${nome(p.opcoes[0])} incluso</div>`; if (id === '2000') g.innerHTML = `<div class="pn__qt">${g.innerHTML}<span>e Looke</span></div>`; }
     pinta(p);
   };
   const pinta = (p) => {

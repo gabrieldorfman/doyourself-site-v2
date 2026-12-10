@@ -17,7 +17,7 @@
     internet: { k: 'net', t: 'Internet fibra', curto: 'Internet', art: 'a internet', ok: 'Internet adicionada!', de: 'da internet', img: '/img/3d-g/modem6.webp', cb: '50% de uma mensalidade', marco: 'depois da instalação' },
     celular: { k: 'cel', t: 'Plano de celular', curto: 'Celular', art: 'o celular', ok: 'Celular adicionado!', de: 'do celular', img: '/img/3d-g/celular.webp', cb: '100% de uma mensalidade por linha', marco: 'depois do chip ativado' },
   };
-  const LOGO = { 'GloboPlay': ['/img/apps/globoplay.webp', 'Globoplay'], 'Paramount+': ['/img/apps/paramount-44.svg', 'Paramount+'], 'HBO Max': ['/img/apps/hbo-max.webp', 'HBO Max'], 'YouTube Premium': ['/img/apps/youtube-premium-logo.svg', 'YouTube Premium'] };
+  const LOGO = { 'Globoplay': ['/img/apps/globoplay.webp', 'Globoplay'], 'Paramount+': ['/img/apps/paramount-44.svg', 'Paramount+'], 'HBO Max': ['/img/apps/hbo-max.webp', 'HBO Max'], 'YouTube Premium': ['/img/apps/youtube-premium-logo.svg', 'YouTube Premium'] };
   const nb = (t) => String(t).replace(/(\d) (Mega|GB)/g, '$1\u00a0$2').replace(/R\$ /g, 'R$\u00a0'), junta = (l) => l.join(', ').replace(/, ([^,]*)$/, ' e $1');
   const nomeOp = (o) => (o.nome === 'Somente Internet' ? 'Só internet' : (LOGO[o.nome] || [0, o.nome])[1]);
 
@@ -587,7 +587,7 @@
         <div class="en-regua__in"><label class="en-regua__rot" for="sm-c">Valor da sua conta de luz por mês</label>
           <div class="en-regua__v"><span aria-hidden="true">R$</span><input id="sm-c" type="text" data-conta inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="0,00" aria-describedby="sm-m" value="${st.luz.conta ? brl(c(st.luz.conta)).slice(3) : ''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></div>
           <input type="range" min="500" max="10000" step="50" value="${limita(st.luz.conta || 500, 500, 10000)}" aria-label="Arraste para escolher o valor da conta" data-sm-r>
-          <div class="en-regua__m" aria-hidden="true"><span>R$ 500</span><span>R$ 10.000</span></div>
+          <div class="en-regua__m" aria-hidden="true"><span>R$ 500</span><span>R$ 10.000</span></div><p class="en-regua__dica">Conta acima de R$ 10.000? Digite o valor exato na caixa: o cálculo usa o valor digitado.</p>
           <p class="en-nota" id="sm-m" role="status" data-sm-m>Use o total de uma fatura recente. Digite o valor exato, com centavos, ou arraste a barra.</p></div>
         <div class="en-contas" aria-hidden="true" data-sim-out>
           <div class="en-conta en-conta--a"><i></i><small>Hoje</small><b data-o="de">—</b></div>

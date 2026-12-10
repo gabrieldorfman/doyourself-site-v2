@@ -62,11 +62,14 @@
     return lista.filter((e) => { const f = faixa(e.complemento); return f && f.exato == null && n >= f.de && n <= f.ate && (f.par == null || n % 2 === f.par); });
   }
   const tiraTipo = (q) => q.replace(/^(rua|r\.|avenida|av\.?|travessa|tv\.|alameda|al\.|rodovia|estrada)\s+/i, '').trim() || q;
-  // com CEP e número na mão, o /contratar já abre a consulta (ir=consulta). O painel leva junto o plano clicado.
+  // com CEP e número na mão, o /contratar abre a tela de endereço já preenchida (04/12). O painel leva junto o plano clicado.
   const irContratar = (f, cep, num) => {
     const x = f._link, base = x ? x.dados : f.dataset.cep && f.dataset.cep !== 'home' ? { origem: f.dataset.cep, para: f.dataset.para } : {};
-    location.href = DY.linkContratar({ ...base, cep: cep.replace(/\D/g, '').replace(/^(\d{5})/, '$1-'), numero: num, ir: 'consulta' }, x ? x.lugar : f.closest('footer') ? 'cep-rodape' : 'cep-topo');
+    location.href = DY.linkContratar({ ...base, cep: cep.replace(/\D/g, '').replace(/^(\d{5})/, '$1-'), numero: num }, x ? x.lugar : f.closest('footer') ? 'cep-rodape' : 'cep-topo');
   };
+
+  // validade das ofertas de celular e WTTx (10/12), lida do config.js
+  if (window.DY && DY.validadeMovel) document.querySelectorAll('[data-val-movel]').forEach((e) => { e.textContent = DY.validadeMovel; });
 
   /* ---------- Painel de CEP (03/12) ----------
      Todo link para o /contratar abre este painel na própria página: no celular ele sobe de baixo; no tablet e no
@@ -679,7 +682,7 @@
   /* internet: cards de casa (sem o 1000 e o 2000), o 1000 Mega em destaque e a lista para empresas */
   const V1 = ''; // páginas de cada plano agora estão na própria v2
   const DET = DY.paginaPlano || {};
-  const LOGO = { 'GloboPlay': ['/img/apps/globoplay.webp', 'Globoplay'], 'Paramount+': ['/img/apps/paramount-44.svg', 'Paramount+'], 'HBO Max': ['/img/apps/hbo-max.webp', 'HBO Max'], 'YouTube Premium': ['/img/apps/youtube-premium-logo.svg', 'YouTube Premium'], 'Somente Internet': ['/img/3d-g/wifi.webp', 'Só internet'] };
+  const LOGO = { 'Globoplay': ['/img/apps/globoplay.webp', 'Globoplay'], 'Paramount+': ['/img/apps/paramount-44.svg', 'Paramount+'], 'HBO Max': ['/img/apps/hbo-max.webp', 'HBO Max'], 'YouTube Premium': ['/img/apps/youtube-premium-logo.svg', 'YouTube Premium'], 'Somente Internet': ['/img/3d-g/wifi.webp', 'Só internet'] };
   const escolha = {}; // plano -> índice da opção
   const net = $('[data-net]');
   const tNet = trilho(net);
@@ -1192,7 +1195,7 @@ document.querySelectorAll('[data-slides]').forEach((m) => {
         <li><b>Você recebe ${valor} via PIX</b><span>Em até 7 dias depois ${cel ? 'do chip ativado' : wtx ? 'do chip do modem ativado' : 'da instalação'}</span></li>`;
       $j('[data-cbm-nota]').innerHTML = cel
         ? 'O <b>Cashback</b> é pago uma única vez: o valor de uma mensalidade inteira, por linha contratada.'
-        : 'O <b>Cashback</b> é pago uma única vez: metade de uma mensalidade do plano escolhido.';
+        : 'O <b>Cashback</b> é pago uma única vez: 50% de uma mensalidade do plano escolhido.';
       j.showModal();
       if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         gsap.fromTo($j('.cbm__caixa'), { y: 30, scale: .96, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: .45, ease: 'back.out(1.6)' });
