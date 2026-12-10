@@ -195,6 +195,7 @@ main > section.svc { background: linear-gradient(180deg, var(--creme) 0%, var(--
 .pc__hook img { height: 30px; width: auto; max-width: 64px; border-radius: 7px; flex: none; }
 .pc__pe { margin-top: auto; padding-top: 18px; }
 .pc__de { margin: 0; font-size: 13px; color: var(--cinza); text-decoration: line-through; }
+.pc__val { margin: 8px 0 0; font-size: 13px; color: var(--cinza); text-align: center; }
 .pc__preco { margin: 2px 0 0; display: flex; align-items: baseline; color: var(--tinta); font-family: var(--font-display); letter-spacing: -0.03em; border-radius: 10px; }
 .pc__preco small { font-size: 18px; margin-right: 4px; } .pc__preco b { font-weight: 500; font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums; }
 .pc__preco i { font-style: normal; font-size: 22px; } .pc__preco em { font-style: normal; font-family: var(--font-text); font-size: 14px; color: var(--cinza); margin-left: 6px; letter-spacing: 0; }

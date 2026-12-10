@@ -733,7 +733,7 @@
     const so = p.opcoes.find((o) => o.nome === 'Somente Internet'), opc = so && p.opcoes.every((x) => x === so || x.preco > so.preco); const t = opc ? 'Se quiser, com streaming' : it.length === 1 ? 'Aplicativo incluso' : 'Opções de aplicativo: você escolhe um';
     return `<div class="apl"><p class="apl__t">${t}</p><ul>${it.map(([src, n]) => `<li><span class="apl__ic"><img src="${src}" alt=""></span>${n}</li>`).join('')}</ul></div>`;
   }
-  const detNet = (p) => painelDet(`${milhar(p.num)} Mega`, [['Download', val(p, 'Download')], ['Upload', val(p, 'Upload')], ['Modem', val(p, 'Modem')], ['Instalação', 'Grátis, em até 48 horas']], DET[p.id] ? V1 + DET[p.id] : '', appsLogos(p));
+  const detNet = (p) => painelDet(`${milhar(p.num)} Mega`, [['Download', val(p, 'Download')], ['Upload', val(p, 'Upload')], ['Modem', val(p, 'Modem')], ['Instalação', 'Grátis, em até 48 horas'], ...(DY.validadeOferta ? [['Oferta', `Válida até ${DY.validadeOferta}`]] : [])], DET[p.id] ? V1 + DET[p.id] : '', appsLogos(p));
   function cardNet(p) {
     const o = p.opcoes[opIdx(p)];
     const up = (p.detalhes.find((d) => d[1] === 'Upload') || [])[2];
@@ -744,6 +744,7 @@
       ${areaOpcoes(p)}
       <div class="pc__pe"><p class="pc__de">De ${brl(o.de || p.de)}</p>${precoHtml(o.preco, p.id)}
       <div class="cbw" data-cb-id="${p.id}">${cbNet(p, o)}</div>
+      ${DY.validadeOferta ? `<p class="pc__val">Oferta válida até ${DY.validadeOferta}</p>` : ''}
       <a class="pc__btn" data-ir="${p.id}" href="${linkContratar(p, 'casa')}">Quero este plano</a>
       ${btDet}</div>${detNet(p)}</article>`;
   }
