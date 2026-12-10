@@ -1997,3 +1997,7 @@ main > section.atalhos-sec--veja { padding: 64px 0 80px; }
 body.bsk-aberta { overflow: hidden; }
 @media (max-width: 619px) { .bsk { padding: 0; } .bsk__caixa { width: 100%; max-height: 100dvh; min-height: 60dvh; border-radius: 0 0 24px 24px; padding: 16px 16px 18px; } }
 @media (prefers-reduced-motion: reduce) { .bsk__fundo, .bsk__caixa { transition: none; } }
+
+/* 10/12: aviso de que o desconto da energia muda por estado */
+.aviso-uf { margin: 12px 0 0; font-size: var(--f-nota, 15px); line-height: 1.45; color: var(--cinza, #5f5a52); }
+.aviso-uf a { color: var(--luz-ink, #8a3f00); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

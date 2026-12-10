@@ -242,7 +242,7 @@
       }
       if (o === 'energia') {
         const c = parseFloat(q.get('conta')), s = c ? DY.energia.simular(c) : null;
-        return { card: cartao('luz', 'lampada', 'Desconto na conta de luz', s && s.elegivel ? `Conta de ${DY.brl(s.conta)}` : 'Até 30% menos na conta', s && s.elegivel ? `Com ${s.pctTxt}% de desconto, fica em ${DY.brl(s.comDesconto)}` : 'Sem obra e sem placa no telhado'),
+        return { card: cartao('luz', 'lampada', 'Desconto na conta de luz', s && s.elegivel ? `Conta de ${DY.brl(s.conta)}` : 'Até 40% menos na conta', s && s.elegivel ? `Com ${s.pctTxt}% de desconto, fica em ${DY.brl(s.comDesconto)}` : 'Sem obra e sem placa no telhado'),
           t: 'Qual é o endereço do imóvel?', d: 'Digite o CEP e o número do imóvel que recebe a conta de luz.' };
       }
       if (o === 'celular') {
