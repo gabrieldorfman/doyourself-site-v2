@@ -25,7 +25,8 @@ DY.config = {
    REFERENCIAS\ENERGIA): quando a faixa tem dois valores ("10% a 15%"), vale a média (12,5%).
    Estado com mais de uma distribuidora: vale a principal (MG = Cemig, PR = Copel, MS = Energisa MS);
    SP e RS, divididos entre várias, usam a média de todas as da tabela.
-   Estado fora da tabela: `padrao` (a confirmar com o Gabriel). Abaixo de R$ 500 não é elegível.
+   Estado fora da tabela: SEM DISPONIBILIDADE por enquanto (decisão do Gabriel, 10/12/2026): a simulação
+   devolve `indisponivel` e o /contratar mostra a energia como "não atende". Abaixo de R$ 500 não é elegível.
    É ESTIMATIVA: o valor final sai da fatura. */
 DY.energia = {
   minimo: 500,
@@ -33,15 +34,14 @@ DY.energia = {
     MT: 40, GO: 30, MG: 30, ES: 25, MS: 25, PR: 25, RJ: 25, SP: 22.5, DF: 20,
     SC: 19.5, RS: 18, PA: 14, BA: 12.5, CE: 12.5, MA: 12.5, PE: 12.5,
   },
-  padrao: 20,
-  descontoPct(conta, uf) { const k = String(uf || DY.uf || '').toUpperCase(); return this.porUF[k] ?? this.padrao; },
+  descontoPct(conta, uf) { const k = String(uf || DY.uf || '').toUpperCase(); return this.porUF[k] ?? 0; },
   temUF(uf) { return String(uf || '').toUpperCase() in this.porUF; },
   pctTxt: (p) => String(p).replace('.', ','),
-  // Estados atendidos pela energia por assinatura. Vazio = Brasil todo (decisão de 23/11/2026): a disponibilidade é confirmada no WhatsApp.
-  ufsAtendidas: [],
-  atende(uf) { return !this.ufsAtendidas.length || this.ufsAtendidas.includes(String(uf || '').toUpperCase()); },
+  // Estados atendidos pela energia por assinatura: só os da tabela (desde 10/12/2026; antes, Brasil todo).
+  atende(uf) { return this.temUF(uf); },
   simular(contaReais, uf) {
     const conta = DY.centavos(contaReais);
+    if (!this.temUF(uf || DY.uf)) return { elegivel: false, indisponivel: true, conta };
     if (contaReais < this.minimo) return { elegivel: false, conta };
     const pct = this.descontoPct(contaReais, uf);
     const comDesconto = conta - Math.floor((conta * pct) / 100);
@@ -184,6 +184,8 @@ DY.padraoInternet = (lista) => Math.max(0, lista.findIndex((p) => p.selo === 'OF
 /* Bloco de preço de internet pelo estado: CE, RN e SC · SP · demais (inclui PR) */
 DY.blocoInternet = (uf) => (uf === 'CE' ? 'ce' : ['RN', 'SC'].includes(uf) ? 'norte' : uf === 'SP' ? 'sp' : 'tbr');
 DY.prepUF = (uf) => (/^(BA|PB)$/.test(uf) ? 'da' : /^(AL|GO|MT|MS|MG|PE|RO|RR|SC|SP|SE)$/.test(uf) ? 'de' : 'do'); // do Paraná, da Bahia, de Goiás
+DY.emUF = (uf) => ({ do: 'no', da: 'na', de: 'em' })[DY.prepUF(uf)] + ' ' + DY.UFS[uf]; // no Paraná, na Bahia, em Goiás
+DY.semEnergia = (uf) => `Ainda não temos desconto de energia ${DY.emUF(uf)}. Fale com a gente no WhatsApp e avisamos quando chegar.`;
 DY.UFS = { AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', MG: 'Minas Gerais', PA: 'Pará', PB: 'Paraíba', PR: 'Paraná', PE: 'Pernambuco', PI: 'Piauí', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RS: 'Rio Grande do Sul', RO: 'Rondônia', RR: 'Roraima', SC: 'Santa Catarina', SP: 'São Paulo', SE: 'Sergipe', TO: 'Tocantins' };
 
 /* ============================================================

@@ -655,7 +655,7 @@
       };
       // régua da energia (a mesma do site): caixa com o valor exato e barra de R$ 500 a R$ 10.000, andando juntas
       const i = $('[data-conta]', el), rg = $('[data-sm-r]', el); let tm;
-      const ufE = st.end.uf || DY.uf, dica = (DY.UFS[ufE] ? 'Desconto estimado para ' + DY.UFS[ufE] + (DY.energia.temUF(ufE) ? '' : ' (a gente confirma pelo WhatsApp)') + '. ' : '') + 'Use o total de uma fatura recente. Digite o valor exato, com centavos, ou arraste a barra.';
+      const ufE = st.end.uf || DY.uf, dica = (DY.UFS[ufE] ? 'Desconto estimado para ' + DY.UFS[ufE] + '. ' : '') + 'Use o total de uma fatura recente. Digite o valor exato, com centavos, ou arraste a barra.';
       const barra = () => { const v = limita(st.luz.conta || +rg.min, +rg.min, +rg.max); rg.value = v; rg.style.setProperty('--p', ((v - rg.min) / (rg.max - rg.min)) * 100 + '%'); };
       const aviso = (msg) => { const w = $('[data-sm]', el), m = $('[data-sm-m]', w); m.textContent = msg || dica; w.classList.toggle('is-aviso', !!msg); if (msg) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); };
       const confere = () => aviso(st.luz.conta && st.luz.conta < E.minimo ? `O desconto vale para contas a partir de R$ ${mil(E.minimo)}.` : '');

@@ -519,7 +519,7 @@
     const txt = (cent) => DY.brl(cent).slice(3), poe = (k, t) => $$(`[data-en="${k}"]`, el).forEach((x) => (x.textContent = t));
     zap.target = '_blank'; zap.rel = 'noopener';
     let valor = DY.lerReais(v.value), t;
-    const aviso = (m) => { msg.textContent = m || dica; el.classList.toggle('is-aviso', !!m); if (m) v.setAttribute('aria-invalid', 'true'); else v.removeAttribute('aria-invalid'); };
+    const aviso = (m) => { if (!E.temUF(DY.uf)) m = DY.semEnergia(DY.uf); msg.textContent = m || dica; el.classList.toggle('is-aviso', !!m); if (m) v.setAttribute('aria-invalid', 'true'); else v.removeAttribute('aria-invalid'); };
     const confere = () => aviso(!valor ? vazio : valor < min ? abaixo : '');
     const barra = () => {
       const x = Math.min(+r.max, Math.max(+r.min, valor || +r.min));
@@ -527,7 +527,8 @@
     };
     const pinta = () => {
       const s = E.simular(valor), ok = s.elegivel, n = apt ? +apt.value || 0 : 0;
-      el.classList.toggle('is-baixo', !ok);
+      el.classList.toggle('is-baixo', !ok); el.classList.toggle('is-sem', !!s.indisponivel);
+      if (s.indisponivel || el.dataset.sem) { el.dataset.sem = s.indisponivel ? '1' : ''; aviso(''); }
       poe('de', DY.brl(s.conta));
       poe('para', ok ? DY.brl(s.comDesconto) : '—'); poe('mes', ok ? DY.brl(s.economiaMes) : '—');
       poe('ano', ok ? DY.brl(s.economiaMes * 12) : '—'); poe('cb', ok ? DY.brl(s.cashback) : '—');
@@ -536,7 +537,7 @@
       $$('[data-en-pct]', el).forEach((x) => (x.textContent = ok ? '−' + s.pctTxt + '%' : '—'));
       r.setAttribute('aria-valuetext', DY.brl(s.conta));
       ir.href = '/contratar?origem=energia' + (ok ? '&conta=' + valor : '');
-      zap.href = DY.linkWhatsApp(ok ? `Olá! Simulei no site: ${apt ? 'a conta das áreas comuns é' : 'minha conta de luz é'} de ${DY.brl(s.conta)}, ${DY.prepUF(DY.uf) === 'do' ? 'no' : DY.prepUF(DY.uf) === 'da' ? 'na' : 'em'} ${DY.UFS[DY.uf]}, e quero o desconto.` : 'Olá! Quero simular o desconto na minha conta de luz.');
+      zap.href = DY.linkWhatsApp(s.indisponivel ? `Olá! Minha conta de luz é ${DY.emUF(DY.uf)}. Quero saber quando o desconto chega aqui.` : ok ? `Olá! Simulei no site: ${apt ? 'a conta das áreas comuns é' : 'minha conta de luz é'} de ${DY.brl(s.conta)}, ${DY.prepUF(DY.uf) === 'do' ? 'no' : DY.prepUF(DY.uf) === 'da' ? 'na' : 'em'} ${DY.UFS[DY.uf]}, e quero o desconto.` : 'Olá! Quero simular o desconto na minha conta de luz.');
     };
     r.addEventListener('input', () => { valor = +r.value; v.value = txt(DY.centavos(valor)); barra(); pinta(); aviso(''); });
     v.addEventListener('input', () => {
@@ -551,7 +552,7 @@
     v.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); v.blur(); } });
     $('.en-regua__v', el).addEventListener('click', (e) => { if (e.target !== v) v.focus(); });
     if (apt) apt.addEventListener('input', () => { apt.value = apt.value.replace(/\D/g, ''); pinta(); });
-    ir.addEventListener('click', (e) => { if (!el.classList.contains('is-baixo')) return; e.preventDefault(); v.focus(); confere(); });
+    ir.addEventListener('click', (e) => { if (!el.classList.contains('is-baixo') || el.classList.contains('is-sem')) return; e.preventDefault(); v.focus(); confere(); });
     barra(); pinta();
   });
 

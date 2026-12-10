@@ -37,7 +37,7 @@
     const pinta = () => {
       const lista = Object.entries(E.porUF).sort((a, b) => b[1] - a[1] || DY.UFS[a[0]].localeCompare(DY.UFS[b[0]], 'pt-BR'));
       ol.innerHTML = lista.map(([u, p]) => `<li${u === DY.uf ? ' class="is-voce" aria-current="true"' : ''}><span>${DY.UFS[u]}${u === DY.uf ? ' <em>seu estado</em>' : ''}</span><b>${E.pctTxt(p)}%</b></li>`).join('')
-        + `<li class="en-fx__outros${E.temUF(DY.uf) ? '' : ' is-voce'}"><span>${E.temUF(DY.uf) ? 'Outros estados' : DY.UFS[DY.uf] + ' <em>seu estado</em>'}</span><b>${E.temUF(DY.uf) ? '' : E.pctTxt(E.padrao) + '%*'}</b><small>${E.temUF(DY.uf) ? 'Para os outros estados, consulte pelo WhatsApp.' : '* Estimativa. A gente confirma pelo WhatsApp.'}</small></li>`;
+        + `<li class="en-fx__outros${E.temUF(DY.uf) ? '' : ' is-voce'}"><span>${E.temUF(DY.uf) ? 'Outros estados' : DY.UFS[DY.uf] + ' <em>seu estado</em>'}</span><b>Em breve</b><small>Ainda sem disponibilidade. Fale com a gente no WhatsApp e avisamos quando chegar.</small></li>`;
     };
     pinta(); document.addEventListener('dy:planos', pinta);
   });
@@ -51,7 +51,7 @@
       li.forEach((l, i) => {
         $('label', l).textContent = `Unidade ${i + 1}`; $('[data-x-un]', l).hidden = li.length < 2; $('[data-x-un]', l).setAttribute('aria-label', `Tirar a unidade ${i + 1}`);
         const v = DY.lerReais($('input', l).value), s = E.simular(v), ok = s.elegivel; n += !!v;
-        $('small', l).textContent = ok ? `Desconto estimado de ${s.pctTxt}%` : v ? `Vale para contas a partir de R$ ${E.minimo}` : 'Digite o valor da conta';
+        $('small', l).textContent = ok ? `Desconto estimado de ${s.pctTxt}%` : s.indisponivel ? `Ainda não temos desconto de energia ${DY.emUF(DY.uf)}` : v ? `Vale para contas a partir de R$ ${E.minimo}` : 'Digite o valor da conta';
         if (v) { const c = Math.round(v * 100); t.de += c; t.para += ok ? s.comDesconto : c; if (ok) { t.mes += s.economiaMes; t.cb += s.cashback; } }
       });
       t.ano = t.mes * 12; poe(el, t); add.hidden = li.length >= MAX;

@@ -58,7 +58,7 @@
     $('[data-cm-sub="luz"]', box).textContent = st.pf === 'empresa' ? 'Desconto na conta da empresa' : 'Desconto na conta de casa';
     $('[data-cm-sub="net"]', box).textContent = st.pf === 'empresa' ? 'Para a sua empresa, no CNPJ' : 'Para a sua casa, no CPF';
     $('[data-cm-sub="cel"]', box).textContent = semCel ? 'Para CNPJ e MEI. Tem MEI? Ligue aqui' : st.pf === 'mei' ? 'No CNPJ do seu MEI' : 'No CNPJ da empresa';
-    $('[data-cm-luz-d]', box).textContent = k.e.elegivel ? `Desconto estimado de ${k.e.pctTxt}%` : `Vale para contas a partir de R$ ${E.minimo}.`;
+    $('[data-cm-luz-d]', box).textContent = k.e.elegivel ? `Desconto estimado de ${k.e.pctTxt}%` : k.e.indisponivel ? DY.semEnergia(DY.uf) : `Vale para contas a partir de R$ ${E.minimo}.`;
     $('[data-cm-luz-d]', box).classList.toggle('is-erro', !k.e.elegivel);
     $('[data-cm-n]', box).textContent = st.n;
     const [menos, mais] = $$('[data-cm-l]', box); menos.disabled = st.n <= 1; mais.disabled = st.n >= max;
