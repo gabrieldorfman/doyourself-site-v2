@@ -242,7 +242,7 @@
       }
       if (o === 'energia') {
         const c = parseFloat(q.get('conta')), s = c ? DY.energia.simular(c) : null;
-        return { card: cartao('luz', 'lampada', 'Desconto na conta de luz', s && s.elegivel ? `Conta de ${DY.brl(s.conta)}` : 'Até 30% menos na conta', s && s.elegivel ? `Com ${s.pct}% de desconto, fica em ${DY.brl(s.comDesconto)}` : 'Sem obra e sem placa no telhado'),
+        return { card: cartao('luz', 'lampada', 'Desconto na conta de luz', s && s.elegivel ? `Conta de ${DY.brl(s.conta)}` : 'Até 30% menos na conta', s && s.elegivel ? `Com ${s.pctTxt}% de desconto, fica em ${DY.brl(s.comDesconto)}` : 'Sem obra e sem placa no telhado'),
           t: 'Qual é o endereço do imóvel?', d: 'Digite o CEP e o número do imóvel que recebe a conta de luz.' };
       }
       if (o === 'celular') {
@@ -501,6 +501,20 @@
   $$('[data-en-regua]').forEach((el) => {
     const r = $('[data-en-r]', el), v = $('[data-en-v]', el), msg = $('[data-en-msg]', el), apt = $('[data-en-apt]', el);
     const ir = $('[data-en-ir]', el), zap = $('[data-en-zap]', el), E = DY.energia, min = E.minimo;
+    // 10/12: o desconto muda por estado (DY.energia.porUF); o cliente escolhe o estado aqui (começa no do CEP ou no PR)
+    const ufBox = document.createElement('p'); ufBox.className = 'en-regua__uf';
+    const ufId = 'en-uf-' + Math.random().toString(36).slice(2, 7);
+    ufBox.innerHTML = `<label for="${ufId}">Seu estado</label><span class="en-regua__sel"><select id="${ufId}"></select></span>`;
+    const ufSel = $('select', ufBox);
+    Object.entries(DY.UFS).sort((a, b) => a[1].localeCompare(b[1], 'pt-BR')).forEach(([u, n]) => ufSel.add(new Option(n, u)));
+    ufSel.value = DY.uf; $('.en-regua__in', el).prepend(ufBox);
+    ufSel.addEventListener('change', () => {
+      const uf = ufSel.value, outro = $('[data-uf-sel]');
+      if (outro) { outro.value = uf; outro.dispatchEvent(new Event('change')); return; } // a página já troca os preços pelo estado
+      try { localStorage.setItem('dy_local', JSON.stringify({ uf, cidade: '' })); } catch (e) { /* sem storage */ }
+      DY.definirPlanos({ uf });
+    });
+    document.addEventListener('dy:planos', () => { ufSel.value = DY.uf; pinta(); });
     const dica = msg.textContent, abaixo = `O desconto vale para contas a partir de R$ ${partes(min).i}.`, vazio = 'Digite o valor da sua conta de luz.';
     const txt = (cent) => DY.brl(cent).slice(3), poe = (k, t) => $$(`[data-en="${k}"]`, el).forEach((x) => (x.textContent = t));
     zap.target = '_blank'; zap.rel = 'noopener';
@@ -519,10 +533,10 @@
       poe('ano', ok ? DY.brl(s.economiaMes * 12) : '—'); poe('cb', ok ? DY.brl(s.cashback) : '—');
       if (apt) poe('apt', ok && n ? DY.brl(Math.floor((s.economiaMes * 12) / n)) : '—');
       el.style.setProperty('--h', (ok ? 100 - s.pct : 100) + '%');
-      $$('[data-en-pct]', el).forEach((x) => (x.textContent = ok ? '−' + s.pct + '%' : '—'));
+      $$('[data-en-pct]', el).forEach((x) => (x.textContent = ok ? '−' + s.pctTxt + '%' : '—'));
       r.setAttribute('aria-valuetext', DY.brl(s.conta));
       ir.href = '/contratar?origem=energia' + (ok ? '&conta=' + valor : '');
-      zap.href = DY.linkWhatsApp(ok ? `Olá! Simulei no site: ${apt ? 'a conta das áreas comuns é' : 'minha conta de luz é'} de ${DY.brl(s.conta)} e quero o desconto.` : 'Olá! Quero simular o desconto na minha conta de luz.');
+      zap.href = DY.linkWhatsApp(ok ? `Olá! Simulei no site: ${apt ? 'a conta das áreas comuns é' : 'minha conta de luz é'} de ${DY.brl(s.conta)}, ${DY.prepUF(DY.uf) === 'do' ? 'no' : DY.prepUF(DY.uf) === 'da' ? 'na' : 'em'} ${DY.UFS[DY.uf]}, e quero o desconto.` : 'Olá! Quero simular o desconto na minha conta de luz.');
     };
     r.addEventListener('input', () => { valor = +r.value; v.value = txt(DY.centavos(valor)); barra(); pinta(); aviso(''); });
     v.addEventListener('input', () => {

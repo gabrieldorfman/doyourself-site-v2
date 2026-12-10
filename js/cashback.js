@@ -29,7 +29,7 @@
     if (st.s === 'luz') {
       const e = E.simular(st.luz); paga = e.elegivel ? e.comDesconto : 0; pct = 10; volta = e.elegivel ? e.cashback : 0; rot = 'Sua nova conta de luz';
       conta = e.elegivel ? `10% de ${brl(paga)}` : ''; ir = '/contratar?origem=energia' + (e.elegivel ? '&conta=' + st.luz : ''); msg = 'energia solar';
-      $('[data-cs-luz-d]', box).textContent = e.elegivel ? `Desconto estimado de ${e.pct}%` : `Vale para contas a partir de R$ ${E.minimo}.`;
+      $('[data-cs-luz-d]', box).textContent = e.elegivel ? `Desconto estimado de ${e.pctTxt}%` : `Vale para contas a partir de R$ ${E.minimo}.`;
       $('[data-cs-luz-d]', box).classList.toggle('is-erro', !e.elegivel); obs = 'É uma estimativa. O valor certo sai da análise da sua fatura.';
     } else if (st.s === 'net') {
       const o = pn.opcoes[st.app]; paga = c(o.preco); pct = 50; conta = `50% de ${brl(paga)}`; msg = `internet de ${mil(pn.num)} Mega`;

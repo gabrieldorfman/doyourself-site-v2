@@ -49,3 +49,10 @@
 .en-conta--b b { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; text-shadow: 0 1px 2px rgba(80, 30, 0, .3); }
 .en-conta__pct { position: absolute; top: 14px; right: 14px; padding: 6px 10px; border-radius: 999px; background: #fff; color: #b04500; font: 700 15px/1 var(--font-display); font-style: normal; letter-spacing: -.01em; box-shadow: 0 4px 12px rgba(120, 45, 0, .25); }
 @media (max-width: 619px) { .en-conta--b b { font-size: 19px; } .en-conta__pct { top: 10px; right: 10px; padding: 5px 8px; font-size: 13px; } }
+
+/* 10/12: o desconto da energia muda por estado; o estado fica em cima do valor */
+.en-regua__uf { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; font-size: 16px; }
+.en-regua__sel { position: relative; display: inline-flex; }
+.en-regua__sel select { appearance: none; min-height: 44px; padding: 0 40px 0 16px; border: 1.5px solid #f0cfa6; border-radius: 999px; background: #fff; color: var(--tinta); font: 600 16px/1 inherit; font-family: inherit; cursor: pointer; }
+.en-regua__sel select:hover { border-color: #e6a967; } .en-regua__sel select:focus-visible { outline: 0; border-color: var(--luz); box-shadow: 0 0 0 4px rgb(240 138 44 / .22); }
+.en-regua__sel::after { content: ""; position: absolute; right: 17px; top: 50%; width: 8px; height: 8px; margin-top: -6px; border: solid #c26a1a; border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none; }

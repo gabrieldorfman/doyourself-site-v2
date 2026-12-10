@@ -65,7 +65,7 @@
   /* itens do pedido: só o que já foi confirmado */
   function itens() {
     return ORDEM.filter(tem).map((s) => {
-      if (s === 'energia') { const e = E.simular(st.luz.conta), t = st.luz.tit.toUpperCase(); return { produto: s, titulo: S[s].t, sub: `No ${t} · estimativa com ${e.pct}% de desconto`, antes: e.conta, mensal: e.comDesconto, cashback: e.cashback, conta_luz: e.conta, estimativa_desconto_pct: e.pct, titular: st.luz.tit, linhaZap: `Desconto na conta de luz, para uma conta de ${brl(e.conta)} (${t})` }; }
+      if (s === 'energia') { const e = E.simular(st.luz.conta, st.end.uf || DY.uf), t = st.luz.tit.toUpperCase(); return { produto: s, titulo: S[s].t, sub: `No ${t} · estimativa com ${e.pctTxt}% de desconto`, antes: e.conta, mensal: e.comDesconto, cashback: e.cashback, conta_luz: e.conta, estimativa_desconto_pct: e.pct, titular: st.luz.tit, linhaZap: `Desconto na conta de luz, para uma conta de ${brl(e.conta)} (${t})` }; }
       if (s === 'internet') { const p = pNet(), o = p.opcoes[opNet(p)], v = c(o.preco), doc = st.net.para === 'empresa' ? 'CNPJ' : 'CPF', mais = o.nome === 'Somente Internet' ? '' : ' com ' + nomeOp(o); return { produto: s, titulo: `Internet fibra de ${mil(p.num)} Mega${mais}`, sub: `No ${doc} · Wi-Fi e instalação inclusos`, mensal: v, cashback: cbk(v, 50), plano: p.id, opcao: o.nome, para: st.net.para, titular: doc.toLowerCase(), linhaZap: `Internet fibra de ${mil(p.num)} Mega${mais}, ${brl(v)} por mês no débito em conta (${doc})` }; }
       const p = pCel(), u = c(p.preco), t = u * st.cel.n, doc = st.cel.tipo === 'mei' ? 'MEI' : 'CNPJ', l = `${st.cel.n} ${st.cel.n > 1 ? 'linhas' : 'linha'}`, num = txtPorta();
       return { produto: s, titulo: `${l} de celular de ${p.gb} GB`, sub: `No ${doc} · ${num} · ${brl(u)} por linha`, mensal: t, cashback: cbk(t, 100), plano: p.id, linhas: st.cel.n, para: st.cel.tipo, portabilidade: st.cel.porta, portabilidade_linhas: nPorta(), titular: 'cnpj', linhaZap: `${l} de celular de ${p.gb} GB ${num}, ${brl(u)} cada, total de ${brl(t)} por mês (${doc})` };
@@ -463,7 +463,7 @@
     html() {
       const net = DY.catalogo[st.net.para || 'casa'][DY.blocoInternet(st.end.uf)], min = Math.min(...net.flatMap((p) => p.opcoes.map((o) => c(o.preco)))), celMin = Math.min(...planosCel().map((p) => c(p.preco)));
       const I = {
-        energia: ['Até <b>30%</b> de desconto', `Contas a partir de R$ ${E.minimo}. Sem placas e sem obra.`],
+        energia: [`Cerca de <b>${E.pctTxt(E.descontoPct(0, st.end.uf || DY.uf))}%</b> de desconto${DY.UFS[st.end.uf || DY.uf] ? ' ' + DY.prepUF(st.end.uf || DY.uf).replace(/^do$/, 'no').replace(/^da$/, 'na').replace(/^de$/, 'em') + ' ' + DY.UFS[st.end.uf || DY.uf] : ''}`, `Contas a partir de R$ ${E.minimo}. Sem placas e sem obra.`],
         internet: [`A partir de <b>${brl(min)}</b>/mês`, 'Wi-Fi e instalação inclusos.'],
         celular: [`A partir de <b>${brl(celMin)}</b>/mês por linha`, 'Para quem tem CNPJ ou MEI.'],
       };
@@ -487,7 +487,7 @@
   // 03/12: primeiro o que entrou no pedido, com o preço por mês
   function htmlFeito(f, it, bt) {
     let item;
-    if (it.produto === 'energia') { const e = E.simular(st.luz.conta); item = `<p class="cort__n">${e.pct}% de desconto na sua conta de: <b>${nb(brl(e.conta))}</b></p><p class="cort__v"><small>Sua nova conta:</small> <b>${nb(brl(it.mensal))}</b>&nbsp;<small>/mês</small><sup>*</sup></p><p class="cort__nt">* É uma estimativa.<br>A proposta com o valor certo chega pelo WhatsApp.</p>`; }
+    if (it.produto === 'energia') { const e = E.simular(st.luz.conta, st.end.uf || DY.uf); item = `<p class="cort__n">${e.pctTxt}% de desconto na sua conta de: <b>${nb(brl(e.conta))}</b></p><p class="cort__v"><small>Sua nova conta:</small> <b>${nb(brl(it.mensal))}</b>&nbsp;<small>/mês</small><sup>*</sup></p><p class="cort__nt">* É uma estimativa.<br>A proposta com o valor certo chega pelo WhatsApp.</p>`; }
     else if (it.produto === 'internet') { const p = pNet(), of = oferta(planosNet()) === p; item = `${of ? '<span class="cort__selo">Oferta do mês</span>' : ''}<p class="cort__n">${nb(it.titulo)}</p><p class="cort__s">Wi-Fi e instalação inclusos</p><p class="cort__v"><b>${nb(brl(mes(it)))}</b>&nbsp;<small>/mês</small></p>`; }
     else { const p = pCel(), n = st.cel.n; item = `${p.id === oferta(planosCel()).id ? '<span class="cort__selo">Oferta do mês</span>' : ''}<p class="cort__n">${n} ${n > 1 ? 'linhas' : 'linha'} de celular</p><p class="cort__s">Plano de ${p.gb} GB · ${nb(brl(c(p.preco)))} por linha</p><p class="cort__v"><b>${nb(brl(it.mensal))}</b>&nbsp;<small>/mês</small></p>${st.cel.porta ? `<p class="cort__pt">${txtPorta().replace(/^com p/, 'P').replace(/^p/, 'P')}</p>` : ''}`; }
     return `<div class="cort__o"><img src="${f.img}" alt="">${CHECK}</div><b class="cort__h">${f.ok}</b><div class="cort__it" data-s="${f.k}">${item}<p class="cort__cb"><img src="/img/3d/cashback-p.webp" alt="">Cashback deste item: <b>${nb(brl(it.cashback))}</b></p></div>${bt ? `<button class="bt bt--marca cort__bt" type="button">Continuar${SETA}</button>` : '<p class="cort__toque">Toque na tela para continuar</p>'}`;
@@ -655,14 +655,14 @@
       };
       // régua da energia (a mesma do site): caixa com o valor exato e barra de R$ 500 a R$ 10.000, andando juntas
       const i = $('[data-conta]', el), rg = $('[data-sm-r]', el); let tm;
-      const dica = 'Use o total de uma fatura recente. Digite o valor exato, com centavos, ou arraste a barra.';
+      const ufE = st.end.uf || DY.uf, dica = (DY.UFS[ufE] ? 'Desconto estimado para ' + DY.UFS[ufE] + (DY.energia.temUF(ufE) ? '' : ' (a gente confirma pelo WhatsApp)') + '. ' : '') + 'Use o total de uma fatura recente. Digite o valor exato, com centavos, ou arraste a barra.';
       const barra = () => { const v = limita(st.luz.conta || +rg.min, +rg.min, +rg.max); rg.value = v; rg.style.setProperty('--p', ((v - rg.min) / (rg.max - rg.min)) * 100 + '%'); };
       const aviso = (msg) => { const w = $('[data-sm]', el), m = $('[data-sm-m]', w); m.textContent = msg || dica; w.classList.toggle('is-aviso', !!msg); if (msg) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); };
       const confere = () => aviso(st.luz.conta && st.luz.conta < E.minimo ? `O desconto vale para contas a partir de R$ ${mil(E.minimo)}.` : '');
       function sim(lido = true) {
         if (lido) st.luz.conta = DY.lerReais(i.value);
-        const r = E.simular(st.luz.conta), ok = r.elegivel, w = $('[data-sm]', el), O = (k) => $(`[data-o="${k}"]`, w);
-        w.classList.toggle('is-baixo', !ok); w.style.setProperty('--h', (ok ? 100 - r.pct : 100) + '%'); O('pct').textContent = ok ? '−' + r.pct + '%' : '—';
+        const r = E.simular(st.luz.conta, st.end.uf || DY.uf), ok = r.elegivel, w = $('[data-sm]', el), O = (k) => $(`[data-o="${k}"]`, w);
+        w.classList.toggle('is-baixo', !ok); w.style.setProperty('--h', (ok ? 100 - r.pct : 100) + '%'); O('pct').textContent = ok ? '−' + r.pctTxt + '%' : '—';
         [['de', r.conta], ['nova', r.comDesconto], ['mes', r.economiaMes], ['cb', r.cashback]].forEach(([k, v]) => { if (ok) contaAte(O(k), v); else { O(k).dataset.v = 0; O(k).textContent = '—'; } });
         rg.setAttribute('aria-valuetext', brl(c(st.luz.conta || 0)));
         botao(); atualiza();
@@ -674,7 +674,7 @@
         i.addEventListener('blur', () => { clearTimeout(tm); if (st.luz.conta) i.value = brl(c(st.luz.conta)).slice(3); confere(); });
         i.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); i.blur(); rola($('[data-sim-out]', el)); } });
         $('.en-regua__v', el).addEventListener('click', (e) => { if (e.target !== i) i.focus(); });
-        barra(); if (st.luz.conta) { sim(false); confere(); }
+        barra(); aviso(''); if (st.luz.conta) { sim(false); confere(); }
       }
     },
   };

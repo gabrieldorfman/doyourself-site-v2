@@ -83,3 +83,16 @@
   .en-fx { gap: 12px; } .en-fx li { padding: 22px 18px; } .en-fx b { font-size: 44px; } .en-fx span { font-size: 15px; }
   .en-fat__ln, .en-fat__tt { flex-direction: column; align-items: start; justify-content: center; gap: 2px; }
 }
+
+/* 10/12: desconto por estado (lista no lugar das faixas por valor) */
+.en-fx--uf { grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: stretch; max-width: 1060px; }
+.en-fx--uf li { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; min-height: 0; padding: 18px 20px; border-radius: 22px; background: #fff; border: 1px solid #f0e2cf; color: inherit; }
+.en-fx--uf li:last-child { color: inherit; background: #fff4e6; border-style: dashed; }
+.en-fx--uf b { font: 600 clamp(24px, 2.4vw, 32px)/1 var(--font-display); letter-spacing: -.03em; color: var(--luz-ink); white-space: nowrap; }
+.en-fx--uf span { margin: 0; font-size: 16px; line-height: 1.25; }
+.en-fx--uf em { display: block; font-style: normal; font-size: 13px; font-weight: 600; }
+.en-fx--uf li.is-voce { color: #fff; background: linear-gradient(170deg, #f08a2c, #b34f06); border: 1px solid transparent; } .en-fx--uf .is-voce b { color: #fff; } .en-fx--uf .is-voce small { color: #fff; }
+.en-fx--uf .en-fx__outros { grid-column: span 2; flex-wrap: wrap; }
+.en-fx--uf .en-fx__outros small { flex-basis: 100%; font-size: 14px; color: var(--cinza); }
+@media (max-width: 1123px) { .en-fx--uf { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 619px) { .en-fx--uf { grid-template-columns: 1fr 1fr; gap: 8px; } .en-fx--uf li { flex-direction: column; align-items: start; gap: 6px; padding: 14px 16px; border-radius: 18px; } .en-fx--uf .en-fx__outros { grid-column: 1 / -1; } .en-fx--uf span { font-size: 15px; text-align: left; } }

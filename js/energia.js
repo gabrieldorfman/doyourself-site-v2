@@ -31,12 +31,15 @@
   });
   $$('[data-en-abas]').forEach((c) => grupo($$('[data-en-aba]', c), (b) => $$('[data-en-painel]', c).forEach((p) => (p.hidden = p.dataset.enPainel !== b.dataset.enAba))));
 
-  /* 3. faixas */
+  /* 3. desconto por estado (desde 10/12/2026; antes era por faixa de valor da conta). O estado do cliente fica destacado. */
   $$('[data-en-faixas]').forEach((ol) => {
-    const f = []; let ant = 0;
-    for (let v = E.minimo; v <= 20000; v += 50) { const p = E.simular(v).pct; if (p !== ant) { f.push([v, p]); ant = p; } }
-    const int = (v) => 'R$ ' + v.toLocaleString('pt-BR');
-    ol.innerHTML = f.map(([v, p], i) => `<li style="--f:${p}"><b>${p}%</b><span>${(f[i + 1] ? `de ${int(v)} até ${brl(f[i + 1][0] * 100 - 1)}` : `a partir de ${int(v)}`).replace(/R\$ /g, 'R$ ').replace(/(de|até) R/g, '$1 R')}</span></li>`).join('');
+    ol.classList.add('en-fx--uf');
+    const pinta = () => {
+      const lista = Object.entries(E.porUF).sort((a, b) => b[1] - a[1] || DY.UFS[a[0]].localeCompare(DY.UFS[b[0]], 'pt-BR'));
+      ol.innerHTML = lista.map(([u, p]) => `<li${u === DY.uf ? ' class="is-voce" aria-current="true"' : ''}><span>${DY.UFS[u]}${u === DY.uf ? ' <em>seu estado</em>' : ''}</span><b>${E.pctTxt(p)}%</b></li>`).join('')
+        + `<li class="en-fx__outros${E.temUF(DY.uf) ? '' : ' is-voce'}"><span>${E.temUF(DY.uf) ? 'Outros estados' : DY.UFS[DY.uf] + ' <em>seu estado</em>'}</span><b>${E.temUF(DY.uf) ? '' : E.pctTxt(E.padrao) + '%*'}</b><small>${E.temUF(DY.uf) ? 'Para os outros estados, consulte pelo WhatsApp.' : '* Estimativa. A gente confirma pelo WhatsApp.'}</small></li>`;
+    };
+    pinta(); document.addEventListener('dy:planos', pinta);
   });
 
   /* 4. unidades */
@@ -48,7 +51,7 @@
       li.forEach((l, i) => {
         $('label', l).textContent = `Unidade ${i + 1}`; $('[data-x-un]', l).hidden = li.length < 2; $('[data-x-un]', l).setAttribute('aria-label', `Tirar a unidade ${i + 1}`);
         const v = DY.lerReais($('input', l).value), s = E.simular(v), ok = s.elegivel; n += !!v;
-        $('small', l).textContent = ok ? `Desconto estimado de ${s.pct}%` : v ? `Vale para contas a partir de R$ ${E.minimo}` : 'Digite o valor da conta';
+        $('small', l).textContent = ok ? `Desconto estimado de ${s.pctTxt}%` : v ? `Vale para contas a partir de R$ ${E.minimo}` : 'Digite o valor da conta';
         if (v) { const c = Math.round(v * 100); t.de += c; t.para += ok ? s.comDesconto : c; if (ok) { t.mes += s.economiaMes; t.cb += s.cashback; } }
       });
       t.ano = t.mes * 12; poe(el, t); add.hidden = li.length >= MAX;

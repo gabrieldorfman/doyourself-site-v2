@@ -20,21 +20,32 @@ DY.config = {
   supabaseChave: '',
 };
 
-/* ---------- Energia: estimativa da simulação (sem citar parceira) ----------
-   Faixas internas (modelo-cashback-doyourself): abaixo de R$ 500 não elegível (decisão de 23/11/2026) ·
-   R$ 500 a R$ 2.999,99 → 20% · R$ 3.000 a R$ 7.999,99 → 25% · R$ 8.000 ou mais → 30% (decisão de 23/11/2026). É ESTIMATIVA: o valor final sai da fatura. */
+/* ---------- Energia: estimativa da simulação (sem citar parceira nem distribuidora) ----------
+   Desde 10/12/2026 o desconto é POR ESTADO (tabela das parceiras de energia de 10/12/2026, em
+   REFERENCIAS\ENERGIA): quando a faixa tem dois valores ("10% a 15%"), vale a média (12,5%).
+   Estado com mais de uma distribuidora: vale a principal (MG = Cemig, PR = Copel, MS = Energisa MS);
+   SP e RS, divididos entre várias, usam a média de todas as da tabela.
+   Estado fora da tabela: `padrao` (a confirmar com o Gabriel). Abaixo de R$ 500 não é elegível.
+   É ESTIMATIVA: o valor final sai da fatura. */
 DY.energia = {
   minimo: 500,
-  descontoPct: (conta) => (conta >= 8000 ? 30 : conta >= 3000 ? 25 : 20),
+  porUF: {
+    MT: 40, GO: 30, MG: 30, ES: 25, MS: 25, PR: 25, RJ: 25, SP: 22.5, DF: 20,
+    SC: 19.5, RS: 18, PA: 14, BA: 12.5, CE: 12.5, MA: 12.5, PE: 12.5,
+  },
+  padrao: 20,
+  descontoPct(conta, uf) { const k = String(uf || DY.uf || '').toUpperCase(); return this.porUF[k] ?? this.padrao; },
+  temUF(uf) { return String(uf || '').toUpperCase() in this.porUF; },
+  pctTxt: (p) => String(p).replace('.', ','),
   // Estados atendidos pela energia por assinatura. Vazio = Brasil todo (decisão de 23/11/2026): a disponibilidade é confirmada no WhatsApp.
   ufsAtendidas: [],
   atende(uf) { return !this.ufsAtendidas.length || this.ufsAtendidas.includes(String(uf || '').toUpperCase()); },
-  simular(contaReais) {
+  simular(contaReais, uf) {
     const conta = DY.centavos(contaReais);
     if (contaReais < this.minimo) return { elegivel: false, conta };
-    const pct = this.descontoPct(contaReais);
+    const pct = this.descontoPct(contaReais, uf);
     const comDesconto = conta - Math.floor((conta * pct) / 100);
-    return { elegivel: true, conta, pct, comDesconto, economiaMes: conta - comDesconto, cashback: DY.cashbackCentavos(comDesconto, 10) };
+    return { elegivel: true, conta, pct, pctTxt: this.pctTxt(pct), comDesconto, economiaMes: conta - comDesconto, cashback: DY.cashbackCentavos(comDesconto, 10) };
   },
 };
 
