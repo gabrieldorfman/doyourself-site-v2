@@ -64,6 +64,8 @@
   const tiraTipo = (q) => q.replace(/^(rua|r\.|avenida|av\.?|travessa|tv\.|alameda|al\.|rodovia|estrada)\s+/i, '').trim() || q;
   // com CEP e número na mão, o /contratar abre a tela de endereço já preenchida (04/12). O painel leva junto o plano clicado.
   const irContratar = (f, cep, num) => {
+    // /ofertas (rodada 2): o formulário da página mostra as ofertas ali mesmo (js/ofertas.js), sem ir para o /contratar
+    if (f.dataset.cep === 'ofertas') { f.dispatchEvent(new CustomEvent('dy:cep', { detail: { cep, numero: num } })); return; }
     const x = f._link, base = x ? x.dados : f.dataset.cep && f.dataset.cep !== 'home' ? { origem: f.dataset.cep, para: f.dataset.para } : {};
     location.href = DY.linkContratar({ ...base, cep: cep.replace(/\D/g, '').replace(/^(\d{5})/, '$1-'), numero: num }, x ? x.lugar : f.closest('footer') ? 'cep-rodape' : 'cep-topo');
   };
@@ -775,10 +777,36 @@
     $('[data-mil-ops]', box).innerHTML = opsVisiveis(p).map((k) => tile(p, k)).join('');
     $('[data-mil-preco]', box).innerHTML = precoHtml(o.preco, p.id).replace('pc__preco', 'pc__preco pc__preco--g');
     $('[data-mil-cb]', box).innerHTML = cbNet(p, o);
+    // 10/12 (rodada 2): validade da oferta também no destaque
+    let mv = $('[data-mil-valid]', box); if (!mv && DY.validadeOferta) { mv = document.createElement('p'); mv.className = 'mil__valid'; mv.dataset.milValid = ''; $('[data-mil-cb]', box).after(mv); }
+    if (mv) mv.textContent = `Oferta válida até ${DY.validadeOferta}`;
     $('[data-mil-de]', box).textContent = 'De ' + brl(o.de || p.de);
     $('[data-mil-ir]', box).href = linkContratar(p, 'casa');
     if (DET[p.id]) $('[data-mil-det]', box).href = V1 + DET[p.id];
     $('[data-mil-nome]', box).textContent = o.nome === 'Somente Internet' ? (d.nome || 'Somente internet') : `Com ${LOGO[o.nome][1]} incluso`;
+  }
+  // 10/12 (rodada 2): o 2.000 Mega como plano PREMIUM, abaixo dos planos da /internet/casa ([data-premium]).
+  // Tudo sai do config.js (net2000). Sem as cores da oferta do mês; continua fora das listas, do combo e do Cashback.
+  function blocoPremium(p) {
+    const box = $('[data-premium]'); if (!box) return; if (!p) { box.hidden = true; return; }
+    const o = p.opcoes[0], d = p.detalhes || [], up = (d.find((x) => x[1] === 'Upload') || [])[2];
+    const apps = o.nome.replace(/ e /, ', ').split(', ');
+    box.hidden = false;
+    box.innerHTML = `<div class="obj" aria-hidden="true"><img src="/img/3d-g/modem.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="mil__esq">
+        <span class="mil__selo mil__selo--pre">PREMIUM</span>
+        <p class="mil__vel"><b>${milhar(p.num)}</b> Mega</p>
+        <p class="mil__nome">Com Wi-Fi 7 e quatro streamings</p>
+        <p class="mil__txt">${o.nome} inclusos, com upload de ${up} e Wi-Fi 7 para até 200 dispositivos.</p>
+        <ul class="mil__info"><li><b>${milhar(p.num)} Mega</b><span>de download</span></li><li><b>${up}</b><span>de upload</span></li><li><b>Wi-Fi 7</b><span>para até 200 dispositivos</span></li><li><b>Instalação</b><span>Gratuita, em até 48 horas</span></li></ul>
+      </div>
+      <div class="mil__dir">
+        <p class="mil__t">${p.tituloAcao || 'Já vem incluso no seu plano'}</p>
+        <ul class="pre__apps">${apps.map((n) => `<li>${LOGO[n] ? `<img src="${LOGO[n][0]}" alt="" width="28" height="28">` : ''}<span>${n}</span></li>`).join('')}</ul>
+        <div class="mil__val"><p class="mil__de">De ${brl(o.de || p.de)}</p>${precoHtml(o.preco, p.id).replace('pc__preco', 'pc__preco pc__preco--g')}
+        <div class="cbw">${cbNet(p, o)}</div>${DY.validadeOferta ? `<p class="mil__valid">Oferta válida até ${DY.validadeOferta}</p>` : ''}</div>
+        <div class="mil__bts"><a class="bt bt--marca" href="${linkContratar(p, 'casa')}">Quero este plano</a><a class="bt-mini bt-mini--claro mil__det" href="${V1 + (DET[p.id] || '/internet/casa/2000-mega')}">Ver detalhes do plano</a></div>
+      </div>`;
   }
   // empresa: o mesmo card da casa, com o que vem no plano no lugar do streaming
   const emp_ = $('[data-emp]'); const tEmp = trilho(emp_);
@@ -854,7 +882,7 @@
     const cards = $('.cards', net);
     cards.style.setProperty('--n', lista.length);
     cards.innerHTML = lista.map(cardNet).join('');
-    blocoMil(destaque);
+    blocoMil(destaque); blocoPremium(todos.find((p) => p.id === '2000'));
     blocoEmp();
     $$('[data-uf-nome]').forEach((n) => (n.textContent = DY.UFS[DY.uf])); $$('[data-uf-prep]').forEach((n) => (n.textContent = DY.prepUF(DY.uf)));
     $$('[data-uf-sel]').forEach((s) => (s.value = DY.uf));

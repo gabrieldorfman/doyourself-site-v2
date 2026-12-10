@@ -2002,3 +2002,19 @@ body.bsk-aberta { overflow: hidden; }
 /* 10/12: aviso de que o desconto da energia muda por estado */
 .aviso-uf { margin: 12px 0 0; font-size: var(--f-nota, 15px); line-height: 1.45; color: var(--cinza, #5f5a52); }
 .aviso-uf a { color: var(--luz-ink, #8a3f00); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.mil__valid { margin: 10px 0 0; font-size: 13px; color: #b9c7d8; }
+/* 10/12 (rodada 2): 2.000 Mega PREMIUM, abaixo dos planos da /internet/casa. Sem as cores da oferta do mês (sem --ouro). */
+.mil--pre { margin-top: 64px; background: radial-gradient(60% 90% at 100% 0%, #2b3442 0%, transparent 65%), linear-gradient(135deg, #10151d, #1c2430); }
+.mil--pre[hidden] { display: none; }
+.mil--pre .obj { width: 170px; right: -14px; top: -90px; }
+.mil--pre .obj img { width: 100%; }
+.mil__selo--pre { background: #fff; color: #10151d; box-shadow: none; }
+.mil--pre .mil__nome { color: #cfe0f5; }
+.mil--pre .mil__info li { color: #b9c7d8; }
+.mil--pre .mil__t { color: #fff; }
+.pre__apps { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pre__apps li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px; background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .14); color: #fff; font-size: 14px; font-weight: 600; }
+.pre__apps img { width: 28px; height: 28px; object-fit: contain; border-radius: 6px; background: #fff; padding: 2px; }
+.mil--pre .mil__val { margin-top: 16px; }
+.mil--pre .pc__preco { color: #fff; }
+@media (max-width: 619px) { .mil--pre { margin-top: 48px; } }

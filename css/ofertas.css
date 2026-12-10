@@ -1,0 +1,23 @@
+/* /ofertas (rodada 2, 10/12/2026): CEP e número no topo, depois o resultado e as ofertas do estado.
+   As seções de planos usam o visual da home (home.css); aqui só o topo, o formulário e o resultado. */
+.of-topo .topo__painel { padding-bottom: 8px; }
+.of-topo__grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; padding: 40px 0 56px; }
+.of-topo .topo__txt { max-width: 560px; }
+.of-form { display: grid; gap: 12px; }
+.of-form .cep--of { margin: 0; max-width: none; }
+.of-form__pe { margin: 0; font-size: var(--f-nota, 14px); color: var(--cinza, #676766); text-align: center; }
+.of-form__pe a { color: var(--marca, #40745c); font-weight: 700; }
+.of-res { padding-top: 32px; padding-bottom: 8px; scroll-margin-top: 80px; }
+.of-res__caixa { max-width: 820px; margin: 0 auto; padding: 28px 24px; border-radius: 24px; background: #fff; border: 1px solid rgb(0 0 0 / .07); box-shadow: 0 20px 40px -28px rgb(0 0 0 / .25); text-align: center; outline: none; }
+.of-res__caixa .h-sec { margin: 12px 0 8px; font-size: clamp(22px, 3vw, 30px); line-height: 1.2; overflow-wrap: anywhere; }
+.of-res__msg { margin: 0 auto; max-width: 56ch; font-size: var(--f-desc, 17px); line-height: 1.5; color: #3d3d3b; }
+.of-res__msg--luz { margin-top: 10px; color: #9a4508; font-size: var(--f-nota, 15px); }
+.of-res__caixa .botoes { justify-content: center; margin-top: 18px; }
+.pg-of [data-of][hidden], .pg-of .of-res[hidden] { display: none; }
+.of-luz .en-regua { margin-top: 28px; }
+@media (min-width: 620px) { .of-res__caixa { padding: 36px 40px; } }
+@media (min-width: 1124px) {
+  .of-topo__grid { grid-template-columns: 1fr minmax(420px, 520px); gap: 56px; padding: 64px 0 88px; }
+}
+/* o rodapé repete o formulário de CEP do topo: nesta página ele some */
+body:has(.pg-of) .rod__cta { display: none; }

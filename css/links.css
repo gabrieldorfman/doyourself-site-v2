@@ -1,0 +1,33 @@
+/* /links (rodada 2, 10/12/2026): link da bio. Celular primeiro, uma coluna, botões grandes. */
+.lk { min-height: 100vh; min-height: 100dvh; display: flex; justify-content: center; padding: 32px 16px 40px; background: radial-gradient(70% 45% at 50% 0%, #d3e7dc 0%, transparent 70%), #f4f3ee; font-family: "Manrope", "Manrope reserva", system-ui, sans-serif; color: #1f1f1f; }
+.lk__caixa { width: 100%; max-width: 480px; display: grid; gap: 12px; justify-items: center; align-content: start; text-align: center; }
+.lk__logo { width: 96px; height: 96px; object-fit: contain; }
+.lk h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+.lk__frase { margin: 0 0 8px; max-width: 34ch; font-size: 16px; line-height: 1.45; color: #4a4a48; }
+.lk a { -webkit-tap-highlight-color: transparent; }
+.lk-zap, .lk-of, .lk-bt { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-radius: 18px; text-decoration: none; text-align: left; transition: transform .15s ease, box-shadow .15s ease; }
+.lk-zap > span, .lk-of > span, .lk-bt > span { display: grid; gap: 2px; min-width: 0; }
+.lk-zap b, .lk-of b, .lk-bt b { font-size: 17px; font-weight: 700; line-height: 1.25; }
+.lk-zap small, .lk-of small, .lk-bt small { font-size: 14px; line-height: 1.35; }
+.lk svg { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lk-zap { min-height: 72px; background: #40745c; color: #fff; box-shadow: 0 14px 28px -16px rgb(64 116 92 / .9); }
+.lk-zap small { color: rgb(255 255 255 / .88); }
+.lk-of { background: #fff; color: #1f1f1f; border: 2px solid #2f6fd6; }
+.lk-of em { font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #1f5bbd; }
+.lk-of small { color: #555; }
+.lk__lista { list-style: none; margin: 4px 0 0; padding: 0; width: 100%; display: grid; gap: 10px; }
+.lk-bt { min-height: 64px; background: #fff; color: #1f1f1f; border: 1px solid rgb(0 0 0 / .12); }
+.lk-bt small { color: #5c5c5a; }
+.lk-zap:hover, .lk-of:hover, .lk-bt:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -16px rgb(0 0 0 / .45); }
+.lk-zap:focus-visible, .lk-of:focus-visible, .lk-bt:focus-visible, .lk__redes a:focus-visible { outline: 3px solid #2f6fd6; outline-offset: 3px; }
+.lk__redes { list-style: none; margin: 10px 0 0; padding: 0; display: flex; gap: 16px; justify-content: center; }
+.lk__redes a { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: #fff; border: 1px solid rgb(0 0 0 / .12); color: #1f1f1f; }
+.lk__redes svg { width: 22px; height: 22px; }
+.lk__pe { margin-top: 14px; display: grid; gap: 4px; font-size: 13px; line-height: 1.5; color: #5c5c5a; }
+.lk__pe p { margin: 0; }
+.lk__pe a { color: inherit; }
+@media (prefers-reduced-motion: reduce) { .lk-zap, .lk-of, .lk-bt { transition: none; } .lk-zap:hover, .lk-of:hover, .lk-bt:hover { transform: none; } }
+.lk-bt--of { border: 2px solid #2f6fd6; }
+.lk-bt--of em { font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #1f5bbd; }
+.lk-bt .lk-bt__of { margin-top: 4px; color: #1f1f1f; font-weight: 600; }
+[data-lk-net], [data-lk-cel], [data-lk-mil], [data-lk-val] { white-space: nowrap; }

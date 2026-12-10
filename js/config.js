@@ -97,6 +97,8 @@ DY.rotas = {
   duvidas:           { r: 'Dúvidas frequentes', href: '/#duvidas', pronta: true },
   privacidade:       { r: 'Política de Privacidade', href: '/privacidade', pronta: true },
   termos:            { r: 'Termos de uso', href: '/termos', pronta: true },
+  ofertas:           { r: 'Ofertas do seu CEP', href: '/ofertas', pronta: true },
+  links:             { r: 'Links da Do Yourself', href: '/links', pronta: true },
 };
 /* Menu principal (mapa do site v2). Ordem: Combo → Energia → Internet → Celular */
 DY.menu = [
@@ -107,7 +109,8 @@ DY.menu = [
   ['Celular', ['celular', 'celular-mei', 'celular-port'], 'celular'],
   ['Aplicativos', ['apps', 'app-entrar', 'app-globoplay', 'app-paramount', 'app-hbo', 'app-youtube'], 'apps'],
   ['Ajuda', ['ajuda', 'suporte', 'biometria', 'ajuda-internet', 'ajuda-celular', 'ajuda-energia'], 'ajuda'],
-  ['Sobre', ['sobre', 'cashback'], 'sobre'],
+  ['Sobre', ['sobre', 'cashback', 'links'], 'sobre'],
+  ['ofertas'],
 ];
 /* Endereço de uma rota: a página, o atalho ou null (= em breve) */
 DY.linkRota = (k) => {
@@ -293,7 +296,7 @@ DY.textoLocal = () => (DY.cidade ? `${DY.cidade} - ${DY.uf}` : DY.UFS[DY.uf]);
    Cashback: 50% de uma mensalidade. Não entra no combo por enquanto. */
 DY.wttx = [
   { id: 'w40', gb: 40, mbps: 2, preco: 49.99, selo: 'ENTRADA' },
-  { id: 'w80', gb: 80, mbps: 5, preco: 89.90, selo: 'ESSENCIAL' },
+  { id: 'w80', gb: 80, mbps: 5, preco: 89.99, selo: 'ESSENCIAL' },
   { id: 'w100', gb: 100, mbps: 5, preco: 99.99, selo: 'MAIS FRANQUIA' },
   { id: 'w500', gb: 500, mbps: 5, preco: 149.99, selo: 'MÁXIMO' },
 ];
