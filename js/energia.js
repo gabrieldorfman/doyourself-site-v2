@@ -51,7 +51,7 @@
       li.forEach((l, i) => {
         $('label', l).textContent = `Unidade ${i + 1}`; $('[data-x-un]', l).hidden = li.length < 2; $('[data-x-un]', l).setAttribute('aria-label', `Tirar a unidade ${i + 1}`);
         const v = DY.lerReais($('input', l).value), s = E.simular(v), ok = s.elegivel; n += !!v;
-        $('small', l).textContent = ok ? `Desconto estimado de ${s.pctTxt}%` : s.indisponivel ? `Ainda não temos desconto de energia ${DY.emUF(DY.uf)}` : v ? `Vale para contas a partir de R$ ${E.minimo}` : 'Digite o valor da conta';
+        $('small', l).textContent = ok ? `Desconto estimado de ${s.pctTxt}%` : s.indisponivel ? `Ainda não atendemos ${DY.artUF(DY.uf)}` : v ? `Vale para contas a partir de R$ ${E.minimo}` : 'Digite o valor da conta';
         if (v) { const c = Math.round(v * 100); t.de += c; t.para += ok ? s.comDesconto : c; if (ok) { t.mes += s.economiaMes; t.cb += s.cashback; } }
       });
       t.ano = t.mes * 12; poe(el, t); add.hidden = li.length >= MAX;

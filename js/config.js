@@ -186,7 +186,8 @@ DY.padraoInternet = (lista) => Math.max(0, lista.findIndex((p) => p.selo === 'OF
 DY.blocoInternet = (uf) => (uf === 'CE' ? 'ce' : ['RN', 'SC'].includes(uf) ? 'norte' : uf === 'SP' ? 'sp' : 'tbr');
 DY.prepUF = (uf) => (/^(BA|PB)$/.test(uf) ? 'da' : /^(AL|GO|MT|MS|MG|PE|RO|RR|SC|SP|SE)$/.test(uf) ? 'de' : 'do'); // do Paraná, da Bahia, de Goiás
 DY.emUF = (uf) => ({ do: 'no', da: 'na', de: 'em' })[DY.prepUF(uf)] + ' ' + DY.UFS[uf]; // no Paraná, na Bahia, em Goiás
-DY.semEnergia = (uf) => `Ainda não temos desconto de energia ${DY.emUF(uf)}. Fale com a gente no WhatsApp e avisamos quando chegar.`;
+DY.artUF = (uf) => ({ do: 'o ', da: 'a ', de: '' })[DY.prepUF(uf)] + DY.UFS[uf]; // o Paraná, a Bahia, Goiás
+DY.semEnergia = (uf) => `Ainda não atendemos ${DY.artUF(uf)}: as usinas das nossas empresas parceiras ainda não atendem o seu estado. Fale com a gente no WhatsApp e avisamos quando chegar.`;
 DY.UFS = { AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', MG: 'Minas Gerais', PA: 'Pará', PB: 'Paraíba', PR: 'Paraná', PE: 'Pernambuco', PI: 'Piauí', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RS: 'Rio Grande do Sul', RO: 'Rondônia', RR: 'Roraima', SC: 'Santa Catarina', SP: 'São Paulo', SE: 'Sergipe', TO: 'Tocantins' };
 
 /* ============================================================

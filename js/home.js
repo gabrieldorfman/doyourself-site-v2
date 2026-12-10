@@ -511,6 +511,9 @@
     const ufSel = $('select', ufBox);
     Object.entries(DY.UFS).sort((a, b) => a[1].localeCompare(b[1], 'pt-BR')).forEach(([u, n]) => ufSel.add(new Option(n, u)));
     ufSel.value = DY.uf; $('.en-regua__in', el).prepend(ufBox);
+    // 10/12: estado sem energia ganha um aviso destacado logo abaixo da escolha (o /contratar avisa depois do CEP)
+    const semBox = document.createElement('div'); semBox.className = 'en-regua__sem'; semBox.setAttribute('role', 'status'); semBox.hidden = true;
+    ufBox.after(semBox);
     ufSel.addEventListener('change', () => {
       const uf = ufSel.value, outro = $('[data-uf-sel]');
       if (outro) { outro.value = uf; outro.dispatchEvent(new Event('change')); return; } // a página já troca os preços pelo estado
@@ -522,7 +525,7 @@
     const txt = (cent) => DY.brl(cent).slice(3), poe = (k, t) => $$(`[data-en="${k}"]`, el).forEach((x) => (x.textContent = t));
     zap.target = '_blank'; zap.rel = 'noopener';
     let valor = DY.lerReais(v.value), t;
-    const aviso = (m) => { if (!E.temUF(DY.uf)) m = DY.semEnergia(DY.uf); msg.textContent = m || dica; el.classList.toggle('is-aviso', !!m); if (m) v.setAttribute('aria-invalid', 'true'); else v.removeAttribute('aria-invalid'); };
+    const aviso = (m) => { if (!E.temUF(DY.uf)) m = ''; msg.textContent = m || dica; el.classList.toggle('is-aviso', !!m); if (m) v.setAttribute('aria-invalid', 'true'); else v.removeAttribute('aria-invalid'); };
     const confere = () => aviso(!valor ? vazio : valor < min ? abaixo : '');
     const barra = () => {
       const x = Math.min(+r.max, Math.max(+r.min, valor || +r.min));
@@ -531,6 +534,8 @@
     const pinta = () => {
       const s = E.simular(valor), ok = s.elegivel, n = apt ? +apt.value || 0 : 0;
       el.classList.toggle('is-baixo', !ok); el.classList.toggle('is-sem', !!s.indisponivel);
+      semBox.hidden = !s.indisponivel;
+      if (s.indisponivel) { semBox.innerHTML = `<b>Ainda não atendemos ${DY.artUF(DY.uf)}</b><span>As usinas das nossas empresas parceiras ainda não atendem o seu estado. Chame a gente no WhatsApp e avisamos assim que chegar.</span>`; }
       if (s.indisponivel || el.dataset.sem) { el.dataset.sem = s.indisponivel ? '1' : ''; aviso(''); }
       poe('de', DY.brl(s.conta));
       poe('para', ok ? DY.brl(s.comDesconto) : '—'); poe('mes', ok ? DY.brl(s.economiaMes) : '—');
