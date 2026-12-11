@@ -2075,3 +2075,5 @@ body.bsk-aberta { overflow: hidden; }
 .cep__linha > .cep__f, .cep__linha > .cep__col, .cep__modo[data-modo="rua"] .cep__col { align-self: start; }
 .cep__col > .cep__f--rua { flex: none; }
 .cep__col { justify-self: stretch; width: 100%; }
+.cep__f--num.is-ok .cep__ok { transform: scale(1); } .cep__f--num.is-ok input { border-color: var(--marca); } .cep__f--num input:not([type=checkbox]) { padding-right: 46px; }
+.cep__modo[data-modo="rua"] .cep__end { grid-column: 1 / -1; justify-self: stretch; }

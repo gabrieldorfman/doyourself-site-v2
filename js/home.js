@@ -151,6 +151,30 @@
         if (document.activeElement === inCep) inNum.focus();
       } catch (e) { end.hidden = true; }
     });
+    // 11/12 (3): ao sair do Número com algo escrito, ele ganha o mesmo check verde do CEP
+    [inNum, inNumRua].forEach((el) => {
+      const c = el.closest('.cep__f'); if (!c.querySelector('.cep__ok')) c.insertAdjacentHTML('beforeend', '<i class="cep__ok" aria-hidden="true"></i>');
+      const confere = () => c.classList.toggle('is-ok', !!el.value.trim());
+      el.addEventListener('blur', confere); el.addEventListener('input', () => { if (!el.value.trim()) c.classList.remove('is-ok'); });
+    });
+    // 11/12 (3): no modo rua, com rua e número preenchidos, o endereço aparece embaixo (com o bairro quando a busca acha um só)
+    const endRua = document.createElement('p'); endRua.className = 'cep__end'; endRua.setAttribute('aria-live', 'polite'); endRua.hidden = true;
+    modoRua.querySelector('[data-buscar]').before(endRua);
+    let pedEnd = 0;
+    async function mostraEndRua() {
+      const rua = inRua.value.trim(), num = inNumRua.value.trim(), cid = inCid.value.trim(), uf = selUf.value;
+      if (rua.length < 3 || !num || !cid) { endRua.hidden = true; return; }
+      endRua.hidden = false; endRua.className = 'cep__end'; endRua.textContent = `${rua}, ${num} · ${cid}/${uf}`;
+      const meu = ++pedEnd;
+      try {
+        let l = await viacep(uf, cid, tiraTipo(rua)); if (meu !== pedEnd) return;
+        const iguais = l.filter((e) => semAcento(e.logradouro) === semAcento(rua) || semAcento(tiraTipo(e.logradouro)) === semAcento(tiraTipo(rua))); if (iguais.length) l = iguais;
+        const ceps = [...new Map(cepsDoNumero(l, num).map((e) => [e.cep, e])).values()];
+        if (ceps.length === 1) { const e = ceps[0]; endRua.textContent = [`${e.logradouro}, ${num}`, e.bairro, `${e.localidade}/${e.uf}`].filter(Boolean).join(' · '); }
+      } catch (er) { /* sem rede: fica o que a pessoa escreveu */ }
+    }
+    [inRua, inNumRua, inCid].forEach((el) => el.addEventListener('blur', () => setTimeout(mostraEndRua, 160)));
+    selUf.addEventListener('change', () => { endRua.hidden = true; });
     // "Não sei meu CEP": estado e cidade aproximados pela conexão (a pessoa pode trocar)
     let jaLocalizou = false;
     async function localizar() {
