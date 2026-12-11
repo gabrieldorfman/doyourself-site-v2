@@ -2,12 +2,14 @@
 
 > A Do Yourself é uma marca digital que vende, pelo site e com atendimento por pessoas no WhatsApp, três serviços: desconto na conta de luz (energia solar por assinatura), internet fibra e planos de celular para empresas. O diferencial é o Cashback: parte do valor volta para o cliente uma vez, via PIX na sua conta bancária, depois que o contrato é concluído.
 
-- Sede: Curitiba – PR, Brasil. Atendemos o Brasil inteiro: energia e celular em todos os estados, e internet fibra em 301 cidades de 27 estados (lista em https://doyourself.digital/cobertura).
+- Sede: Curitiba – PR, Brasil. Celular em todo o Brasil; energia em 15 estados e o Distrito Federal; internet fibra em 301 cidades de 27 estados (lista em https://doyourself.digital/cobertura).
+- Atendimento por pessoas no WhatsApp, de segunda a sábado, das 8h às 20h.
 - WhatsApp oficial: (41) 99502-2321 (https://wa.me/5541995022321). E-mail: contato@doyourself.digital.
 - Instagram e Facebook: @doyourself.digital.
 - Como contratar: consulte o CEP no site (ou chame no WhatsApp), escolha os serviços e envie o pedido. A equipe confere a viabilidade e o crédito, agenda a instalação e o cliente faz a biometria por um link. Nada é cobrado na hora; a primeira fatura vem cerca de 30 dias depois.
 - Cashback (pago uma vez, em até 7 dias depois que o contrato é concluído): internet fibra e internet sem fio 4G = 50% de uma mensalidade; celular = 100% de uma mensalidade por linha; energia = 10% da nova conta de luz. No combo, os valores se somam.
-- Energia: até 40% de desconto na conta de luz (contas a partir de R$ 500), sem instalar placas no imóvel.
+- Energia: até 40% de desconto na conta de luz (contas a partir de R$ 500), sem instalar placas no imóvel. O desconto muda de estado para estado; consulte o seu CEP no site.
+- Estados atendidos pela energia (15 estados e o Distrito Federal): Bahia (BA), Ceará (CE), Espírito Santo (ES), Goiás (GO), Maranhão (MA), Mato Grosso (MT), Mato Grosso do Sul (MS), Minas Gerais (MG), Paraná (PR), Pará (PA), Pernambuco (PE), Rio Grande do Sul (RS), Rio de Janeiro (RJ), Santa Catarina (SC), São Paulo (SP) e o Distrito Federal (DF). Nos outros estados a energia ainda não está disponível.
 - Internet fibra: planos de 500 a 2.000 Mega para casa e empresa, instalação gratuita em até 48 horas. Preços e ofertas mudam por estado e ficam nas páginas de cada plano.
 - Celular: só para CNPJ e MEI, com portabilidade gratuita.
 
@@ -26,7 +28,7 @@
 ## Internet fibra e internet sem fio
 
 - [Internet fibra para casa e empresa](https://doyourself.digital/internet): Planos para CPF e CNPJ com a fibra até dentro do imóvel, instalação grátis e Cashback via PIX. Onde a fibra ainda não chega, tem o WTTx.
-- [Internet fibra para casa com Cashback via PIX](https://doyourself.digital/internet/casa): Planos de internet fibra para casa de 500 a 1.000 Mega, com fibra até dentro de casa, modem Wi-Fi sem custo, instalação grátis em até 48 horas e 50% de uma mensalidade de volta via PIX.
+- [Internet fibra para casa com Cashback via PIX](https://doyourself.digital/internet/casa): Planos de internet fibra para casa de 500 a 2.000 Mega, com fibra até dentro de casa, modem Wi-Fi sem custo, instalação grátis em até 48 horas e 50% de uma mensalidade de volta via PIX.
 - [Internet fibra 1.000 Mega](https://doyourself.digital/internet/casa/1000-mega): Upload de 500 Mega e modem Wi-Fi 6 incluso. Se quiser, junte o Paramount+ ou a HBO Max ao plano.
 - [Internet fibra 2.000 Mega](https://doyourself.digital/internet/casa/2000-mega): HBO Max, Paramount+, Globoplay e Looke inclusos, com upload de 1.000 Mega e Wi-Fi 7 para até 200 dispositivos.
 - [Internet fibra 500 Mega](https://doyourself.digital/internet/casa/500-mega): Só internet, sem franquia, com upload de 250 Mega, Wi-Fi 5 e a fibra até dentro de casa.
@@ -52,11 +54,6 @@
 
 - [Como funciona o Cashback](https://doyourself.digital/cashback): Receba parte do que você paga, via PIX: 10% na energia, 50% na internet e 100% no celular. Pago uma vez, em até 7 dias.
 - [Combo de luz, internet e celular](https://doyourself.digital/combo): Contrate mais de um serviço com a Do Yourself e receba o Cashback de cada um via PIX, com um único atendimento para tudo.
-
-## Ofertas do seu endereço e links
-
-- [Do Yourself | Energia, internet e celular com Cashback](https://doyourself.digital/links): Os links da Do Yourself: WhatsApp, ofertas do seu CEP, desconto na conta de luz, internet fibra, celular para empresas e Cashback via PIX.
-- [Ofertas de internet, energia e celular no seu CEP](https://doyourself.digital/ofertas): Digite o CEP e o número e veja as ofertas de internet fibra, desconto na conta de luz e celular para empresas no seu endereço, com Cashback via PIX.
 
 ## Aplicativos de streaming nos planos
 
@@ -90,5 +87,5 @@
 
 ## Opcional
 
-- [Cidades com internet fibra](https://doyourself.digital/cobertura): 301 cidades em 27 estados, com páginas por cidade em https://doyourself.digital/cobertura/<uf>/<cidade>.
+- Páginas de cidade com internet fibra: https://doyourself.digital/cobertura/<uf>/<cidade>.
 - [Mapa do site (sitemap)](https://doyourself.digital/sitemap.xml)

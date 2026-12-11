@@ -34,12 +34,20 @@
 .lk-bt--cep { background: #fff; }
 .lk-bt--luz { background: #fff4e6; border-color: #ffdcb4; color: #6e3205; } .lk-bt--luz small { color: #9a4508; }
 .lk-bt--net { background: #eef5fd; border-color: #cfe3f8; color: #0f2a47; } .lk-bt--net small { color: #1d4f82; }
-.lk-bt--mil { background: linear-gradient(140deg, #0f2238 0%, #173a5f 60%, #1d4f82 100%); border: 0; color: #fff; box-shadow: 0 16px 30px -18px rgb(15 34 56 / .9); }
-.lk-bt--mil small { color: rgb(255 255 255 / .82); }
-.lk-bt--mil .lk-bt__of { margin-top: 4px; color: #e7c66b; font-weight: 700; font-size: 15px; }
+.lk-bt--mil { background: linear-gradient(140deg, #2f6fad 0%, #3a7fc2 100%); border: 0; color: #fff; box-shadow: 0 16px 30px -18px rgb(47 111 173 / .9); }
+.lk-bt--mil small { color: rgb(255 255 255 / .9); }
+.lk-bt--mil .lk-bt__of { margin-top: 4px; color: #fff; font-weight: 700; font-size: 15px; }
 .lk-bt__selo { justify-self: start; padding: 6px 10px; border-radius: 999px; background: #e7c66b; color: #3b2c06; font: 700 11px/1 "Manrope", system-ui, sans-serif; font-style: normal; letter-spacing: .06em; }
 .lk-bt--cel { background: #ecf8f1; border-color: #c6ecd6; color: #0f5f39; } .lk-bt--cel small { color: #188752; }
 .lk-bt--cb { background: #c6f2dd; border-color: #a6e6c6; color: #064a2d; } .lk-bt--cb small { color: #064a2d; }
 .lk-bt--neutro { background: #fff; }
-.lk-bt--mil:hover { box-shadow: 0 18px 32px -16px rgb(15 34 56 / .95); }
+.lk-bt--mil:hover { box-shadow: 0 18px 32px -16px rgb(47 111 173 / .95); }
 [data-lk-net], [data-lk-cel], [data-lk-mil], [data-lk-val] { white-space: nowrap; }
+/* 11/12: WhatsApp com ícone, cards do mesmo tamanho e mais espaço entre eles */
+.lk__lista { gap: 16px; margin-top: 6px; }
+.lk__lista { grid-auto-rows: 1fr; }
+.lk__lista > li { display: flex; }
+.lk-zap, .lk-bt { min-height: 132px; padding: 18px 22px; border-radius: 20px; }
+.lk-zap > span { gap: 4px; }
+.lk-bt__ics { display: flex; gap: 2px; margin: -4px 0 4px -4px; }
+.lk-bt__mi { width: 40px; height: 40px; object-fit: contain; }
