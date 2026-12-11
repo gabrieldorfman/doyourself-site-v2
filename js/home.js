@@ -96,7 +96,7 @@
     $('.pcep__caixa', el).append(f);
     // 11/12: "Não sei meu CEP" vira um texto pequeno logo embaixo do CEP (no modo rua, embaixo do Estado, como "Sei meu CEP")
     const col = (campo) => { const c = document.createElement('div'); c.className = 'cep__col'; campo.before(c); c.append(campo); return c; };
-    f._colCep = col($('.cep__f--cep', f)); f._colUf = col($('.cep__f--uf', f));
+    f._colCep = col($('.cep__f--cep', f)); f._colUf = col($('.cep__f--rua', f)); // no modo rua, "Sei meu CEP" fica embaixo da Rua (mesma posição do CEP)
     const nao = $('.cep__nao', f); nao.classList.add('cep__mini'); f._colCep.append(nao);
     const pe = document.createElement('div'); pe.className = 'pcep__pe'; pe.innerHTML = '<p>Nada é cobrado agora. Prefere falar com uma pessoa?</p><a class="pcep__zap" data-zap="Olá! Quero saber as ofertas do meu endereço." href="https://wa.me/' + DY.config.whatsapp + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.4-.9 2.2.1 1 .5 1.9 1.1 2.7 1.1 1.6 2.5 2.9 4.2 3.7.5.2.9.4 1.4.5.5.2 1 .2 1.6.1.6-.1 1.4-.6 1.6-1.2.2-.4.2-.9.1-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Chamar no WhatsApp</a>';
     $('.pcep__caixa', el).append(pe);
