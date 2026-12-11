@@ -94,7 +94,11 @@
         <p class="pcep__d"></p>
       </section>`;
     $('.pcep__caixa', el).append(f);
-    const pe = document.createElement('p'); pe.className = 'pcep__pe'; pe.innerHTML = 'Nada é cobrado agora. Prefere falar com uma pessoa? <a data-zap="Olá! Quero saber as ofertas do meu endereço." href="https://wa.me/' + DY.config.whatsapp + '" target="_blank" rel="noopener">Chamar no WhatsApp</a>';
+    // 11/12: "Não sei meu CEP" vira um texto pequeno logo embaixo do CEP (no modo rua, embaixo do Estado, como "Sei meu CEP")
+    const col = (campo) => { const c = document.createElement('div'); c.className = 'cep__col'; campo.before(c); c.append(campo); return c; };
+    f._colCep = col($('.cep__f--cep', f)); f._colUf = col($('.cep__f--uf', f));
+    const nao = $('.cep__nao', f); nao.classList.add('cep__mini'); f._colCep.append(nao);
+    const pe = document.createElement('div'); pe.className = 'pcep__pe'; pe.innerHTML = '<p>Nada é cobrado agora. Prefere falar com uma pessoa?</p><a class="pcep__zap" data-zap="Olá! Quero saber as ofertas do meu endereço." href="https://wa.me/' + DY.config.whatsapp + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.4-.9 2.2.1 1 .5 1.9 1.1 2.7 1.1 1.6 2.5 2.9 4.2 3.7.5.2.9.4 1.4.5.5.2 1 .2 1.6.1.6-.1 1.4-.6 1.6-1.2.2-.4.2-.9.1-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Chamar no WhatsApp</a>';
     $('.pcep__caixa', el).append(pe);
     document.body.append(el);
     return { el, f };
@@ -106,6 +110,17 @@
     const selUf = $('[data-uf]', f), inCid = $('[data-cidade]', f), lista = $(`#${inCid.getAttribute('list')}`);
     const inRua = $('[data-rua]', f), sug = $('.cep__sug', f), inNumRua = $('[data-num-rua]', f), res = $('.cep__res', f);
     const msg = (t) => { erro.textContent = t; };
+    // 11/12: "Sem número" deixou de ser uma caixinha dentro do campo (o Tab parava nela). Agora é um texto embaixo do
+    // número, que só aparece com o campo vazio (ou "Tenho número" depois de escolher S/N) e fica fora do Tab.
+    $$('.cep__f--num', f).forEach((fn) => {
+      const inp = fn.querySelector('input:not([type=checkbox])'); const velho = fn.querySelector('.cep__sn'); if (velho) velho.replaceWith();
+      inp.maxLength = 8;
+      const c = document.createElement('div'); c.className = 'cep__col cep__col--num'; fn.before(c); c.append(fn);
+      const l = document.createElement('button'); l.type = 'button'; l.className = 'cep__mini cep__mini--sn'; l.tabIndex = -1; c.append(l);
+      const vis = () => { const sn = inp.value === 'S/N'; l.textContent = sn ? 'Tenho número' : 'Sem número'; l.classList.toggle('is-off', !!inp.value && !sn); };
+      l.addEventListener('click', () => { const sn = inp.value !== 'S/N'; inp.value = sn ? 'S/N' : ''; inp.readOnly = sn; cheio(inp); vis(); inp.dispatchEvent(new Event('input')); if (!sn) inp.focus(); });
+      inp.addEventListener('input', vis); inp._sn = vis; vis();
+    });
     inCep.addEventListener('input', () => { inCep.value = mascara(inCep.value); });
     Object.entries(DY.UFS).sort((a, b) => a[1].localeCompare(b[1], 'pt-BR')).forEach(([uf, n]) => selUf.add(new Option(n, uf)));
     selUf.value = DY.uf;
@@ -119,17 +134,20 @@
       campo.value = cx.checked ? 'S/N' : ''; campo.readOnly = cx.checked; cheio(campo); if (!cx.checked) campo.focus();
     }));
     // CEP completo: confere e mostra a rua encontrada, com um check no campo
-    const fCep = inCep.closest('.cep__f'), end = $('.cep__end', f); let ultimoCep = '';
+    const fCep = inCep.closest('.cep__f'), end = $('.cep__end', f); let ultimoCep = '', achado = null;
+    // 11/12: o endereço achado leva o número digitado: "Rua Paulo Setúbal, 315 · Hauer · Curitiba/PR"
+    const mostraEnd = () => { if (!achado) return; const n = inNum.value.trim(); const r = achado;
+      end.textContent = [r.logradouro ? r.logradouro + (n ? ', ' + n : '') : '', r.bairro, `${r.localidade}/${r.uf}`].filter(Boolean).join(' · '); };
+    inNum.addEventListener('input', () => { if (!end.hidden && !end.classList.contains('is-erro')) mostraEnd(); });
     inCep.addEventListener('input', async () => {
       const n = inCep.value.replace(/\D/g, ''); fCep.classList.remove('is-ok', 'is-erro');
-      if (n.length < 8) { end.hidden = true; ultimoCep = ''; return; }
+      if (n.length < 8) { end.hidden = true; ultimoCep = ''; achado = null; return; }
       if (n === ultimoCep) return; ultimoCep = n;
       try {
         const r = await (await fetch(`https://viacep.com.br/ws/${n}/json/`)).json();
         if (n !== inCep.value.replace(/\D/g, '')) return;
         if (r.erro) { fCep.classList.add('is-erro'); end.hidden = false; end.className = 'cep__end is-erro'; end.textContent = 'Não encontramos esse CEP. Confira os números ou use "Não sei meu CEP".'; return; }
-        fCep.classList.add('is-ok'); end.hidden = false; end.className = 'cep__end';
-        end.textContent = [r.logradouro, r.bairro, `${r.localidade}/${r.uf}`].filter(Boolean).join(' · ');
+        fCep.classList.add('is-ok'); end.hidden = false; end.className = 'cep__end'; achado = r; mostraEnd();
         if (document.activeElement === inCep) inNum.focus();
       } catch (e) { end.hidden = true; }
     });
@@ -153,7 +171,8 @@
       btNao.textContent = paraRua ? 'Sei meu CEP' : 'Não sei meu CEP'; btNao.setAttribute('aria-expanded', String(paraRua));
       if (paraRua) { inNumRua.value = inNum.value; localizar(); carregaCidades(); (inCid.value ? inRua : inCid).focus(); } else { inNum.value = inNumRua.value || inNum.value; inCep.focus(); }
       $$('.cep__f input, .cep__f select', f).forEach((el) => el.type !== 'checkbox' && cheio(el));
-      [inNum, inNumRua].forEach((el) => { const sn = el.value === 'S/N'; el.readOnly = sn; const cx = el.closest('.cep__f').querySelector('[data-sn]'); if (cx) cx.checked = sn; cheio(el); });
+      [inNum, inNumRua].forEach((el) => { const sn = el.value === 'S/N'; el.readOnly = sn; if (el._sn) el._sn(); cheio(el); });
+      if (f._colCep) (paraRua ? f._colUf : f._colCep).append(btNao);
       if (window.gsap) gsap.from(paraRua ? modoRua : modoCep, { autoAlpha: 0, y: 8, duration: .3, ease: 'power2.out' });
     });
 
@@ -604,7 +623,7 @@
       <div class="pc__op"><p class="pc__op-t">Sem gastar a internet</p><ul class="apps apps--${apps.length}">${apps.map((k) => `<li title="${APP[k]}"><img src="/img/apps/${k}.svg" alt="${APP[k]}"></li>`).join('')}</ul></div>
       <div class="pc__pe">${p.de ? `<p class="pc__de">De ${brl(p.de)}</p>` : ''}<div class="cel__preco">${precoCel(p)}</div>
       <p class="qtd__tot">${totalCel(p)}</p>
-      <div class="cbw">${cbCel(p)}</div>
+      <div class="cbw">${cbCel(p)}</div>${DY.validadeMovel ? `<p class="pc__val">Oferta válida até ${DY.validadeMovel}</p>` : ''}
       ${qtdHtml(p)}
       <a class="pc__btn" data-ir-cel href="${linkCel(p)}">Quero este plano</a>
       ${btDet}</div>
@@ -828,13 +847,13 @@
       <p class="pc__sub">Upload de ${up}</p>
       <div class="pc__op"><p class="pc__op-t">O plano inclui</p><ul class="pc__inc">${(INCLUI[p.id] || []).map((t) => `<li>${t}</li>`).join('')}</ul></div>
       <div class="pc__pe"><p class="pc__de">De ${brl(o.de || p.de)}</p>${precoHtml(o.preco, p.id)}
-      <div class="cbw">${cbNet(p, o, 'emp')}</div>
+      <div class="cbw">${cbNet(p, o, 'emp')}</div>${DY.validadeOferta ? `<p class="pc__val">Oferta válida até ${DY.validadeOferta}</p>` : ''}
       <a class="pc__btn" href="${linkContratar(p, 'empresa')}">Quero este plano</a>
       ${btDet}</div>${painelDet(`${milhar(p.num)} Mega`, [['Download', val(p, 'Download')], ['Upload', val(p, 'Upload')], ['Modem', val(p, 'Modem')], ['O plano inclui', (INCLUI[p.id] || []).filter((t) => !t.startsWith('Modem')).join(' · ')], ['Fidelidade', '24 meses']], DET[p.id] || '')}</article>`;
   }
   // oferta do mês para empresa: o mesmo card do 1.000 Mega da casa, no azul-acinzentado da empresa
   const INCLUI_DEST = {
-    e1000: [['/img/3d-g/pino.webp', 'Gestão de equipe', '4 licenças'], ['/img/3d-g/escudo.webp', 'Antivírus', 'Incluso'], ['/img/3d-g/wifi.webp', 'Modem Wi-Fi 6', 'Incluso']],
+    e1000: [['/img/3d-g/pino.webp', 'Gestão de equipe', '4 licenças'], ['/img/3d-g/escudo.webp', 'Antivírus', 'Incluso'], ['/img/3d-g/wifi-centro.webp', 'Modem Wi-Fi 6', 'Incluso']],
   };
   function blocoEmpDest(p) {
     const box = $('[data-emp-dest]'); if (!box) return; if (!p) { box.hidden = true; return; }
@@ -853,7 +872,7 @@
         <p class="mil__t">Já vem no seu ${n} Mega</p>
         <div class="ops ops--3">${inc.map(([src, t, sub]) => `<span class="op op--fixo op--inc"><span class="op__ic"><img src="${src}" alt=""></span><span class="op__n">${t}</span><small>${sub}</small></span>`).join('')}</div>
         <div class="mil__val"><p class="mil__de">De ${brl(o.de || p.de)}</p>${precoHtml(o.preco, p.id).replace('pc__preco', 'pc__preco pc__preco--g')}
-        <div class="cbw">${cbNet(p, o, 'emp')}</div></div>
+        <div class="cbw">${cbNet(p, o, 'emp')}</div>${DY.validadeOferta ? `<p class="mil__valid">Oferta válida até ${DY.validadeOferta}</p>` : ''}</div>
         <div class="mil__bts"><a class="bt bt--ouro" href="${linkContratar(p, 'empresa')}">Quero este plano</a><button type="button" class="bt-mini bt-mini--claro mil__det pc__det" data-det aria-expanded="false">Ver detalhes do plano</button></div>
       </div>
       ${painelDet(`${n} Mega para empresa`, [['Download', val(p, 'Download')], ['Upload', up], ['Modem', val(p, 'Modem')], ['Instalação', 'Grátis, em até 48 horas'], ['O plano inclui', (INCLUI[p.id] || []).filter((t) => !t.startsWith('Modem')).join(' · ')], ['Fidelidade', '24 meses'], ['No boleto ou PIX', 'R$ 10 a mais por mês']], DET[p.id] || '')}`;
@@ -948,7 +967,7 @@
         <div class="ops ops--apps">${apps.map(tileApp).join('')}</div>
         <div class="mil__val">${p.de ? `<p class="mil__de">De ${brl(p.de)}</p>` : ''}<div class="cel__preco">${precoCel(p, true)}</div>
         <p class="qtd__tot">${totalCel(p)}</p>
-        <div class="cbw">${cbCel(p)}</div></div>
+        <div class="cbw">${cbCel(p)}</div>${DY.validadeMovel ? `<p class="mil__valid">Oferta válida até ${DY.validadeMovel}</p>` : ''}</div>
         ${qtdHtml(p, 'd')}
         <div class="mil__bts"><a class="bt bt--ouro" data-ir-cel href="${linkCel(p)}">Quero este plano</a><button type="button" class="bt-mini bt-mini--claro mil__det pc__det" data-det aria-expanded="false">Ver detalhes do plano</button></div>
       </div>
@@ -1020,7 +1039,7 @@
       <p class="pc__sub">Franquia mensal · ${p.mbps} Mbps de velocidade</p>
       <div class="pc__op"><p class="pc__op-t">O plano inclui</p><ul class="pc__inc"><li>Modem Wi-Fi com chip</li><li>Sem instalação: é só ligar na tomada</li><li>7 dias para testar a cobertura</li></ul></div>
       <div class="pc__pe">${precoHtml(p.preco, p.id)}
-      <div class="cbw">${cbHtml({ plano: `WTTx ${p.gb} GB`, preco: c(p.preco), valor: cb(p.preco, 50), tipo: 'wtx' })}</div>
+      <div class="cbw">${cbHtml({ plano: `WTTx ${p.gb} GB`, preco: c(p.preco), valor: cb(p.preco, 50), tipo: 'wtx' })}</div>${DY.validadeMovel ? `<p class="pc__val">Oferta válida até ${DY.validadeMovel}</p>` : ''}
       <a class="pc__btn" href="${zapWtx(p)}" target="_blank" rel="noopener">Quero este plano</a>
       ${btDet}</div>
       ${painelDet(`WTTx ${p.gb} GB`, [['Franquia', `${p.gb} GB por mês`], ['Velocidade', `${p.mbps} Mbps`], ['Modem', 'Incluso no plano. Se cancelar, você devolve'], ['Instalação', 'Não precisa: ligue na tomada e navegue'], ['Ativação do chip', 'Em média 48 horas depois de receber'], ['Teste', '7 dias. Se a cobertura não agradar, você devolve sem custo'], ['Suporte', 'Pelo WhatsApp da Do Yourself']], '')}</article>`;
@@ -1074,12 +1093,13 @@
   }
 })();
 /* aviso de cookies (03/12; escolha desde 04/12): canto de baixo à esquerda no computador; embaixo e no centro no tablet e no celular.
-   "Aceitar" liga o Google e o Meta Pixel (js/rastreio.js); "Recusar" deixa só o necessário. Guarda só a escolha (dy_cookies = sim | nao). */
+   Desde 11/12 igual ao da Nio: só "Entendi", que liga o Google e o Meta Pixel (js/rastreio.js). Antes do toque, só o necessário.
+   Guarda só a escolha (dy_cookies = sim; o 'nao' antigo continua valendo para quem recusou antes). */
 (() => {
   let escolha = ''; try { escolha = localStorage.getItem('dy_cookies') || ''; } catch (e) { /* navegador sem armazenamento: mostra */ }
   if (escolha === 'sim' || escolha === 'nao' || document.documentElement.classList.contains('pg-contratar')) return;
   const el = document.createElement('div'); el.className = 'ck-aviso'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Aviso de cookies');
-  el.innerHTML = '<p>Usamos cookies para o site funcionar e, se você aceitar, para medir os anúncios e mostrar ofertas para você. Saiba mais na <a href="/privacidade#cookies">Política de privacidade</a>.</p><div class="ck-aviso__bts"><button type="button" class="ck-aviso__nao" data-ck="nao">Recusar</button><button type="button" class="ck-aviso__ok" data-ck="sim">Aceitar</button></div>';
+  el.innerHTML = '<p>Usamos cookies para melhorar a sua navegação.<br>Leia a <a href="/privacidade#cookies">Política de Privacidade</a>.</p><button type="button" class="ck-aviso__ok" data-ck="sim">Entendi</button>';
   el.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ck]'); if (!b) return;
     try { localStorage.setItem('dy_cookies', b.dataset.ck); } catch (er) { /* */ }
@@ -1145,41 +1165,36 @@ document.querySelectorAll('[data-slides]').forEach((m) => {
   item.addEventListener('focusin', roda);
 });
 
-/* "Como funciona a contratação": a rolagem avança os 5 passos; clicar num passo leva até ele */
+/* "Como funciona a contratação" (11/12, pedido do Gabriel): em zig-zag, um passo por linha, texto e cena lado a lado
+   (passo 1 texto à esquerda e cena à direita, passo 2 ao contrário…). No celular, o texto e a cena embaixo.
+   O HTML das páginas continua o mesmo (lista de passos + cenas); este trecho monta as linhas a partir dele. */
 (() => {
   const raiz = document.querySelector('[data-jornada]'); if (!raiz) return;
-  const pista = raiz.querySelector('.jo__pista');
-  const passos = [...raiz.querySelectorAll('.jo__p')];
-  const cenas = [...raiz.querySelectorAll('.jo__cena')];
-  const selo = raiz.querySelector('[data-jo-selo]');
-  const N = cenas.length; let atual = 0;
-  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const gs = window.gsap && !calmo;
-  function ir(i) {
-    if (i === atual) return; const ant = cenas[atual]; const nova = cenas[i]; const desce = i > atual; atual = i;
-    passos.forEach((p, k) => { p.classList.toggle('is-on', k === i); p.classList.toggle('is-feito', k < i); });
-    selo.textContent = `Passo ${i + 1} de ${N}`;
-    cenas.forEach((c) => c !== ant && c !== nova && c.classList.remove('is-on'));
-    nova.classList.add('is-on');
-    if (gs) {
-      gsap.killTweensOf([ant, nova, ...nova.querySelectorAll('.jo__obj, .jo__trio, .jo__ui')]);
-      gsap.to(ant, { autoAlpha: 0, scale: .97, duration: .35, ease: 'power2.in', onComplete: () => { if (ant !== cenas[atual]) ant.classList.remove('is-on'); gsap.set(ant, { clearProps: 'all' }); } });
-      gsap.fromTo(nova, { autoAlpha: 0, scale: 1.02 }, { autoAlpha: 1, scale: 1, duration: .45, ease: 'power2.out' });
-      gsap.fromTo(nova.querySelectorAll('.jo__obj, .jo__trio'), { y: desce ? 40 : -40, rotate: desce ? -8 : 8, autoAlpha: 0 }, { y: 0, rotate: 0, autoAlpha: 1, duration: .7, ease: 'back.out(1.6)', delay: .1 });
-      gsap.fromTo(nova.querySelector('.jo__ui'), { y: 26, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .55, ease: 'power3.out', delay: .18 });
-      gsap.fromTo(selo, { scale: .85 }, { scale: 1, duration: .4, ease: 'back.out(3)' });
-    } else ant.classList.remove('is-on');
-  }
-  function noScroll() {
-    const r = pista.getBoundingClientRect(); const curso = r.height - innerHeight;
-    const prog = Math.min(1, Math.max(0, -r.top / Math.max(1, curso)));
-    ir(Math.min(N - 1, Math.floor(prog * N * 0.999)));
-  }
-  addEventListener('scroll', noScroll, { passive: true }); addEventListener('resize', noScroll); noScroll();
-  passos.forEach((p, k) => p.querySelector('button').addEventListener('click', () => {
-    const topo = pista.getBoundingClientRect().top + scrollY; const curso = pista.offsetHeight - innerHeight;
-    scrollTo({ top: topo + curso * ((k + .5) / N), behavior: calmo ? 'auto' : 'smooth' });
-  }));
+  const esq = raiz.querySelector('.jo__esq'), pista = raiz.querySelector('.jo__pista'); if (!esq || !pista) return;
+  const passos = [...raiz.querySelectorAll('.jo__p')], cenas = [...raiz.querySelectorAll('.jo__cena')];
+  const zz = document.createElement('div'); zz.className = 'cx jz';
+  const cab = document.createElement('div'); cab.className = 'jz__cab';
+  cab.append(...[...esq.children].filter((c) => !c.matches('ol'))); zz.append(cab);
+  passos.forEach((p, k) => {
+    const lin = document.createElement('div'); lin.className = 'jz__p' + (k % 2 ? ' jz__p--inv' : '');
+    const tx = document.createElement('div'); tx.className = 'jz__tx';
+    tx.innerHTML = `<span class="jz__rot">Passo ${k + 1}</span><h3 class="jz__t"><span class="jz__n">${k + 1}</span>${p.querySelector('.jo__t').textContent}</h3>`;
+    const d = p.querySelector('p'); if (d) tx.append(d);
+    const palco = document.createElement('div'); palco.className = 'jz__palco';
+    const c = cenas[k]; if (c) { c.classList.add('is-on'); palco.append(c); }
+    lin.append(tx, palco); zz.append(lin);
+  });
+  const topo = raiz.querySelector('.jo__topo'); if (topo) topo.replaceWith();
+  pista.replaceWith(zz);
+  // entrada de cada linha ao chegar na tela (o objeto 3D cai no lugar e o cartão sobe)
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, gs = window.gsap && !calmo;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add('is-vis');
+    if (!gs) return; const c = e.target.querySelector('.jo__cena'); if (!c) return;
+    gsap.fromTo(c.querySelectorAll('.jo__obj, .jo__trio'), { y: 40, rotate: -8, autoAlpha: 0 }, { y: 0, rotate: 0, autoAlpha: 1, duration: .7, ease: 'back.out(1.6)', delay: .15 });
+    gsap.fromTo(c.querySelector('.jo__ui'), { y: 26, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .55, ease: 'power3.out', delay: .25 });
+  }), { rootMargin: '0px 0px -12% 0px' });
+  zz.querySelectorAll('.jz__p').forEach((l) => io.observe(l));
 })();
 
 /* menu: some ao rolar para baixo e volta ao rolar para cima (fica sempre visível no topo da página) */
